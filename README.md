@@ -16,4 +16,4 @@ node serve.mjs
 Then open `http://127.0.0.1:4173`.
 
 ## Reviewing Demo Placeholders
-Highlighted `[Founder Note: ...]` tags mark copy slots awaiting Faith's input (origin story details, event lead times/bucket options, and press quotes).
+Highlighted `[Note: ...]` tags mark copy slots awaiting Faith's input (origin story details, event lead times/bucket options, and press quotes).

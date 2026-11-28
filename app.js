@@ -185,7 +185,7 @@
               <span>Morning harvest buckets &amp; roadside honor stand</span>
               <span>Click any photo to inspect</span>
             </div>
-            <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; replace with a real morning harvest / roadside stand photo from Norby Ln &amp; Olive Barber Rd.]</span>
+            <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; replace with a real morning harvest / roadside stand photo from Norby Ln &amp; Olive Barber Rd.]</span>
           </div>
         </div>
       </section>
@@ -199,7 +199,7 @@
               <figcaption class="bio-card__caption">
                 Morning rounds with Piper &amp; the laying ducks.
               </figcaption>
-              <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; replace with a candid photo of Faith with Piper &amp; the ducks (Rosie &amp; Harley).]</span>
+              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; replace with a candid photo of Faith with Piper &amp; the ducks (Rosie &amp; Harley).]</span>
             </figure>
 
             <div class="bio-card__body">
@@ -209,7 +209,7 @@
                 Welcome to Piper's Petals&mdash;a small-scale cutting patch, orchard, and home pottery studio in Coos Bay. What started with a love for heirloom zinnias, dahlias, and wheel-thrown stoneware has grown into a weekend neighborhood stand stocked with fresh bouquets, unsprayed apple juice, low-sugar jams, and green duck eggs from Rosie and Harley.
               </p>
               <p>
-                <span class="founder-note">[Founder Note: Add 2&ndash;3 sentences on how Piper's Petals started, what year you began, and what you love most about growing on the South Coast.]</span>
+                <span class="founder-note">[Note: Add 2&ndash;3 sentences on how Piper's Petals started, what year you began, and what you love most about growing on the South Coast.]</span>
               </p>
             </div>
           </div>
@@ -265,7 +265,7 @@
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarFlorals', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; swap with real bouquets &amp; mason jar arrangements.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real bouquets &amp; mason jar arrangements.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Fresh &amp; Dried Florals</h3>
@@ -278,14 +278,14 @@
                 <p class="pillar-card__menu-items">
                   Wrapped Bouquets ($10) &bull; Dahlia Bunches ($10) &bull; Mason Jar Arrangements ($15) &bull; Dried Wreaths &amp; Mini Bouquet Magnets
                 </p>
-                <span class="founder-note founder-note--compact">[Founder Note: Confirm current bouquet, dahlia, &amp; jar prices and favorite varieties to highlight.]</span>
+                <span class="founder-note founder-note--compact">[Note: Confirm current bouquet, dahlia, &amp; jar prices and favorite varieties to highlight.]</span>
               </div>
             </article>
 
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; swap with real studio stoneware &amp; bud vase photos.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real studio stoneware &amp; bud vase photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Handmade Pottery</h3>
@@ -298,14 +298,14 @@
                 <p class="pillar-card__menu-items">
                   Wheel-Thrown Bud Vases &bull; Textured Stem Vessels &bull; Custom Studio Commissions
                 </p>
-                <span class="founder-note founder-note--compact">[Founder Note: Add typical price ranges for bud vases &amp; larger vessels if you'd like them listed.]</span>
+                <span class="founder-note founder-note--compact">[Note: Add typical price ranges for bud vases &amp; larger vessels if you'd like them listed.]</span>
               </div>
             </article>
 
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarHomestead', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; swap with real duck egg, apple juice, &amp; jam photos.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real duck egg, apple juice, &amp; jam photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Orchard &amp; Homestead Goods</h3>
@@ -318,7 +318,7 @@
                 <p class="pillar-card__menu-items">
                   Fresh Duck &amp; Chicken Eggs &bull; Flash-Pasteurized Unsprayed Apple Juice &bull; Low-Sugar Jams (Blackberry, Vanilla Pear, Spiced Plum) &amp; Plum BBQ Sauce
                 </p>
-                <span class="founder-note founder-note--compact">[Founder Note: Confirm egg pricing, juice sizes, and any seasonal jam flavors to add/remove.]</span>
+                <span class="founder-note founder-note--compact">[Note: Confirm egg pricing, juice sizes, and any seasonal jam flavors to add/remove.]</span>
               </div>
             </article>
           </div>
@@ -345,7 +345,7 @@
                   <div>
                     <strong>When</strong>
                     <p>Friday &ndash; Sunday, 9:00 AM until Dusk (or until sold out)</p>
-                    <span class="founder-note founder-note--compact">[Founder Note: Confirm exact open months (e.g., May&ndash;Oct?) and Fri&ndash;Sun hours.]</span>
+                    <span class="founder-note founder-note--compact">[Note: Confirm exact open months (e.g., May&ndash;Oct?) and Fri&ndash;Sun hours.]</span>
                   </div>
                 </li>
                 <li class="logistics-item">
@@ -353,7 +353,7 @@
                   <div>
                     <strong>How It Works</strong>
                     <p>Self-serve honor box. Pay with exact cash in the lockbox or scan the QR code at the stand for Venmo/digital payment.</p>
-                    <span class="founder-note founder-note--compact">[Founder Note: Confirm Venmo handle or other digital payment apps accepted at the stand.]</span>
+                    <span class="founder-note founder-note--compact">[Note: Confirm Venmo handle or other digital payment apps accepted at the stand.]</span>
                   </div>
                 </li>
                 <li class="logistics-item">
@@ -408,12 +408,12 @@
             <div class="collab-collage__item">
               ${renderPhotoButton('collabVase', 'aspect-4-5')}
               <p class="collab-collage__caption">Custom stoneware vessel for Alchemy Distillery</p>
-              <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; swap with real Alchemy Distillery vase photo.]</span>
+              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real Alchemy Distillery vase photo.]</span>
             </div>
             <div class="collab-collage__item">
               ${renderPhotoButton('collabWreath', 'aspect-4-5')}
               <p class="collab-collage__caption">Everlasting coastal dried floral wreath</p>
-              <span class="founder-note founder-note--compact">[Founder Note: Demo photo &mdash; swap with real dried wreath or Katlyn Woodruff tote photo.]</span>
+              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real dried wreath or Katlyn Woodruff tote photo.]</span>
             </div>
           </div>
         </div>
@@ -446,7 +446,7 @@
               <p>
                 Seasonal buckets, bridal bouquets, and table arrangements grown right here in Coos Bay.
               </p>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm booking lead time, DIY bucket minimums, and whether delivery/setup is offered.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm booking lead time, DIY bucket minimums, and whether delivery/setup is offered.]</span>
             </article>
 
             <article class="offering-card">
@@ -455,7 +455,7 @@
               <p>
                 Long-lasting wreaths, shadow-box keepsakes, and custom color-palette arrangements crafted from our summer harvest.
               </p>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm turnaround time, typical price ranges, and whether local pickup only or shipping is available.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm turnaround time, typical price ranges, and whether local pickup only or shipping is available.]</span>
             </article>
 
             <article class="offering-card">
@@ -464,7 +464,7 @@
               <p>
                 Custom-stamped bud vases, tasting-room vessels, and small-batch stoneware runs for local shops and restaurants.
               </p>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm kiln turnaround time (e.g., 4&ndash;6 weeks) and minimum order quantity for wholesale vessels.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm kiln turnaround time (e.g., 4&ndash;6 weeks) and minimum order quantity for wholesale vessels.]</span>
             </article>
           </div>
         </div>
@@ -480,7 +480,7 @@
               <p>
                 Tell us a bit about your date, palette, or vessel ideas. We'll follow up by email with seasonal availability and next steps.
               </p>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm preferred budget ranges below, any extra questions you want to ask, and which email should receive inquiries.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm preferred budget ranges below, any extra questions you want to ask, and which email should receive inquiries.]</span>
             </div>
 
             <form id="custom-inquiry-form" novalidate>
@@ -602,7 +602,7 @@
                 </dd>
               </div>
             </dl>
-            <span class="founder-note founder-note--compact">[Founder Note: Confirm founding year, preferred press email, and any past local press mentions or features to add.]</span>
+            <span class="founder-note founder-note--compact">[Note: Confirm founding year, preferred press email, and any past local press mentions or features to add.]</span>
           </aside>
         </div>
       </section>
@@ -630,7 +630,7 @@
                 <button type="button" class="btn btn--outline btn--sm" data-copy-text="${extendedBio.replace(/"/g, '&quot;')}">Copy</button>
               </div>
               <p>${extendedBio}</p>
-              <span class="founder-note">[Founder Note: Add founding year, favorite coastal crop, and a personal quote for journalists.]</span>
+              <span class="founder-note">[Note: Add founding year, favorite coastal crop, and a personal quote for journalists.]</span>
             </article>
           </div>
 
@@ -667,14 +667,14 @@
               <span class="collab-card__tag">Custom Ceramics</span>
               <h3>Alchemy Distillery</h3>
               <p>Custom wheel-thrown ceramic vases created in our home studio for local tasting room displays.</p>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm description &amp; add link/handle for Alchemy Distillery if desired.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm description &amp; add link/handle for Alchemy Distillery if desired.]</span>
             </article>
 
             <article class="collab-card">
               <span class="collab-card__tag">Local Maker Feature</span>
               <h3>Katlyn Woodruff</h3>
               <p>Collaborative hand-sewn floral totes stocked alongside fresh seasonal stems at the weekend roadside stand.</p>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm description &amp; add Katlyn's Instagram or shop link.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm description &amp; add Katlyn's Instagram or shop link.]</span>
             </article>
 
             <article class="collab-card">
@@ -694,7 +694,7 @@
             <span class="eyebrow">Media Assets</span>
             <h2>Press Photo Grid &amp; Brand Marks</h2>
             <p>Click any thumbnail to inspect full-size in the on-site viewer. High-resolution print files will be bundled in the downloadable kit.</p>
-            <span class="founder-note founder-note--compact">[Founder Note: All 4 press thumbnails below are AI demo placeholders &mdash; replace with real high-res photography &amp; photographer credit before sharing with media.]</span>
+            <span class="founder-note founder-note--compact">[Note: All 4 press thumbnails below are AI demo placeholders &mdash; replace with real high-res photography &amp; photographer credit before sharing with media.]</span>
           </div>
 
           <div class="press-assets-layout">
@@ -732,7 +732,7 @@
               <button type="button" class="btn btn--primary" id="download-kit-btn">
                 Download Media Kit (.zip placeholder)
               </button>
-              <span class="founder-note founder-note--compact">[Founder Note: Confirm final logo/stamp artwork &amp; attach real .zip media kit.]</span>
+              <span class="founder-note founder-note--compact">[Note: Confirm final logo/stamp artwork &amp; attach real .zip media kit.]</span>
             </aside>
           </div>
         </div>

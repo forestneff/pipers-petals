@@ -870,10 +870,6 @@ p {
   align-items: start;
 }
 
-.collab-collage__item:nth-child(2) {
-  margin-top: 1.75rem;
-}
-
 .collab-collage__caption {
   margin-top: 0.5rem;
   font-size: 0.8125rem;
@@ -1576,10 +1572,6 @@ p {
 
   .follow-strip__actions {
     justify-content: flex-start;
-  }
-
-  .collab-collage__item:nth-child(2) {
-    margin-top: 0;
   }
 
   .site-footer__brand {

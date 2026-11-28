@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — Piper's Petals</title>
+  <script>
+    (function () {
+      var fullPath = window.location.pathname + window.location.search + window.location.hash;
+      sessionStorage.setItem('pp_redirect', fullPath);
+      var match = window.location.pathname.match(/^(\/[^/]+)\//);
+      var base = match && match[1] === '/pipers-petals' ? '/pipers-petals/' : '/';
+      window.location.replace(base);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

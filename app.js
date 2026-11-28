@@ -105,7 +105,7 @@
       <iframe
         class="map-card__embed"
         title="Map showing Piper's Petals roadside stand at the corner of Norby Ln and Olive Barber Rd, Coos Bay, OR"
-        src="https://maps.google.com/maps?q=Norby%20Ln%20%26%20Olive%20Barber%20Rd%2C%20Coos%20Bay%2C%20OR%2097420&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        src="https://maps.google.com/maps?q=Norby%20Ln%20%26%20Olive%20Barber%20Rd%2C%20Coos%20Bay%2C%20OR%2097420&t=&z=18&ie=UTF8&iwloc=&output=embed"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen

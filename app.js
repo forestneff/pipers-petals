@@ -100,40 +100,16 @@
     external: `<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`
   };
 
-  function renderLocationMapSvg() {
+  function renderLocationMapEmbed() {
     return `
-      <svg class="map-card__svg" viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated map showing the Piper's Petals roadside stand at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon">
-        <rect width="420" height="290" fill="#EFECE4" />
-        <!-- Soft coastal topographic contours -->
-        <path d="M-10 65 C 80 40, 150 95, 250 72 C 330 55, 380 85, 435 60" stroke="#DFDAD0" stroke-width="1.5" fill="none" />
-        <path d="M-10 220 C 90 195, 190 250, 290 225 C 350 210, 395 235, 435 215" stroke="#DFDAD0" stroke-width="1.5" fill="none" />
-        <!-- Soft sage orchard / pasture blocks -->
-        <rect x="24" y="24" width="142" height="96" rx="10" fill="#5C6F5B" opacity="0.11" />
-        <rect x="234" y="168" width="160" height="98" rx="10" fill="#5C6F5B" opacity="0.09" />
-        <!-- Olive Barber Rd (Horizontal / gentle curve) -->
-        <path d="M 0 148 Q 210 142 420 156" stroke="#FAF8F4" stroke-width="22" />
-        <path d="M 0 148 Q 210 142 420 156" stroke="#DFDAD0" stroke-width="1.5" stroke-dasharray="6 6" />
-        <!-- Norby Ln (Vertical) -->
-        <path d="M 196 0 L 196 290" stroke="#FAF8F4" stroke-width="18" />
-        <path d="M 196 0 L 196 290" stroke="#DFDAD0" stroke-width="1.5" stroke-dasharray="6 6" />
-        <!-- Road Labels -->
-        <text x="34" y="152" fill="#5E5A54" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2">OLIVE BARBER RD</text>
-        <text x="200" y="256" fill="#5E5A54" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" transform="rotate(-90 200 256)">NORBY LN</text>
-        <!-- Stand Pin at the Corner -->
-        <circle cx="176" cy="126" r="22" fill="#D89A8E" opacity="0.28" />
-        <circle cx="176" cy="126" r="11" fill="#5C6F5B" stroke="#FAF8F4" stroke-width="3" />
-        <!-- Pin Callout Pill -->
-        <rect x="196" y="76" width="184" height="46" rx="10" fill="#FAF8F4" stroke="#DFDAD0" stroke-width="1.2" />
-        <text x="210" y="96" fill="#2B2926" font-family="'Fraunces', serif" font-size="13" font-weight="600">Piper's Petals Stand</text>
-        <text x="210" y="112" fill="#5C6F5B" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600">FRI–SUN &bull; 9AM–DUSK</text>
-        <!-- Compass & Region Tag -->
-        <text x="24" y="268" fill="#5E5A54" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">COOS BAY, OREGON</text>
-        <g transform="translate(382, 42)" stroke="#5E5A54" stroke-width="1.2">
-          <circle cx="0" cy="0" r="14" fill="#FAF8F4" stroke="#DFDAD0" />
-          <path d="M0 -8 L0 8 M-5 0 L5 0" />
-          <text x="-3.5" y="-17" fill="#5E5A54" stroke="none" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" font-weight="600">N</text>
-        </g>
-      </svg>
+      <iframe
+        class="map-card__embed"
+        title="Map showing Piper's Petals roadside stand at the corner of Norby Ln and Olive Barber Rd, Coos Bay, OR"
+        src="https://maps.google.com/maps?q=Norby%20Ln%20%26%20Olive%20Barber%20Rd%2C%20Coos%20Bay%2C%20OR%2097420&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
     `;
   }
 
@@ -379,7 +355,7 @@
             </div>
 
             <div class="map-card">
-              ${renderLocationMapSvg()}
+              ${renderLocationMapEmbed()}
               <div class="map-card__footer">
                 <span class="map-card__coords">Norby Ln &amp; Olive Barber Rd &bull; Coos Bay</span>
                 <a

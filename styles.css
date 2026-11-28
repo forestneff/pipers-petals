@@ -785,12 +785,13 @@ p {
   gap: 1rem;
 }
 
-.map-card__svg {
+.map-card__embed {
   width: 100%;
-  height: auto;
+  height: 290px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
   display: block;
+  background-color: var(--bg-secondary);
 }
 
 .map-card__footer {

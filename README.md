@@ -1,6 +1,6 @@
 # Piper's Petals — Demo Website
 
-Interactive editorial prototype for **Piper's Petals** (founded by **Faith Neff** in Coos Bay, Oregon) — a micro-flower farm, home stoneware pottery studio, and weekend honor-box roadside stand at the corner of Norby Ln & Olive Barber Rd.
+Interactive editorial prototype for **Piper's Petals** (founded by **Faith Neff** in Coos Bay, Oregon) — a micro-flower farm, small-batch stoneware pottery maker, and weekend honor-box roadside stand at the corner of Norby Ln & Olive Barber Rd.
 
 ## Live Preview (GitHub Pages)
 - **Site URL:** `https://forestneff.github.io/pipers-petals/`

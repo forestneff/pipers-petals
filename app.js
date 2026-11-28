@@ -49,35 +49,35 @@
       alt: 'Grower holding freshly cut zinnias and dahlias in the Coos Bay cutting garden with Piper and laying ducks nearby',
       category: 'Our Lil Farm',
       title: 'Morning Rounds with Piper & the Flock',
-      caption: 'Early coastal mornings tending the heirloom cutting patch, orchard trees, and pond-raised ducks Rosie and Harley in Coos Bay, Oregon.'
+      caption: 'Early coastal mornings tending the cutting patch, orchard trees, and our pond-raised flock of ducks in Coos Bay, Oregon.'
     },
     pillarFlorals: {
       src: `${ASSET_PREFIX}pillar-florals.jpg`,
       alt: 'Kraft-paper wrapped bouquets and mason jar floral arrangement featuring Queeny Lime zinnias, dahlias, and strawflowers',
       category: 'Grown by Seed',
       title: 'Fresh & Dried Seasonal Florals',
-      caption: 'Wrapped bouquets ($10), dahlia bunches ($10), mason jar arrangements ($15), dried wreaths, and mini bouquet magnets harvested in the cool morning sun.'
+      caption: 'Seasonal bouquets, dahlia bunches, mason jar arrangements, dried wreaths, and mini bouquet magnets harvested in Coos Bay.'
     },
     pillarPottery: {
       src: `${ASSET_PREFIX}pillar-pottery.jpg`,
       alt: 'Wheel-thrown stoneware bud vases and textured ceramic stem vessels on a sunlit studio shelf',
       category: 'Made by Hand',
       title: 'Small-Batch Stoneware Pottery',
-      caption: 'Wheel-thrown bud vases and textured stem vessels glazed in warm coastal tones inside our home pottery studio to pair directly with seasonal stems.'
+      caption: 'Wheel-thrown bud vases and textured stoneware vessels made in small batches to pair with seasonal stems.'
     },
     pillarHomestead: {
       src: `${ASSET_PREFIX}pillar-homestead.jpg`,
       alt: 'Pastel green duck eggs in a ceramic bowl, bottled golden unsprayed apple juice, and small-batch blackberry and spiced plum jams',
       category: 'Orchard & Homestead',
       title: 'Orchard Preserves, Apple Juice & Duck Eggs',
-      caption: 'Fresh green duck & chicken eggs, flash-pasteurized unsprayed apple juice, and low-sugar small-batch jams (Blackberry, Vanilla Pear, Spiced Plum) plus Plum BBQ Sauce.'
+      caption: 'Fresh duck & chicken eggs, flash-pasteurized unsprayed apple juice, and small-batch low-sugar jams (Blackberry, Vanilla Pear, Spiced Plum) plus Plum BBQ Sauce.'
     },
     collabVase: {
       src: `${ASSET_PREFIX}collab-vase.jpg`,
       alt: 'Bespoke hand-thrown stoneware ceramic vase with coastal blooms on a tasting-room bar counter',
       category: 'Local Collaboration',
       title: 'Custom Stoneware Vessels for Alchemy Distillery',
-      caption: 'Bespoke wheel-thrown stoneware vases created in our home studio for fellow South Coast maker Alchemy Distillery tasting room displays.'
+      caption: 'Custom wheel-thrown stoneware vases created for fellow South Coast maker Alchemy Distillery.'
     },
     collabWreath: {
       src: `${ASSET_PREFIX}collab-wreath.jpg`,
@@ -197,19 +197,19 @@
             <figure class="bio-card__figure">
               ${renderPhotoButton('growerPortrait', 'aspect-4-5')}
               <figcaption class="bio-card__caption">
-                Morning rounds with Piper &amp; the laying ducks.
+                Morning rounds with Piper &amp; the flock.
               </figcaption>
-              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; replace with a candid photo of Faith with Piper &amp; the ducks (Rosie &amp; Harley).]</span>
+              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; replace with a candid photo of Faith with Piper &amp; the flock.]</span>
             </figure>
 
             <div class="bio-card__body">
               <span class="eyebrow">Our Lil Farm</span>
               <h2>Rooted in slow coastal mornings and handmade craft</h2>
               <p>
-                Welcome to Piper's Petals&mdash;a small-scale cutting patch, orchard, and home pottery studio in Coos Bay. What started with a love for heirloom zinnias, dahlias, and wheel-thrown stoneware has grown into a weekend neighborhood stand stocked with fresh bouquets, unsprayed apple juice, low-sugar jams, and green duck eggs from Rosie and Harley.
+                Welcome to Piper's Petals&mdash;a small-scale cutting patch, orchard, and handmade pottery project in Coos Bay. What started with a love for seasonal blooms and wheel-thrown stoneware has grown into a weekend neighborhood stand stocked with fresh bouquets, unsprayed apple juice, low-sugar jams, and fresh duck eggs from our flock.
               </p>
               <p>
-                <span class="founder-note">[Note: Add 2&ndash;3 sentences on how Piper's Petals started, what year you began, and what you love most about growing on the South Coast.]</span>
+                <span class="founder-note">[Note: Draft intro &mdash; replace with 2&ndash;3 sentences in Faith's voice on how Piper's Petals started, where/how the pottery is made, and favorite farm details.]</span>
               </p>
             </div>
           </div>
@@ -219,6 +219,7 @@
             <div>
               <p class="follow-strip__lead">Want to know when the stand is freshly stocked?</p>
               <p class="follow-strip__sub">Real-time restock &amp; sell-out updates happen on Instagram Stories.</p>
+              <span class="founder-note founder-note--compact">[Note: No email list is set up yet &mdash; keep this email signup if you want to connect one later, or remove it and use Instagram only.]</span>
             </div>
             <div class="follow-strip__actions">
               <a
@@ -285,20 +286,20 @@
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real studio stoneware &amp; bud vase photos.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real stoneware &amp; bud vase photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Handmade Pottery</h3>
                 <p class="pillar-card__desc">
-                  Small-batch stoneware bud vases, stem vessels, and everyday pieces thrown and glazed in our home studio to pair with seasonal stems.
+                  Small-batch stoneware bud vases, stem vessels, and everyday pieces thrown and glazed by hand to pair with seasonal stems.
                 </p>
               </div>
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Typical Stand Menu</span>
                 <p class="pillar-card__menu-items">
-                  Wheel-Thrown Bud Vases &bull; Textured Stem Vessels &bull; Custom Studio Commissions
+                  Wheel-Thrown Bud Vases &bull; Textured Stem Vessels &bull; Custom Commissions
                 </p>
-                <span class="founder-note founder-note--compact">[Note: Add typical price ranges for bud vases &amp; larger vessels if you'd like them listed.]</span>
+                <span class="founder-note founder-note--compact">[Note: Confirm vessel types/price ranges and whether to mention where the pottery is made.]</span>
               </div>
             </article>
 
@@ -345,15 +346,15 @@
                   <div>
                     <strong>When</strong>
                     <p>Friday &ndash; Sunday, 9:00 AM until Dusk (or until sold out)</p>
-                    <span class="founder-note founder-note--compact">[Note: Confirm exact open months (e.g., May&ndash;Oct?) and Fri&ndash;Sun hours.]</span>
+                    <span class="founder-note founder-note--compact">[Note: Placeholder schedule &mdash; confirm actual open days, hours, and seasonal months.]</span>
                   </div>
                 </li>
                 <li class="logistics-item">
                   <span class="logistics-item__icon">${ICONS.box}</span>
                   <div>
                     <strong>How It Works</strong>
-                    <p>Self-serve honor box. Pay with exact cash in the lockbox or scan the QR code at the stand for Venmo/digital payment.</p>
-                    <span class="founder-note founder-note--compact">[Note: Confirm Venmo handle or other digital payment apps accepted at the stand.]</span>
+                    <p>Self-serve roadside honor stand.</p>
+                    <span class="founder-note founder-note--compact">[Note: Confirm accepted payment methods (exact cash lockbox, Venmo/QR code, etc.).]</span>
                   </div>
                 </li>
                 <li class="logistics-item">
@@ -555,8 +556,8 @@
   }
 
   function renderPressPage() {
-    const shortBio = `Piper's Petals is a micro-flower farm, home ceramic studio, and weekend honor-box roadside stand in Coos Bay, Oregon. Rooted on the Southern Oregon Coast, the farm pairs heirloom cut flowers and dried botanicals with wheel-thrown stoneware pottery, unsprayed orchard preserves, and pond-raised duck eggs.`;
-    const extendedBio = `Tucked at the corner of Norby Lane and Olive Barber Road in Coos Bay, Piper's Petals brings together small-scale flower farming, wheel-thrown ceramics, and low-waste homestead preserving. Each weekend from Friday through Sunday, neighbors stop by the self-serve honor stand for freshly harvested Queeny Lime zinnias, Eveline dahlias, handmade bud vases, flash-pasteurized unsprayed apple juice, small-batch low-sugar jams, and pastel green duck eggs from Rosie and Harley. Beyond the stand, Piper's Petals collaborates with fellow South Coast makers and local businesses on bespoke stoneware vessels and seasonal botanicals.`;
+    const shortBio = `Piper's Petals is a micro-flower farm, small-batch pottery maker, and weekend honor-box roadside stand in Coos Bay, Oregon. Rooted on the Southern Oregon Coast, Piper's Petals pairs seasonal cut flowers and dried botanicals with wheel-thrown stoneware pottery, unsprayed orchard preserves, and fresh duck eggs.`;
+    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Piper's Petals brings together small-scale flower farming, wheel-thrown stoneware pottery, and small-batch homestead preserving. On weekends, neighbors stop by the self-serve roadside stand for freshly harvested Queeny Lime zinnias, Eveline dahlias, handmade bud vases, flash-pasteurized unsprayed apple juice, low-sugar jams, and fresh duck eggs from our flock. Beyond the stand, Piper's Petals collaborates with fellow South Coast makers and local businesses on bespoke stoneware vessels and seasonal botanicals.`;
 
     return `
       <!-- Section 1: EPK Header & Quick Fact Sheet -->
@@ -566,12 +567,13 @@
             <span class="eyebrow">Electronic Press Kit</span>
             <h1>Piper's Petals &mdash; Coos Bay, Oregon</h1>
             <p class="page-hero__sub">
-              Story angles, brand facts, local collaborations, and high-resolution press assets for media, tourism features, and wholesale partners.
+              Story angles, brand facts, local collaborations, and press assets for media, tourism features, and wholesale partners.
             </p>
             <div class="cta-group">
               <button type="button" class="btn btn--primary btn--sm" id="print-epk-btn">Print / Save EPK as PDF</button>
-              <a href="mailto:hello@piperspetals.com" class="btn btn--outline btn--sm">Press Contact: hello@piperspetals.com</a>
+              <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">DM @pipers.petals.or</a>
             </div>
+            <span class="founder-note founder-note--compact">[Note: Add a direct press email button once your email/domain is finalized.]</span>
           </div>
 
           <aside class="fact-box" aria-label="At-a-Glance Fact Sheet">
@@ -587,22 +589,22 @@
               </div>
               <div>
                 <dt>Offerings</dt>
-                <dd>Cut flowers, dried botanicals, wheel-thrown stoneware pottery, unsprayed orchard preserves &amp; juice, heritage duck eggs</dd>
+                <dd>Cut flowers, dried botanicals, wheel-thrown stoneware pottery, unsprayed orchard preserves &amp; juice, duck &amp; chicken eggs</dd>
               </div>
               <div>
                 <dt>Stand Location</dt>
-                <dd>Corner of Norby Ln &amp; Olive Barber Rd (Fri&ndash;Sun, 9am&ndash;Dusk)</dd>
+                <dd>Corner of Norby Ln &amp; Olive Barber Rd</dd>
               </div>
               <div>
                 <dt>Social &amp; Contact</dt>
                 <dd>
                   <a class="text-link" href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
                   &nbsp;|&nbsp;
-                  <a class="text-link" href="mailto:hello@piperspetals.com">hello@piperspetals.com</a>
+                  <span>Email: [TBD]</span>
                 </dd>
               </div>
             </dl>
-            <span class="founder-note founder-note--compact">[Note: Confirm founding year, preferred press email, and any past local press mentions or features to add.]</span>
+            <span class="founder-note founder-note--compact">[Note: Add confirmed stand hours, founding year, press email, and any past local press mentions.]</span>
           </aside>
         </div>
       </section>
@@ -622,6 +624,7 @@
                 <button type="button" class="btn btn--outline btn--sm" data-copy-text="${shortBio.replace(/"/g, '&quot;')}">Copy</button>
               </div>
               <p>${shortBio}</p>
+              <span class="founder-note founder-note--compact">[Note: Draft bio &mdash; edit for voice and factual accuracy before sharing.]</span>
             </article>
 
             <article class="press-bio-card">
@@ -630,7 +633,7 @@
                 <button type="button" class="btn btn--outline btn--sm" data-copy-text="${extendedBio.replace(/"/g, '&quot;')}">Copy</button>
               </div>
               <p>${extendedBio}</p>
-              <span class="founder-note">[Note: Add founding year, favorite coastal crop, and a personal quote for journalists.]</span>
+              <span class="founder-note founder-note--compact">[Note: Draft bio &mdash; add founding year, favorite coastal crop, and a personal quote for journalists.]</span>
             </article>
           </div>
 
@@ -638,17 +641,17 @@
             <article class="angle-card">
               <span class="eyebrow">Angle 01</span>
               <h3>The Modern Coastal Honor Stand</h3>
-              <p>Reviving neighborly self-serve farmstands on the Southern Oregon Coast with QR-enabled honor-box pickup and hyper-local weekend harvests.</p>
+              <p>Reviving neighborly self-serve farmstands on the Southern Oregon Coast with hyper-local weekend harvests.</p>
             </article>
             <article class="angle-card">
               <span class="eyebrow">Angle 02</span>
               <h3>Soil to Stoneware</h3>
-              <p>How one Coos Bay maker grows the heirloom blooms from seed and throws the stoneware bud vases that hold them.</p>
+              <p>How one Coos Bay maker grows the blooms from seed and throws the stoneware bud vases that hold them.</p>
             </article>
             <article class="angle-card">
               <span class="eyebrow">Angle 03</span>
-              <h3>Zero-Waste Homestead Craft</h3>
-              <p>Turning unsprayed orchard fruit and pond-raised duck eggs into small-batch coastal goods like low-sugar jams and fresh apple juice.</p>
+              <h3>Small-Batch Homestead Craft</h3>
+              <p>Turning unsprayed orchard fruit and farm-raised eggs into seasonal coastal goods like low-sugar jams and fresh apple juice.</p>
             </article>
           </div>
         </div>
@@ -666,7 +669,7 @@
             <article class="collab-card">
               <span class="collab-card__tag">Custom Ceramics</span>
               <h3>Alchemy Distillery</h3>
-              <p>Custom wheel-thrown ceramic vases created in our home studio for local tasting room displays.</p>
+              <p>Custom wheel-thrown ceramic vases created for local tasting room displays.</p>
               <span class="founder-note founder-note--compact">[Note: Confirm description &amp; add link/handle for Alchemy Distillery if desired.]</span>
             </article>
 
@@ -728,11 +731,11 @@
               <span class="eyebrow">Official Brand Mark</span>
               ${renderStampPreviewSvg()}
               <h3>Circular Brand Stamp</h3>
-              <p>Includes SVG + transparent PNG marks in Warm Linen, Rich Loam, Queeny Sage, and Blackberry Jam.</p>
+              <p>Logo and brand mark files for press and partner use.</p>
               <button type="button" class="btn btn--primary" id="download-kit-btn">
                 Download Media Kit (.zip placeholder)
               </button>
-              <span class="founder-note founder-note--compact">[Note: Confirm final logo/stamp artwork &amp; attach real .zip media kit.]</span>
+              <span class="founder-note founder-note--compact">[Note: Replace with final logo/stamp artwork &amp; attach a real .zip media kit when ready.]</span>
             </aside>
           </div>
         </div>
@@ -961,7 +964,7 @@
       }
 
       feedback.classList.remove('form-feedback--error');
-      feedback.textContent = `You're on the list! We'll send seasonal weekend stand alerts to ${value}.`;
+      feedback.textContent = `Demo only — no email list is connected yet (captured ${value} locally).`;
       input.value = '';
     });
   }
@@ -1010,7 +1013,7 @@
           <span class="eyebrow">Inquiry Received (Demo Mode)</span>
           <h3>Thank you, ${escapeHtml(name)}!</h3>
           <p>
-            Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} has been logged in this demo. When the live site launches, this form will deliver directly to Piper's Petals and reply to <strong>${escapeHtml(email)}</strong> within 2&ndash;3 coastal mornings.
+            Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} was submitted in demo mode. Once the live form is connected, inquiries will deliver directly to Piper's Petals so we can follow up at <strong>${escapeHtml(email)}</strong>.
           </p>
           <button type="button" class="btn btn--outline btn--sm" id="reset-inquiry-btn">Send Another Inquiry</button>
         </div>

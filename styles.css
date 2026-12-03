@@ -810,7 +810,7 @@ p {
   margin-top: 0.1rem;
 }
 
-.logistics-item strong {
+.logistics-item > div > strong {
   display: block;
   font-size: 0.875rem;
   font-weight: 600;

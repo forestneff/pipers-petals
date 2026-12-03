@@ -91,7 +91,7 @@
     clock: `<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
     box: `<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V8H4v4"></path><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"></path><path d="M10 12h4"></path><path d="M2 8l2-4h16l2 4"></path></svg>`,
     spark: `<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
-    zoom: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>`,
+    zoom: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>`,
     external: `<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`
   };
 
@@ -192,16 +192,16 @@
             <figure class="bio-card__figure">
               ${renderPhotoButton('growerPortrait', 'aspect-4-5')}
               <figcaption class="bio-card__caption">
-                Seasonal cutting patch &amp; orchard in Coos Bay.
+                Seasonal cutting patch &amp; orchard in Coos Bay
               </figcaption>
               <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with a real garden/harvest photo.]</span>
             </figure>
 
             <div class="bio-card__body">
-              <span class="eyebrow">Our Lil Farm</span>
+              <span class="eyebrow">Our lil farm</span>
               <h2>Rooted in slow coastal mornings and handmade craft</h2>
               <p>
-                Welcome to Piper's Petals&mdash;a small-scale cutting patch, orchard, and handmade pottery venture in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks (including Rosie and Harley), our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, unsprayed orchard fruit and juice, small-batch jams, and local honey.
+                Piper's Petals is a small-scale cutting patch, orchard, and handmade pottery venture in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks (including Rosie and Harley), our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, unsprayed orchard fruit and juice, small-batch jams, and local honey.
               </p>
               <p>
                 <span class="founder-note">[Note: Optional 1&ndash;2 sentences on the year you started and what inspired Piper's Petals.]</span>
@@ -342,7 +342,7 @@
             <div class="shippable-band__cards">
               <div class="offerings-grid">
                 <article class="offering-card">
-                  <span class="offering-card__num">01 &bull; LOCAL ONLY</span>
+                  <span class="offering-card__num">Local only</span>
                   <h3>Event Flower Buckets</h3>
                   <p>
                     DIY bulk bloom buckets for smaller gatherings, tailored to what's blooming in our cutting patch. Please reach out 2&ndash;4 weeks ahead.
@@ -350,7 +350,7 @@
                 </article>
 
                 <article class="offering-card">
-                  <span class="offering-card__num">02 &bull; PICKUP OR SHIP</span>
+                  <span class="offering-card__num">Pickup or ship</span>
                   <h3>Custom Dried Florals</h3>
                   <p>
                     Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom color-palette arrangements&mdash;usually ready within a few days.
@@ -358,7 +358,7 @@
                 </article>
 
                 <article class="offering-card">
-                  <span class="offering-card__num">03 &bull; PICKUP OR SHIP</span>
+                  <span class="offering-card__num">Pickup or ship</span>
                   <h3>Pottery &amp; Seasonal Luminaries</h3>
                   <p>
                     Ask about currently available bud vases, stem vessels, or seasonal ceramic Christmas tree luminaries.
@@ -454,7 +454,7 @@
         <div class="container">
           <div class="offerings-grid">
             <article class="offering-card">
-              <span class="offering-card__num">01 &bull; EVENT BUCKETS</span>
+              <span class="offering-card__num">Local only</span>
               <h3>Event Flower Buckets &amp; Small Gatherings</h3>
               <p>
                 DIY bulk bloom buckets and seasonal stems tailored to what's blooming in our Coos Bay cutting patch. Please reach out 2 to 4 weeks ahead of your event date.
@@ -462,7 +462,7 @@
             </article>
 
             <article class="offering-card">
-              <span class="offering-card__num">02 &bull; DRIED BOTANICALS</span>
+              <span class="offering-card__num">Pickup or ship</span>
               <h3>Custom Dried Florals</h3>
               <p>
                 Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
@@ -470,7 +470,7 @@
             </article>
 
             <article class="offering-card">
-              <span class="offering-card__num">03 &bull; CERAMICS</span>
+              <span class="offering-card__num">Pickup or ship</span>
               <h3>Handmade Pottery &amp; Seasonal Luminaries</h3>
               <p>
                 Inquire about currently available bud vases, stem vessels, or seasonal pieces like ceramic Christmas tree luminaries (local pickup or shipping available).
@@ -651,17 +651,17 @@
 
           <div class="angles-grid">
             <article class="angle-card">
-              <span class="eyebrow">Angle 01</span>
+              <span class="eyebrow">Stewardship</span>
               <h3>Stewardship &amp; Community Roots</h3>
               <p>How Wild Rivers Land Trust's Volunteer of the Year brings conservation-minded growing to a neighborhood roadside stand in Coos Bay.</p>
             </article>
             <article class="angle-card">
-              <span class="eyebrow">Angle 02</span>
+              <span class="eyebrow">Honor stand</span>
               <h3>The Modern Coastal Honor Stand</h3>
               <p>Reviving neighborly self-serve farmstands on the Southern Oregon Coast with Venmo QR honor-box pickup and fair-weather seasonal harvests.</p>
             </article>
             <article class="angle-card">
-              <span class="eyebrow">Angle 03</span>
+              <span class="eyebrow">Craft</span>
               <h3>Soil to Stoneware</h3>
               <p>Growing heirloom blooms from seed and crafting handmade stoneware bud vases and seasonal luminaries on the South Coast.</p>
             </article>
@@ -998,8 +998,8 @@
 
       panel.innerHTML = `
         <div class="confirmation-box">
-          <span class="eyebrow">Inquiry Received (Demo Mode)</span>
-          <h3>Thank you, ${escapeHtml(name)}!</h3>
+          <span class="eyebrow">Inquiry received (demo mode)</span>
+          <h3>Thank you, ${escapeHtml(name)}</h3>
           <p>
             Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} was submitted in demo mode. On the live site, inquiries will route to <strong>${CONTACT_EMAIL}</strong> so we can reply to <strong>${escapeHtml(email)}</strong>.
           </p>

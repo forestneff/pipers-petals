@@ -1,13 +1,13 @@
-# Piper's Petals — Demo Website
+# Piper's Petals — Website (v2 — Post-Founder Review)
 
-Interactive editorial prototype for **Piper's Petals** (founded by **Faith Neff** in Coos Bay, Oregon) — a micro-flower farm, small-batch stoneware pottery maker, and weekend honor-box roadside stand at the corner of Norby Ln & Olive Barber Rd.
+Editorial micro-flower farm, handmade stoneware pottery, and roadside honor-box stand website for **Piper's Petals** (founded by **Faith Neff** in Coos Bay, Oregon) at the corner of Norby Ln & Olive Barber Rd.
 
 ## Live Preview (GitHub Pages)
 - **Site URL:** `https://forestneff.github.io/pipers-petals/`
 - **Routes:**
   - Home: `/` (`/#story`, `/#visit`)
   - Custom & Events: `/custom`
-  - Press & Collaborations (EPK): `/press`
+  - Press & Recognition (EPK): `/press`
 
 ## Local Preview
 ```bash
@@ -15,5 +15,6 @@ node serve.mjs
 ```
 Then open `http://127.0.0.1:4173`.
 
-## Reviewing Demo Placeholders
-Highlighted `[Note: ...]` tags mark copy slots awaiting Faith's input (origin story details, event lead times/bucket options, and press quotes).
+## Remaining Open Items
+- Swap demo placeholder photos in `assets/images/` with Faith's real stand, floral, pottery, and orchard photographs.
+- Optional: Add 1–2 sentences on the founding year/inspiration in `#story` and attach the final `.zip` media kit on `/press`.

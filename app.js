@@ -1,10 +1,12 @@
 /* ==========================================================================
-   Piper's Petals — Interactive Demo Application
-   Client-side routing, on-site lightbox gallery, and interactive form states
+   Piper's Petals — Interactive Website Application (v2 — Post-Founder Review)
+   Client-side routing, on-site lightbox gallery, and interactive inquiry form
    ========================================================================== */
 
 (() => {
   const USE_HASH_ROUTING = window.location.protocol === 'file:';
+  const STAND_MAP_URL = 'https://maps.app.goo.gl/ZpjkivodPdZALpiy5';
+  const CONTACT_EMAIL = 'info@piperspetals.com';
 
   /* ------------------------------------------------------------------------
      Base Path Resolution (Supports GitHub Pages subpath /pipers-petals/
@@ -42,54 +44,47 @@
       alt: 'Morning harvest buckets of Queeny Lime zinnias, blush dahlias, and snapdragons on a rustic cedar roadside stand in Coos Bay',
       category: 'Roadside Honor Stand',
       title: 'Morning Harvest at Norby Ln & Olive Barber Rd',
-      caption: 'Freshly cut Queeny Lime zinnias, Eveline dahlias, and snapdragons stocked in galvanized buckets for weekend honor-box pickup on the Southern Oregon Coast.'
+      caption: 'Freshly cut seasonal blooms stocked in galvanized buckets on fair-weather weekends at our honor-box roadside stand in Coos Bay, Oregon.'
     },
     growerPortrait: {
       src: `${ASSET_PREFIX}grower-portrait.jpg`,
-      alt: 'Grower holding freshly cut zinnias and dahlias in the Coos Bay cutting garden with Piper and laying ducks nearby',
+      alt: 'Cutting garden harvest of seasonal zinnias and dahlias on the Southern Oregon Coast',
       category: 'Our Lil Farm',
-      title: 'Morning Rounds with Piper & the Flock',
-      caption: 'Early coastal mornings tending the cutting patch, orchard trees, and our pond-raised flock of ducks in Coos Bay, Oregon.'
+      title: 'Coastal Cutting Patch & Micro-Farm',
+      caption: 'Growing seasonal blooms from seed alongside our orchard and flock of laying ducks in Coos Bay, Oregon.'
     },
     pillarFlorals: {
       src: `${ASSET_PREFIX}pillar-florals.jpg`,
       alt: 'Kraft-paper wrapped bouquets and mason jar floral arrangement featuring Queeny Lime zinnias, dahlias, and strawflowers',
       category: 'Grown by Seed',
       title: 'Fresh & Dried Seasonal Florals',
-      caption: 'Seasonal bouquets, dahlia bunches, mason jar arrangements, dried wreaths, and mini bouquet magnets harvested in Coos Bay.'
+      caption: 'Wrapped bouquets ($25), mason jar arrangements ($15), statice bunches ($8), dried wreaths ($50), and mini bouquet magnets ($5) — dependent on what is in bloom.'
     },
     pillarPottery: {
       src: `${ASSET_PREFIX}pillar-pottery.jpg`,
-      alt: 'Wheel-thrown stoneware bud vases and textured ceramic stem vessels on a sunlit studio shelf',
+      alt: 'Wheel-thrown stoneware bud vases and textured ceramic stem vessels on a sunlit wooden shelf',
       category: 'Made by Hand',
       title: 'Small-Batch Stoneware Pottery',
-      caption: 'Wheel-thrown bud vases and textured stoneware vessels made in small batches to pair with seasonal stems.'
+      caption: 'Wheel-thrown bud vases, textured stem vessels, and seasonal ceramic pieces like Christmas tree luminaries crafted in small batches.'
     },
     pillarHomestead: {
       src: `${ASSET_PREFIX}pillar-homestead.jpg`,
-      alt: 'Pastel green duck eggs in a ceramic bowl, bottled golden unsprayed apple juice, and small-batch blackberry and spiced plum jams',
+      alt: 'Duck eggs in a ceramic bowl, bottled unsprayed apple juice, and small-batch jams on a farm table',
       category: 'Orchard & Homestead',
-      title: 'Orchard Preserves, Apple Juice & Duck Eggs',
-      caption: 'Fresh duck & chicken eggs, flash-pasteurized unsprayed apple juice, and small-batch low-sugar jams (Blackberry, Vanilla Pear, Spiced Plum) plus Plum BBQ Sauce.'
+      title: 'Orchard Fruit, Apple Juice, Eggs & Local Honey',
+      caption: 'Duck & chicken eggs ($5/doz), unsprayed apple juice ($10), seasonal 5 lb bags of apples & Asian pears, quart baskets of plums, assorted jams, Plum BBQ sauce, and local honey (Katie\'s Bees).'
     },
-    collabVase: {
-      src: `${ASSET_PREFIX}collab-vase.jpg`,
-      alt: 'Bespoke hand-thrown stoneware ceramic vase with coastal blooms on a tasting-room bar counter',
-      category: 'Local Collaboration',
-      title: 'Custom Stoneware Vessels for Alchemy Distillery',
-      caption: 'Custom wheel-thrown stoneware vases created for fellow South Coast maker Alchemy Distillery.'
-    },
-    collabWreath: {
+    shippableWreath: {
       src: `${ASSET_PREFIX}collab-wreath.jpg`,
       alt: 'Handcrafted everlasting dried strawflower and coastal grass wreath hanging on weathered cedar wood',
-      category: 'Custom Dried Florals',
-      title: 'Everlasting Coastal Dried Wreath',
-      caption: 'Long-lasting dried floral wreath crafted from summer-harvested strawflowers, statice, and coastal grasses.'
+      category: 'Available to Ship',
+      title: 'Everlasting Dried Floral Wreath ($50)',
+      caption: 'Long-lasting dried floral wreath crafted from summer-harvested strawflowers, statice, and coastal botanicals. Available for local pickup or shipping.'
     }
   };
 
   /* ------------------------------------------------------------------------
-     SVG Helpers (Icons, Illustrated Intersection Map, Circular Stamp)
+     SVG Helpers (Icons, Map Embed, Circular Stamp)
      ------------------------------------------------------------------------ */
   const ICONS = {
     pin: `<svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>`,
@@ -171,11 +166,11 @@
             <span class="eyebrow">Coos Bay &bull; Southern Oregon Coast</span>
             <h1>Seasonal Flowers, Handmade Pottery &amp; Small-Batch Preserves</h1>
             <p class="hero__subcopy">
-              Grown from seed, thrown by hand, and stocked each weekend at our honor-box roadside stand on the corner of Norby Lane and Olive Barber Road.
+              Grown from seed, thrown by hand, and stocked on fair-weather weekends at our honor-box roadside stand on the corner of Norby Lane and Olive Barber Road.
             </p>
             <div class="cta-group">
               <a href="/#visit" class="btn btn--primary" data-route="/" data-anchor="visit">Plan a Stand Visit</a>
-              <a href="/custom" class="btn btn--outline" data-route="/custom">Custom &amp; Event Inquiries</a>
+              <a href="/custom" class="btn btn--outline" data-route="/custom">Custom &amp; Event Orders</a>
             </div>
           </div>
 
@@ -185,7 +180,7 @@
               <span>Morning harvest buckets &amp; roadside honor stand</span>
               <span>Click any photo to inspect</span>
             </div>
-            <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; replace with a real morning harvest / roadside stand photo from Norby Ln &amp; Olive Barber Rd.]</span>
+            <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with a real roadside stand / harvest photo.]</span>
           </div>
         </div>
       </section>
@@ -197,55 +192,40 @@
             <figure class="bio-card__figure">
               ${renderPhotoButton('growerPortrait', 'aspect-4-5')}
               <figcaption class="bio-card__caption">
-                Morning rounds with Piper &amp; the flock.
+                Seasonal cutting patch &amp; orchard in Coos Bay.
               </figcaption>
-              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; replace with a candid photo of Faith with Piper &amp; the flock.]</span>
+              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with a real garden/harvest photo.]</span>
             </figure>
 
             <div class="bio-card__body">
               <span class="eyebrow">Our Lil Farm</span>
               <h2>Rooted in slow coastal mornings and handmade craft</h2>
               <p>
-                Welcome to Piper's Petals&mdash;a small-scale cutting patch, orchard, and handmade pottery project in Coos Bay. What started with a love for seasonal blooms and wheel-thrown stoneware has grown into a weekend neighborhood stand stocked with fresh bouquets, unsprayed apple juice, low-sugar jams, and fresh duck eggs from our flock.
+                Welcome to Piper's Petals&mdash;a small-scale cutting patch, orchard, and handmade pottery venture in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks (including Rosie and Harley), our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, unsprayed orchard fruit and juice, small-batch jams, and local honey.
               </p>
               <p>
-                <span class="founder-note">[Note: Draft intro &mdash; replace with 2&ndash;3 sentences in Faith's voice on how Piper's Petals started, where/how the pottery is made, and favorite farm details.]</span>
+                <span class="founder-note">[Note: Optional 1&ndash;2 sentences on the year you started and what inspired Piper's Petals.]</span>
               </p>
             </div>
           </div>
 
-          <!-- Inline Follow Strip -->
+          <!-- Inline Sage Follow Strip (No Email List) -->
           <div class="follow-strip">
             <div>
-              <p class="follow-strip__lead">Want to know when the stand is freshly stocked?</p>
-              <p class="follow-strip__sub">Real-time restock &amp; sell-out updates happen on Instagram Stories.</p>
-              <span class="founder-note founder-note--compact">[Note: No email list is set up yet &mdash; keep this email signup if you want to connect one later, or remove it and use Instagram only.]</span>
+              <p class="follow-strip__lead">Want to see what's freshly stocked before you drive out?</p>
+              <p class="follow-strip__sub">Real-time weekend restocks and rain-closure calls are posted on Instagram Stories and OneStand.</p>
             </div>
             <div class="follow-strip__actions">
               <a
                 href="https://www.instagram.com/pipers.petals.or/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--outline btn--sm"
+                class="btn btn--primary btn--sm"
               >
                 ${ICONS.spark}
                 <span>Follow @pipers.petals.or</span>
               </a>
-              <form class="inline-alert-form" id="home-alert-form" novalidate>
-                <div class="inline-alert-form__group">
-                  <label class="skip-link" for="home-alert-email">Email for weekend stand alerts</label>
-                  <input
-                    id="home-alert-email"
-                    name="email"
-                    type="email"
-                    placeholder="Email for weekend stand alerts"
-                    required
-                    autocomplete="email"
-                  />
-                  <button type="submit" class="btn btn--primary btn--sm">Get Alerts</button>
-                </div>
-                <p class="form-feedback" aria-live="polite"></p>
-              </form>
+              <span class="sage-pill">Also on the OneStand App</span>
             </div>
           </div>
         </div>
@@ -258,7 +238,7 @@
             <span class="eyebrow">At the Roadside Stand</span>
             <h2>Grown by Seed, Made by Hand, Shared Locally</h2>
             <p>
-              Everything on the stand is harvested, thrown, or preserved in small batches right here in Coos Bay. Tap any photo for a closer look.
+              Offerings shift with the coastal weather and what is in bloom or harvest each weekend. Tap any photo for a closer look.
             </p>
           </div>
 
@@ -266,68 +246,102 @@
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarFlorals', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real bouquets &amp; mason jar arrangements.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real bouquet &amp; dried floral photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Fresh &amp; Dried Florals</h3>
                 <p class="pillar-card__desc">
-                  Harvested in the cool morning sun&mdash;featuring Queeny Lime zinnias, Eveline dahlias, snapdragons, strawflowers, and everlasting dried pieces.
+                  Harvested in the cool morning sun and dependent on what's in bloom&mdash;featuring Queeny Lime zinnias, Eveline dahlias, snapdragons, strawflowers, and everlasting dried pieces.
                 </p>
               </div>
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Typical Stand Menu</span>
                 <p class="pillar-card__menu-items">
-                  Wrapped Bouquets ($10) &bull; Dahlia Bunches ($10) &bull; Mason Jar Arrangements ($15) &bull; Dried Wreaths &amp; Mini Bouquet Magnets
+                  Wrapped Bouquets ($25) &bull; Mason Jar Arrangements ($15) &bull; Statice Bunches ($8) &bull; Dried Wreaths ($50) &bull; Mini Bouquet Magnets ($5)
                 </p>
-                <span class="founder-note founder-note--compact">[Note: Confirm current bouquet, dahlia, &amp; jar prices and favorite varieties to highlight.]</span>
               </div>
             </article>
 
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real stoneware &amp; bud vase photos.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real pottery &amp; luminary photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Handmade Pottery</h3>
                 <p class="pillar-card__desc">
-                  Small-batch stoneware bud vases, stem vessels, and everyday pieces thrown and glazed by hand to pair with seasonal stems.
+                  Small-batch stoneware bud vases, stem vessels, and seasonal pieces like ceramic Christmas tree luminaries crafted by hand to pair with seasonal stems.
                 </p>
               </div>
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Typical Stand Menu</span>
                 <p class="pillar-card__menu-items">
-                  Wheel-Thrown Bud Vases &bull; Textured Stem Vessels &bull; Custom Commissions
+                  Wheel-Thrown Bud Vases &bull; Stem Vessels &bull; Seasonal Ceramic Luminaries (Rotating Drops)
                 </p>
-                <span class="founder-note founder-note--compact">[Note: Confirm vessel types/price ranges and whether to mention where the pottery is made.]</span>
               </div>
             </article>
 
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarHomestead', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real duck egg, apple juice, &amp; jam photos.]</span>
+                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real orchard, egg, juice &amp; jam photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Orchard &amp; Homestead Goods</h3>
                 <p class="pillar-card__desc">
-                  Seasonal harvests from our unsprayed orchard and pond-raised flock, preserved in small batches with low sugar and simple ingredients.
+                  Seasonal harvests from our unsprayed orchard, pond-raised flock, and neighboring hives&mdash;preserved and bottled in small batches.
                 </p>
               </div>
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Typical Stand Menu</span>
                 <p class="pillar-card__menu-items">
-                  Fresh Duck &amp; Chicken Eggs &bull; Flash-Pasteurized Unsprayed Apple Juice &bull; Low-Sugar Jams (Blackberry, Vanilla Pear, Spiced Plum) &amp; Plum BBQ Sauce
+                  Duck &amp; Chicken Eggs ($5/doz) &bull; Unsprayed Apple Juice ($10) &bull; 5 lb Bags of Apples &amp; Asian Pears &bull; Quart Baskets of Plums (Seasonal) &bull; Assorted Small-Batch Jams &amp; Plum BBQ Sauce &bull; Local Honey (Katie's Bees)
                 </p>
-                <span class="founder-note founder-note--compact">[Note: Confirm egg pricing, juice sizes, and any seasonal jam flavors to add/remove.]</span>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Section 4: Roadside Stand Logistics & Honor-Box Guide -->
-      <section class="section section--tight" id="visit">
+      <!-- Section 4: Shippable Dried Arrangements & Pottery -->
+      <section class="section section--tight">
+        <div class="container">
+          <div class="shippable-band">
+            <div class="shippable-band__copy">
+              <span class="eyebrow">Available to Ship</span>
+              <h2>Everlasting Dried Florals &amp; Small-Batch Pottery</h2>
+              <p>
+                Not local to Coos Bay or missed the weekend stand? While fresh stems stay local to the South Coast, our dried floral wreaths ($50), custom dried arrangements, and select handmade pottery pieces can be packed and shipped directly to your door.
+              </p>
+              <div class="cta-group">
+                <a href="/custom" class="btn btn--primary" data-route="/custom">Inquire About Current Pieces</a>
+                <a
+                  href="https://www.instagram.com/pipers.petals.or/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  Browse Recent Drops on Instagram &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="collab-collage">
+              <div class="collab-collage__item">
+                ${renderPhotoButton('shippableWreath', 'aspect-1-1')}
+                <p class="collab-collage__caption">Everlasting dried floral wreath ($50)</p>
+              </div>
+              <div class="collab-collage__item">
+                ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
+                <p class="collab-collage__caption">Small-batch stoneware bud vases &amp; vessels</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Roadside Stand Logistics & Honor-Box Guide -->
+      <section class="section" id="visit">
         <div class="container">
           <div class="visit-box">
             <div>
@@ -345,26 +359,24 @@
                   <span class="logistics-item__icon">${ICONS.clock}</span>
                   <div>
                     <strong>When</strong>
-                    <p>Friday &ndash; Sunday, 9:00 AM until Dusk (or until sold out)</p>
-                    <span class="founder-note founder-note--compact">[Note: Placeholder schedule &mdash; confirm actual open days, hours, and seasonal months.]</span>
+                    <p>Friday &ndash; Sunday, 9:00 AM until Dusk (or until sold out). Fair-weather weekends only&mdash;closed during heavy rain to protect fresh blooms and goods.</p>
                   </div>
                 </li>
                 <li class="logistics-item">
                   <span class="logistics-item__icon">${ICONS.box}</span>
                   <div>
                     <strong>How It Works</strong>
-                    <p>Self-serve roadside honor stand.</p>
-                    <span class="founder-note founder-note--compact">[Note: Confirm accepted payment methods (exact cash lockbox, Venmo/QR code, etc.).]</span>
+                    <p>Self-serve locked honor box. Pay with cash in the lockbox or scan the Venmo QR code posted right on the box.</p>
                   </div>
                 </li>
                 <li class="logistics-item">
                   <span class="logistics-item__icon">${ICONS.spark}</span>
                   <div>
-                    <strong>Live Stock Alerts</strong>
+                    <strong>Live Stock &amp; Weather Updates</strong>
                     <p>
-                      Because everything is harvested and preserved in small batches, check
+                      Check
                       <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
-                      on Instagram Stories before driving out for real-time availability and weather updates.
+                      on Instagram Stories for weekend weather calls and restocks, or browse current stand items on the <strong>OneStand</strong> app.
                     </p>
                   </div>
                 </li>
@@ -376,7 +388,7 @@
               <div class="map-card__footer">
                 <span class="map-card__coords">Norby Ln &amp; Olive Barber Rd &bull; Coos Bay</span>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Norby+Ln+and+Olive+Barber+Rd,+Coos+Bay,+OR"
+                  href="${STAND_MAP_URL}"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--primary btn--sm"
@@ -385,36 +397,6 @@
                   ${ICONS.external}
                 </a>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 5: Custom Orders & Local Collaborations Teaser -->
-      <section class="section">
-        <div class="container collab-teaser">
-          <div class="collab-teaser__copy">
-            <span class="eyebrow">Bespoke &amp; Community</span>
-            <h2>Custom Florals, Ceramics &amp; Local Collaborations</h2>
-            <p>
-              Beyond the weekend stand, we create custom dried floral arrangements, intimate wedding and event stems, and bespoke ceramic vessels for fellow South Coast businesses&mdash;like custom vases for Alchemy Distillery and hand-sewn flower totes with local maker Katlyn Woodruff.
-            </p>
-            <div class="cta-group">
-              <a href="/custom" class="btn btn--primary" data-route="/custom">Inquire for Custom Work</a>
-              <a href="/press" class="text-link" data-route="/press">View Press &amp; Collaborations (EPK) &rarr;</a>
-            </div>
-          </div>
-
-          <div class="collab-collage">
-            <div class="collab-collage__item">
-              ${renderPhotoButton('collabVase', 'aspect-4-5')}
-              <p class="collab-collage__caption">Custom stoneware vessel for Alchemy Distillery</p>
-              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real Alchemy Distillery vase photo.]</span>
-            </div>
-            <div class="collab-collage__item">
-              ${renderPhotoButton('collabWreath', 'aspect-4-5')}
-              <p class="collab-collage__caption">Everlasting coastal dried floral wreath</p>
-              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real dried wreath or Katlyn Woodruff tote photo.]</span>
             </div>
           </div>
         </div>
@@ -429,9 +411,9 @@
         <div class="container">
           <div class="page-hero__inner">
             <span class="eyebrow">Custom Work &amp; Events</span>
-            <h1>Thoughtful Stems &amp; Vessels Made to Order</h1>
+            <h1>Seasonal Flower Buckets, Dried Pieces &amp; Studio Pottery</h1>
             <p class="page-hero__sub">
-              From intimate coastal gatherings and custom dried wreaths to bespoke ceramic vessels for local businesses, share what you're dreaming up below.
+              Whether you're planning an intimate coastal gathering, ordering a custom dried arrangement, or inquiring about shippable pottery, share what you have in mind below.
             </p>
           </div>
         </div>
@@ -442,30 +424,27 @@
         <div class="container">
           <div class="offerings-grid">
             <article class="offering-card">
-              <span class="offering-card__num">01 &bull; EVENTS</span>
-              <h3>Intimate Weddings &amp; Events</h3>
+              <span class="offering-card__num">01 &bull; EVENT BUCKETS</span>
+              <h3>Event Flower Buckets &amp; Small Gatherings</h3>
               <p>
-                Seasonal buckets, bridal bouquets, and table arrangements grown right here in Coos Bay.
+                DIY bulk bloom buckets and seasonal stems tailored to what's blooming in our Coos Bay cutting patch. Please reach out 2 to 4 weeks ahead of your event date.
               </p>
-              <span class="founder-note founder-note--compact">[Note: Confirm booking lead time, DIY bucket minimums, and whether delivery/setup is offered.]</span>
             </article>
 
             <article class="offering-card">
               <span class="offering-card__num">02 &bull; DRIED BOTANICALS</span>
               <h3>Custom Dried Florals</h3>
               <p>
-                Long-lasting wreaths, shadow-box keepsakes, and custom color-palette arrangements crafted from our summer harvest.
+                Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
               </p>
-              <span class="founder-note founder-note--compact">[Note: Confirm turnaround time, typical price ranges, and whether local pickup only or shipping is available.]</span>
             </article>
 
             <article class="offering-card">
-              <span class="offering-card__num">03 &bull; CERAMIC STUDIO</span>
-              <h3>Bespoke Ceramic Commissions</h3>
+              <span class="offering-card__num">03 &bull; CERAMICS</span>
+              <h3>Handmade Pottery &amp; Seasonal Luminaries</h3>
               <p>
-                Custom-stamped bud vases, tasting-room vessels, and small-batch stoneware runs for local shops and restaurants.
+                Inquire about currently available bud vases, stem vessels, or seasonal pieces like ceramic Christmas tree luminaries (local pickup or shipping available).
               </p>
-              <span class="founder-note founder-note--compact">[Note: Confirm kiln turnaround time (e.g., 4&ndash;6 weeks) and minimum order quantity for wholesale vessels.]</span>
             </article>
           </div>
         </div>
@@ -479,9 +458,9 @@
               <span class="eyebrow">Start a Conversation</span>
               <h2>Custom Order &amp; Event Inquiry</h2>
               <p>
-                Tell us a bit about your date, palette, or vessel ideas. We'll follow up by email with seasonal availability and next steps.
+                Tell us a bit about your date, palette, or piece ideas. You can also reach out directly at
+                <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.
               </p>
-              <span class="founder-note founder-note--compact">[Note: Confirm preferred budget ranges below, any extra questions you want to ask, and which email should receive inquiries.]</span>
             </div>
 
             <form id="custom-inquiry-form" novalidate>
@@ -508,9 +487,9 @@
                   <label for="inq-type">Inquiry Type *</label>
                   <select id="inq-type" name="type" required>
                     <option value="">Select an option...</option>
-                    <option value="Event / Wedding Florals">Event / Wedding Florals</option>
-                    <option value="Custom Dried Arrangement">Custom Dried Arrangement</option>
-                    <option value="Custom Pottery / Wholesale Vessels">Custom Pottery / Wholesale Vessels</option>
+                    <option value="Event Flower Buckets / Small Gathering">Event Flower Buckets / Small Gathering</option>
+                    <option value="Custom Dried Arrangement (Pickup or Ship)">Custom Dried Arrangement (Pickup or Ship)</option>
+                    <option value="Available Pottery / Ceramic Piece">Available Pottery / Ceramic Piece</option>
                     <option value="Other">Other</option>
                   </select>
                   <span class="form-field__error" data-error-for="type"></span>
@@ -518,17 +497,17 @@
 
                 <div class="form-field">
                   <label for="inq-date">Target Date / Season</label>
-                  <input id="inq-date" name="date" type="text" placeholder="e.g., Late August or Fall 2026" />
+                  <input id="inq-date" name="date" type="text" placeholder="e.g., Late August or Holiday Season" />
                 </div>
 
                 <div class="form-field">
                   <label for="inq-budget">Estimated Budget Range</label>
                   <select id="inq-budget" name="budget">
                     <option value="Not sure yet">Not sure yet</option>
-                    <option value="Under $150">Under $150</option>
-                    <option value="$150 – $400">$150 &ndash; $400</option>
-                    <option value="$400 – $1,000">$400 &ndash; $1,000</option>
-                    <option value="$1,000+">$1,000+</option>
+                    <option value="Under $75">Under $75</option>
+                    <option value="$75 – $150">$75 &ndash; $150</option>
+                    <option value="$150 – $350">$150 &ndash; $350</option>
+                    <option value="$350+">$350+</option>
                   </select>
                 </div>
 
@@ -537,7 +516,7 @@
                   <textarea
                     id="inq-details"
                     name="details"
-                    placeholder="Share your color palette, stem or vessel count, venue in Coos Bay / South Coast, or any inspiration..."
+                    placeholder="Share your color palette, bucket or piece count, pickup vs. shipping preference, or any inspiration..."
                     required
                   ></textarea>
                   <span class="form-field__error" data-error-for="details"></span>
@@ -556,8 +535,8 @@
   }
 
   function renderPressPage() {
-    const shortBio = `Piper's Petals is a micro-flower farm, small-batch pottery maker, and weekend honor-box roadside stand in Coos Bay, Oregon. Rooted on the Southern Oregon Coast, Piper's Petals pairs seasonal cut flowers and dried botanicals with wheel-thrown stoneware pottery, unsprayed orchard preserves, and fresh duck eggs.`;
-    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Piper's Petals brings together small-scale flower farming, wheel-thrown stoneware pottery, and small-batch homestead preserving. On weekends, neighbors stop by the self-serve roadside stand for freshly harvested Queeny Lime zinnias, Eveline dahlias, handmade bud vases, flash-pasteurized unsprayed apple juice, low-sugar jams, and fresh duck eggs from our flock. Beyond the stand, Piper's Petals collaborates with fellow South Coast makers and local businesses on bespoke stoneware vessels and seasonal botanicals.`;
+    const shortBio = `Piper's Petals is a Coos Bay micro-flower farm, small-batch pottery maker, and fair-weather weekend honor-box roadside stand founded by Faith Neff on the Southern Oregon Coast. Named Volunteer of the Year by Wild Rivers Land Trust and an incoming OSU Extension Master Gardener trainee, Faith pairs seasonal blooms with handmade ceramics, unsprayed orchard fruit, preserves, eggs, and local honey.`;
+    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade stoneware pottery, and small-batch homestead goods. Open Friday through Sunday on fair-weather weekends, the self-serve locked honor stand offers wrapped bouquets ($25), mason jar arrangements ($15), statice bunches ($8), everlasting dried wreaths ($50), handmade bud vases and seasonal ceramic luminaries, unsprayed orchard fruit and apple juice ($10), assorted small-batch jams, duck and chicken eggs ($5/doz), and local honey. Founded by Faith Neff—named Volunteer of the Year by Wild Rivers Land Trust and starting OSU Extension Master Gardener training in January—Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
 
     return `
       <!-- Section 1: EPK Header & Quick Fact Sheet -->
@@ -567,13 +546,12 @@
             <span class="eyebrow">Electronic Press Kit</span>
             <h1>Piper's Petals &mdash; Coos Bay, Oregon</h1>
             <p class="page-hero__sub">
-              Story angles, brand facts, local collaborations, and press assets for media, tourism features, and wholesale partners.
+              Story angles, brand facts, conservation recognition, and press assets for media, tourism features, and community profiles.
             </p>
             <div class="cta-group">
               <button type="button" class="btn btn--primary btn--sm" id="print-epk-btn">Print / Save EPK as PDF</button>
-              <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">DM @pipers.petals.or</a>
+              <a href="mailto:${CONTACT_EMAIL}" class="btn btn--outline btn--sm">Press Contact: ${CONTACT_EMAIL}</a>
             </div>
-            <span class="founder-note founder-note--compact">[Note: Add a direct press email button once your email/domain is finalized.]</span>
           </div>
 
           <aside class="fact-box" aria-label="At-a-Glance Fact Sheet">
@@ -588,23 +566,28 @@
                 <dd>Coos Bay, Oregon (Southern Oregon Coast)</dd>
               </div>
               <div>
+                <dt>Recognition &amp; Training</dt>
+                <dd>Named Volunteer of the Year by Wild Rivers Land Trust (featured in their newsletter); incoming OSU Extension Master Gardener trainee (starting January)</dd>
+              </div>
+              <div>
                 <dt>Offerings</dt>
-                <dd>Cut flowers, dried botanicals, wheel-thrown stoneware pottery, unsprayed orchard preserves &amp; juice, duck &amp; chicken eggs</dd>
+                <dd>Seasonal cut flowers, dried botanicals, handmade pottery &amp; luminaries, unsprayed orchard fruit &amp; apple juice, assorted small-batch jams, duck &amp; chicken eggs, and local honey</dd>
               </div>
               <div>
                 <dt>Stand Location</dt>
-                <dd>Corner of Norby Ln &amp; Olive Barber Rd</dd>
+                <dd>Corner of Norby Ln &amp; Olive Barber Rd (Fri&ndash;Sun, fair weather)</dd>
               </div>
               <div>
                 <dt>Social &amp; Contact</dt>
                 <dd>
                   <a class="text-link" href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
                   &nbsp;|&nbsp;
-                  <span>Email: [TBD]</span>
+                  <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
+                  &nbsp;|&nbsp;
+                  <span>OneStand App</span>
                 </dd>
               </div>
             </dl>
-            <span class="founder-note founder-note--compact">[Note: Add confirmed stand hours, founding year, press email, and any past local press mentions.]</span>
           </aside>
         </div>
       </section>
@@ -624,7 +607,6 @@
                 <button type="button" class="btn btn--outline btn--sm" data-copy-text="${shortBio.replace(/"/g, '&quot;')}">Copy</button>
               </div>
               <p>${shortBio}</p>
-              <span class="founder-note founder-note--compact">[Note: Draft bio &mdash; edit for voice and factual accuracy before sharing.]</span>
             </article>
 
             <article class="press-bio-card">
@@ -633,58 +615,56 @@
                 <button type="button" class="btn btn--outline btn--sm" data-copy-text="${extendedBio.replace(/"/g, '&quot;')}">Copy</button>
               </div>
               <p>${extendedBio}</p>
-              <span class="founder-note founder-note--compact">[Note: Draft bio &mdash; add founding year, favorite coastal crop, and a personal quote for journalists.]</span>
+              <span class="founder-note founder-note--compact">[Note: Optional — add founding year or a short quote from Faith for journalists.]</span>
             </article>
           </div>
 
           <div class="angles-grid">
             <article class="angle-card">
               <span class="eyebrow">Angle 01</span>
-              <h3>The Modern Coastal Honor Stand</h3>
-              <p>Reviving neighborly self-serve farmstands on the Southern Oregon Coast with hyper-local weekend harvests.</p>
+              <h3>Stewardship &amp; Community Roots</h3>
+              <p>How Wild Rivers Land Trust's Volunteer of the Year brings conservation-minded growing to a neighborhood roadside stand in Coos Bay.</p>
             </article>
             <article class="angle-card">
               <span class="eyebrow">Angle 02</span>
-              <h3>Soil to Stoneware</h3>
-              <p>How one Coos Bay maker grows the blooms from seed and throws the stoneware bud vases that hold them.</p>
+              <h3>The Modern Coastal Honor Stand</h3>
+              <p>Reviving neighborly self-serve farmstands on the Southern Oregon Coast with Venmo QR honor-box pickup and fair-weather seasonal harvests.</p>
             </article>
             <article class="angle-card">
               <span class="eyebrow">Angle 03</span>
-              <h3>Small-Batch Homestead Craft</h3>
-              <p>Turning unsprayed orchard fruit and farm-raised eggs into seasonal coastal goods like low-sugar jams and fresh apple juice.</p>
+              <h3>Soil to Stoneware</h3>
+              <p>Growing heirloom blooms from seed and crafting handmade stoneware bud vases and seasonal luminaries on the South Coast.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: Community & Maker Collaborations -->
+      <!-- Section 3: Community & Conservation Highlights -->
       <section class="section section--alt">
         <div class="container">
           <div class="section-header">
-            <span class="eyebrow">Community Proof Points</span>
-            <h2>South Coast Collaborations</h2>
+            <span class="eyebrow">Community &amp; Stewardship</span>
+            <h2>Recognition &amp; Conservation Highlights</h2>
           </div>
 
           <div class="collabs-grid">
             <article class="collab-card">
-              <span class="collab-card__tag">Custom Ceramics</span>
-              <h3>Alchemy Distillery</h3>
-              <p>Custom wheel-thrown ceramic vases created for local tasting room displays.</p>
-              <span class="founder-note founder-note--compact">[Note: Confirm description &amp; add link/handle for Alchemy Distillery if desired.]</span>
+              <span class="collab-card__tag">Conservation Award</span>
+              <h3>Wild Rivers Land Trust &mdash; Volunteer of the Year</h3>
+              <p>Recognized by Wild Rivers Land Trust for local stewardship and featured in their newsletter for running the neighborhood farmstand.</p>
             </article>
 
             <article class="collab-card">
-              <span class="collab-card__tag">Local Maker Feature</span>
-              <h3>Katlyn Woodruff</h3>
-              <p>Collaborative hand-sewn floral totes stocked alongside fresh seasonal stems at the weekend roadside stand.</p>
-              <span class="founder-note founder-note--compact">[Note: Confirm description &amp; add Katlyn's Instagram or shop link.]</span>
+              <span class="collab-card__tag">OSU Extension</span>
+              <h3>Master Gardener Training</h3>
+              <p>Expanding coastal horticulture and sustainable growing practices through the OSU Extension Master Gardener program starting this January.</p>
             </article>
 
             <article class="collab-card">
-              <span class="collab-card__tag">Wholesale &amp; Pop-Ups</span>
-              <h3>South Coast Open Call</h3>
-              <p>Interested in stocking Piper's Petals ceramics or preserves, or co-hosting a coastal pop-up? We'd love to hear from you.</p>
-              <a href="/custom" class="text-link" data-route="/custom">Get in touch &rarr;</a>
+              <span class="collab-card__tag">Press &amp; Profiles</span>
+              <h3>Media &amp; Local Features</h3>
+              <p>Available for South Coast profiles, gardening features, and community stories&mdash;reach out directly by email.</p>
+              <a href="mailto:${CONTACT_EMAIL}" class="text-link">${CONTACT_EMAIL} &rarr;</a>
             </article>
           </div>
         </div>
@@ -697,33 +677,33 @@
             <span class="eyebrow">Media Assets</span>
             <h2>Press Photo Grid &amp; Brand Marks</h2>
             <p>Click any thumbnail to inspect full-size in the on-site viewer. High-resolution print files will be bundled in the downloadable kit.</p>
-            <span class="founder-note founder-note--compact">[Note: All 4 press thumbnails below are AI demo placeholders &mdash; replace with real high-res photography &amp; photographer credit before sharing with media.]</span>
+            <span class="founder-note founder-note--compact">[Note: Demo thumbnails below &mdash; replace with real high-res photography before sharing with media.]</span>
           </div>
 
           <div class="press-assets-layout">
             <div class="press-photo-grid">
               <div class="press-photo-card">
-                ${renderPhotoButton('growerPortrait', 'aspect-4-3')}
-                <p class="press-photo-card__label">Grower Portrait</p>
-                <p class="press-photo-card__meta">4:5 editorial vertical &bull; Demo placeholder</p>
-              </div>
-
-              <div class="press-photo-card">
                 ${renderPhotoButton('heroHarvest', 'aspect-4-3')}
-                <p class="press-photo-card__label">Farmstand Spread</p>
+                <p class="press-photo-card__label">Roadside Stand &amp; Harvest Buckets</p>
                 <p class="press-photo-card__meta">4:3 landscape &bull; Demo placeholder</p>
               </div>
 
               <div class="press-photo-card">
-                ${renderPhotoButton('pillarPottery', 'aspect-4-3')}
-                <p class="press-photo-card__label">Ceramic Vessels</p>
-                <p class="press-photo-card__meta">1:1 studio still life &bull; Demo placeholder</p>
+                ${renderPhotoButton('pillarFlorals', 'aspect-4-3')}
+                <p class="press-photo-card__label">Seasonal Bouquets &amp; Dried Wreaths</p>
+                <p class="press-photo-card__meta">1:1 harvest florals &bull; Demo placeholder</p>
               </div>
 
               <div class="press-photo-card">
-                ${renderPhotoButton('pillarFlorals', 'aspect-4-3')}
-                <p class="press-photo-card__label">Seasonal Dahlias &amp; Zinnias</p>
-                <p class="press-photo-card__meta">1:1 harvest bouquets &bull; Demo placeholder</p>
+                ${renderPhotoButton('pillarPottery', 'aspect-4-3')}
+                <p class="press-photo-card__label">Handmade Pottery</p>
+                <p class="press-photo-card__meta">1:1 stoneware vessels &bull; Demo placeholder</p>
+              </div>
+
+              <div class="press-photo-card">
+                ${renderPhotoButton('pillarHomestead', 'aspect-4-3')}
+                <p class="press-photo-card__label">Orchard &amp; Homestead Goods</p>
+                <p class="press-photo-card__meta">1:1 eggs, juice &amp; jams &bull; Demo placeholder</p>
               </div>
             </div>
 
@@ -756,7 +736,7 @@
       render: renderCustomPage
     },
     '/press': {
-      title: "Press & Collaborations (EPK) — Piper's Petals (Coos Bay, OR)",
+      title: "Press & Recognition (EPK) — Piper's Petals (Coos Bay, OR)",
       render: renderPressPage
     }
   };
@@ -942,31 +922,10 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interactive Forms (Stand Alerts & Custom Inquiry)
+     Interactive Custom Inquiry Form
      ------------------------------------------------------------------------ */
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  }
-
-  function bindAlertForm(formEl) {
-    if (!formEl) return;
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = formEl.querySelector('input[type="email"]');
-      const feedback = formEl.querySelector('.form-feedback');
-      const value = input.value.trim();
-
-      if (!isValidEmail(value)) {
-        feedback.textContent = 'Please enter a valid email address so we can send weekend stand notes.';
-        feedback.classList.add('form-feedback--error');
-        input.focus();
-        return;
-      }
-
-      feedback.classList.remove('form-feedback--error');
-      feedback.textContent = `Demo only — no email list is connected yet (captured ${value} locally).`;
-      input.value = '';
-    });
   }
 
   function bindCustomInquiryForm() {
@@ -983,7 +942,6 @@
       const date = String(data.get('date') || '').trim();
       const details = String(data.get('details') || '').trim();
 
-      // Clear previous errors
       form.querySelectorAll('.form-field__error').forEach((el) => {
         el.textContent = '';
       });
@@ -1013,7 +971,7 @@
           <span class="eyebrow">Inquiry Received (Demo Mode)</span>
           <h3>Thank you, ${escapeHtml(name)}!</h3>
           <p>
-            Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} was submitted in demo mode. Once the live form is connected, inquiries will deliver directly to Piper's Petals so we can follow up at <strong>${escapeHtml(email)}</strong>.
+            Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} was submitted in demo mode. On the live site, inquiries will route to <strong>${CONTACT_EMAIL}</strong> so we can reply to <strong>${escapeHtml(email)}</strong>.
           </p>
           <button type="button" class="btn btn--outline btn--sm" id="reset-inquiry-btn">Send Another Inquiry</button>
         </div>
@@ -1045,9 +1003,6 @@
         openLightbox(btn.getAttribute('data-lightbox-key'), btn);
       });
     });
-
-    // Home inline stand alert form
-    bindAlertForm(document.getElementById('home-alert-form'));
 
     // Custom inquiry form
     bindCustomInquiryForm();
@@ -1113,8 +1068,6 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
-
-  bindAlertForm(document.getElementById('footer-alert-form'));
 
   const initialPath = getCurrentRoutePath();
   const initialHash = window.location.hash.replace(/^#/, '');

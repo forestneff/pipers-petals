@@ -864,7 +864,7 @@ p {
 }
 
 /* ==========================================================================
-   Home — Section 4: Shippable Dried Arrangements & Pottery Band
+   Home — Section 4: Unified Custom Orders, Small Events & Shippable Goods Band
    ========================================================================== */
 
 .shippable-band {
@@ -872,6 +872,12 @@ p {
   border: 1px solid var(--border-sage);
   border-radius: var(--radius-lg);
   padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.shippable-band__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 2.75rem;
@@ -881,6 +887,16 @@ p {
 .shippable-band__copy p {
   margin-top: 1rem;
   color: var(--text-muted);
+}
+
+.shippable-band__cards {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-sage);
+}
+
+.shippable-band__cards .offering-card {
+  background-color: var(--bg-primary);
+  border-color: var(--border-sage);
 }
 
 .collab-collage {
@@ -1492,7 +1508,7 @@ p {
   .hero__grid,
   .bio-card,
   .visit-box,
-  .shippable-band,
+  .shippable-band__top,
   .epk-header-grid,
   .press-bios-grid,
   .press-assets-layout {

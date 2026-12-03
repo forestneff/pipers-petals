@@ -303,37 +303,67 @@
         </div>
       </section>
 
-      <!-- Section 4: Shippable Dried Arrangements & Pottery -->
+      <!-- Section 4: Unified Custom Orders, Small Events & Shippable Goods -->
       <section class="section section--tight">
         <div class="container">
           <div class="shippable-band">
-            <div class="shippable-band__copy">
-              <span class="eyebrow">Available to Ship</span>
-              <h2>Everlasting Dried Florals &amp; Small-Batch Pottery</h2>
-              <p>
-                Not local to Coos Bay or missed the weekend stand? While fresh stems stay local to the South Coast, our dried floral wreaths ($50), custom dried arrangements, and select handmade pottery pieces can be packed and shipped directly to your door.
-              </p>
-              <div class="cta-group">
-                <a href="/custom" class="btn btn--primary" data-route="/custom">Inquire About Current Pieces</a>
-                <a
-                  href="https://www.instagram.com/pipers.petals.or/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-link"
-                >
-                  Browse Recent Drops on Instagram &rarr;
-                </a>
+            <div class="shippable-band__top">
+              <div class="shippable-band__copy">
+                <span class="eyebrow">Custom Orders, Small Events &amp; Shipping</span>
+                <h2>Flower Buckets, Custom Dried Pieces &amp; Shippable Pottery</h2>
+                <p>
+                  Beyond the weekend roadside stand, we put together seasonal flower buckets for smaller coastal gatherings and craft dried floral pieces and handmade pottery. Fresh stems stay local to Coos Bay, while dried arrangements and select pottery can be packed and shipped directly to your door.
+                </p>
+                <div class="cta-group">
+                  <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom or Event Inquiry</a>
+                  <a
+                    href="https://www.instagram.com/pipers.petals.or/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    Browse Recent Drops on Instagram &rarr;
+                  </a>
+                </div>
+              </div>
+
+              <div class="collab-collage">
+                <div class="collab-collage__item">
+                  ${renderPhotoButton('shippableWreath', 'aspect-1-1')}
+                  <p class="collab-collage__caption">Everlasting dried floral wreath ($50)</p>
+                </div>
+                <div class="collab-collage__item">
+                  ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
+                  <p class="collab-collage__caption">Small-batch stoneware bud vases &amp; vessels</p>
+                </div>
               </div>
             </div>
 
-            <div class="collab-collage">
-              <div class="collab-collage__item">
-                ${renderPhotoButton('shippableWreath', 'aspect-1-1')}
-                <p class="collab-collage__caption">Everlasting dried floral wreath ($50)</p>
-              </div>
-              <div class="collab-collage__item">
-                ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
-                <p class="collab-collage__caption">Small-batch stoneware bud vases &amp; vessels</p>
+            <div class="shippable-band__cards">
+              <div class="offerings-grid">
+                <article class="offering-card">
+                  <span class="offering-card__num">01 &bull; LOCAL ONLY</span>
+                  <h3>Event Flower Buckets</h3>
+                  <p>
+                    DIY bulk bloom buckets for smaller gatherings, tailored to what's blooming in our cutting patch. Please reach out 2&ndash;4 weeks ahead.
+                  </p>
+                </article>
+
+                <article class="offering-card">
+                  <span class="offering-card__num">02 &bull; PICKUP OR SHIP</span>
+                  <h3>Custom Dried Florals</h3>
+                  <p>
+                    Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom color-palette arrangements&mdash;usually ready within a few days.
+                  </p>
+                </article>
+
+                <article class="offering-card">
+                  <span class="offering-card__num">03 &bull; PICKUP OR SHIP</span>
+                  <h3>Pottery &amp; Seasonal Luminaries</h3>
+                  <p>
+                    Ask about currently available bud vases, stem vessels, or seasonal ceramic Christmas tree luminaries.
+                  </p>
+                </article>
               </div>
             </div>
           </div>
@@ -398,50 +428,6 @@
                 </a>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 6: Custom Orders & Events Highlight -->
-      <section class="section section--tight">
-        <div class="container">
-          <div class="section-header">
-            <span class="eyebrow">Custom Work &amp; Small Events</span>
-            <h2>Flower Buckets, Custom Dried Pieces &amp; Pottery</h2>
-            <p>
-              Planning a coastal gathering or looking for a custom dried arrangement or ceramic piece? Share what you have in mind and we'll build around what's in season in Coos Bay.
-            </p>
-          </div>
-
-          <div class="offerings-grid">
-            <article class="offering-card">
-              <span class="offering-card__num">01 &bull; EVENT BUCKETS</span>
-              <h3>Event Flower Buckets</h3>
-              <p>
-                DIY bulk bloom buckets for smaller gatherings, tailored to what's blooming in our cutting patch. Please reach out 2&ndash;4 weeks ahead.
-              </p>
-            </article>
-
-            <article class="offering-card">
-              <span class="offering-card__num">02 &bull; DRIED BOTANICALS</span>
-              <h3>Custom Dried Florals</h3>
-              <p>
-                Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom color-palette arrangements&mdash;usually ready within a few days, for pickup or shipping.
-              </p>
-            </article>
-
-            <article class="offering-card">
-              <span class="offering-card__num">03 &bull; CERAMICS</span>
-              <h3>Pottery &amp; Seasonal Luminaries</h3>
-              <p>
-                Ask about currently available bud vases, stem vessels, or seasonal ceramic Christmas tree luminaries (local pickup or shipping).
-              </p>
-            </article>
-          </div>
-
-          <div class="cta-group">
-            <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom or Event Inquiry</a>
-            <a href="mailto:${CONTACT_EMAIL}" class="text-link">Or email ${CONTACT_EMAIL} &rarr;</a>
           </div>
         </div>
       </section>

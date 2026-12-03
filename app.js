@@ -401,6 +401,50 @@
           </div>
         </div>
       </section>
+
+      <!-- Section 6: Custom Orders & Events Highlight -->
+      <section class="section section--tight">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Custom Work &amp; Small Events</span>
+            <h2>Flower Buckets, Custom Dried Pieces &amp; Pottery</h2>
+            <p>
+              Planning a coastal gathering or looking for a custom dried arrangement or ceramic piece? Share what you have in mind and we'll build around what's in season in Coos Bay.
+            </p>
+          </div>
+
+          <div class="offerings-grid">
+            <article class="offering-card">
+              <span class="offering-card__num">01 &bull; EVENT BUCKETS</span>
+              <h3>Event Flower Buckets</h3>
+              <p>
+                DIY bulk bloom buckets for smaller gatherings, tailored to what's blooming in our cutting patch. Please reach out 2&ndash;4 weeks ahead.
+              </p>
+            </article>
+
+            <article class="offering-card">
+              <span class="offering-card__num">02 &bull; DRIED BOTANICALS</span>
+              <h3>Custom Dried Florals</h3>
+              <p>
+                Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom color-palette arrangements&mdash;usually ready within a few days, for pickup or shipping.
+              </p>
+            </article>
+
+            <article class="offering-card">
+              <span class="offering-card__num">03 &bull; CERAMICS</span>
+              <h3>Pottery &amp; Seasonal Luminaries</h3>
+              <p>
+                Ask about currently available bud vases, stem vessels, or seasonal ceramic Christmas tree luminaries (local pickup or shipping).
+              </p>
+            </article>
+          </div>
+
+          <div class="cta-group">
+            <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom or Event Inquiry</a>
+            <a href="mailto:${CONTACT_EMAIL}" class="text-link">Or email ${CONTACT_EMAIL} &rarr;</a>
+          </div>
+        </div>
+      </section>
     `;
   }
 

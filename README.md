@@ -16,5 +16,5 @@ node serve.mjs
 Then open `http://127.0.0.1:4173`.
 
 ## Remaining Open Items
-- Swap demo placeholder photos in `assets/images/` with Faith's real stand, floral, pottery, and orchard photographs.
+- Selected farm, floral, pottery, stand, and preserve photos are now in use throughout the site.
 - Optional: Add 1–2 sentences on the founding year/inspiration in `#story` and attach the final `.zip` media kit on `/press`.

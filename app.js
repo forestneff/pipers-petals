@@ -40,46 +40,68 @@
      ------------------------------------------------------------------------ */
   const PHOTOS = {
     heroHarvest: {
-      src: `${ASSET_PREFIX}hero-harvest.jpg`,
-      alt: 'Morning harvest buckets of Queeny Lime zinnias, blush dahlias, and snapdragons on a rustic cedar roadside stand in Coos Bay',
-      category: 'Roadside Honor Stand',
-      title: 'Morning Harvest at Norby Ln & Olive Barber Rd',
-      caption: 'Freshly cut seasonal blooms stocked in galvanized buckets on fair-weather weekends at our honor-box roadside stand in Coos Bay, Oregon.'
+      src: `${ASSET_PREFIX}hero-piper-pond-wide.jpg`,
+      mobileSrc: `${ASSET_PREFIX}hero-piper-pond-portrait.jpg`,
+      alt: 'Piper the golden retriever resting beside a garden pond among daisies at Piper’s Petals',
+      category: 'Our Farm',
+      title: 'Piper by the Garden Pond',
+      caption: 'Piper, the farm dog, enjoying the pond and flowers at Piper’s Petals in Coos Bay.'
     },
     growerPortrait: {
-      src: `${ASSET_PREFIX}grower-portrait.jpg`,
-      alt: 'Cutting garden harvest of seasonal zinnias and dahlias on the Southern Oregon Coast',
-      category: 'Our Lil Farm',
-      title: 'Coastal Cutting Patch & Micro-Farm',
-      caption: 'Growing seasonal blooms from seed alongside our orchard and flock of laying ducks in Coos Bay, Oregon.'
+      src: `${ASSET_PREFIX}piper-with-bouquet.jpg`,
+      alt: 'Piper the golden retriever sitting among colorful seasonal flowers',
+      category: 'Farm Dog Piper',
+      title: 'Piper Among the Flowers',
+      caption: 'Named for Piper, the golden retriever who keeps the farm company.'
     },
     pillarFlorals: {
-      src: `${ASSET_PREFIX}pillar-florals.jpg`,
-      alt: 'Kraft-paper wrapped bouquets and mason jar floral arrangement featuring Queeny Lime zinnias, dahlias, and strawflowers',
+      src: `${ASSET_PREFIX}zinnia-dahlia-bouquet.jpg`,
+      alt: 'A colorful seasonal bouquet of zinnias and dahlias',
       category: 'Grown by Seed',
-      title: 'Fresh & Dried Seasonal Florals',
-      caption: 'Wrapped bouquets ($25), mason jar arrangements ($15), statice bunches ($8), dried wreaths ($50), and mini bouquet magnets ($5) — dependent on what is in bloom.'
+      title: 'Zinnia & Dahlia Bouquet',
+      caption: 'Seasonal zinnias and dahlias gathered from the cutting patch.'
     },
     pillarPottery: {
-      src: `${ASSET_PREFIX}pillar-pottery.jpg`,
-      alt: 'Wheel-thrown stoneware bud vases and textured ceramic stem vessels on a sunlit wooden shelf',
+      src: `${ASSET_PREFIX}seasonal-pottery-christmas.jpg`,
+      alt: 'Handmade ceramic Christmas tree luminaries with glowing cutout details',
       category: 'Made by Hand',
-      title: 'Small-Batch Stoneware Pottery',
-      caption: 'Wheel-thrown bud vases, textured stem vessels, and seasonal ceramic pieces like Christmas tree luminaries crafted in small batches.'
+      title: 'Seasonal Ceramic Luminaries',
+      caption: 'Handmade ceramic luminaries offered as finished seasonal pieces.'
     },
     pillarHomestead: {
-      src: `${ASSET_PREFIX}pillar-homestead.jpg`,
-      alt: 'Duck eggs in a ceramic bowl, bottled unsprayed apple juice, and small-batch jams on a farm table',
+      src: `${ASSET_PREFIX}jam-crate-display.jpg`,
+      alt: 'Small-batch jars of plum, pear, and blackberry preserves arranged in wooden crates',
       category: 'Orchard & Homestead',
-      title: 'Orchard Fruit, Apple Juice, Eggs & Local Honey',
-      caption: 'Duck & chicken eggs ($5/doz), unsprayed apple juice ($10), seasonal 5 lb bags of apples & Asian pears, quart baskets of plums, assorted jams, Plum BBQ sauce, and local honey (Katie\'s Bees).'
+      title: 'Small-Batch Orchard Preserves',
+      caption: 'A selection of small-batch jams and preserves made with seasonal orchard fruit.'
     },
     shippableWreath: {
-      src: `${ASSET_PREFIX}collab-wreath.jpg`,
-      alt: 'Handcrafted everlasting dried strawflower and coastal grass wreath hanging on weathered cedar wood',
+      src: `${ASSET_PREFIX}dried-wreath-purple.jpg`,
+      alt: 'A handmade dried-flower wreath with purple blooms, grasses, and feathers on a wooden fence',
       category: 'Available to Ship',
-      title: 'Everlasting Dried Floral Wreath ($50)',
-      caption: 'Long-lasting dried floral wreath crafted from summer-harvested strawflowers, statice, and coastal botanicals. Available for local pickup or shipping.'
+      title: 'Everlasting Dried Floral Wreath',
+      caption: 'Handmade dried wreaths are available seasonally for local pickup or shipping.'
+    },
+    eventFlowerBuckets: {
+      src: `${ASSET_PREFIX}seasonal-bucket-bouquet.jpg`,
+      alt: 'A seasonal bucket bouquet of freshly gathered garden flowers',
+      category: 'Local Gatherings',
+      title: 'Seasonal Event Flowers',
+      caption: 'Seasonal stems gathered for smaller coastal events and gatherings.'
+    },
+    customDriedFlorals: {
+      src: `${ASSET_PREFIX}dried-wreath-pink.jpg`,
+      alt: 'A handmade dried-flower wreath with soft pink blooms and natural grasses',
+      category: 'Custom Dried Florals',
+      title: 'Pink Dried-Flower Wreath',
+      caption: 'An example of the colors and textures available in handmade dried pieces.'
+    },
+    roadsideStand: {
+      src: `${ASSET_PREFIX}roadside-stand-stocked.jpg`,
+      alt: 'The Piper’s Petals roadside stand stocked with wreaths, flower magnets, fruit, and preserves',
+      category: 'Roadside Honor Stand',
+      title: 'A Weekend at the Stand',
+      caption: 'Seasonal flowers and small-batch farm goods at the neighborhood stand in Coos Bay.'
     }
   };
 
@@ -139,7 +161,7 @@
     `;
   }
 
-  function renderPhotoButton(photoKey, aspectClass, extraClass = '') {
+  function renderPhotoButton(photoKey, aspectClass, extraClass = '', loading = 'lazy') {
     const p = PHOTOS[photoKey];
     return `
       <button
@@ -148,7 +170,9 @@
         data-lightbox-key="${photoKey}"
         aria-label="Inspect larger photo: ${p.title}"
       >
-        <img src="${p.src}" alt="${p.alt}" loading="lazy" />
+        ${p.mobileSrc
+          ? `<picture><source media="(max-width: 768px)" srcset="${p.mobileSrc}" /><img src="${p.src}" alt="${p.alt}" loading="${loading}" ${loading === 'eager' ? 'fetchpriority="high"' : ''} /></picture>`
+          : `<img src="${p.src}" alt="${p.alt}" loading="${loading}" ${loading === 'eager' ? 'fetchpriority="high"' : ''} />`}
         <span class="photo-trigger__badge">${ICONS.zoom} View</span>
       </button>
     `;
@@ -159,28 +183,22 @@
      ------------------------------------------------------------------------ */
   function renderHomePage() {
     return `
-      <!-- Section 1: Location-Anchored Hero -->
+      <!-- Section 1: Full-Bleed Harvest Hero -->
       <section class="hero">
         <div class="container hero__grid">
           <div class="hero__content">
             <span class="eyebrow">Coos Bay &bull; Southern Oregon Coast</span>
-            <h1>Seasonal Flowers, Handmade Pottery &amp; Small-Batch Preserves</h1>
+            <h1>Piper's Petals</h1>
             <p class="hero__subcopy">
-              Grown from seed, thrown by hand, and stocked on fair-weather weekends at our honor-box roadside stand on the corner of Norby Lane and Olive Barber Road.
+              Grown from Seed, Made by Hand, Shared Locally
             </p>
             <div class="cta-group">
               <a href="/#visit" class="btn btn--primary" data-route="/" data-anchor="visit">Plan a Stand Visit</a>
               <a href="/custom" class="btn btn--outline" data-route="/custom">Custom &amp; Event Orders</a>
             </div>
           </div>
-
           <div class="hero__media">
-            ${renderPhotoButton('heroHarvest', 'aspect-4-3', 'hero__frame')}
-            <div class="hero__caption">
-              <span>Morning harvest buckets &amp; roadside honor stand</span>
-              <span>Click any photo to inspect</span>
-            </div>
-            <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with a real roadside stand / harvest photo.]</span>
+            ${renderPhotoButton('heroHarvest', '', 'hero__frame', 'eager')}
           </div>
         </div>
       </section>
@@ -192,16 +210,15 @@
             <figure class="bio-card__figure">
               ${renderPhotoButton('growerPortrait', 'aspect-4-5')}
               <figcaption class="bio-card__caption">
-                Seasonal cutting patch &amp; orchard in Coos Bay
+                Piper among the flowers at home on the Southern Oregon Coast
               </figcaption>
-              <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with a real garden/harvest photo.]</span>
             </figure>
 
             <div class="bio-card__body">
               <span class="eyebrow">Our lil farm</span>
               <h2>Rooted in slow coastal mornings and handmade craft</h2>
               <p>
-                Piper's Petals is a small-scale cutting patch, orchard, and handmade pottery venture in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks (including Rosie and Harley), our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, unsprayed orchard fruit and juice, small-batch jams, and local honey.
+                Piper's Petals is a small-scale cut flower farm and orchard with handmade pottery located on the Southern Oregon Coast in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks and chickens, our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, orchard fruit preserves and juice, small-batch jams, and local honey.
               </p>
               <p>
                 <span class="founder-note">[Note: Optional 1&ndash;2 sentences on the year you started and what inspired Piper's Petals.]</span>
@@ -236,9 +253,9 @@
         <div class="container">
           <div class="section-header section-header--center">
             <span class="eyebrow">At the Roadside Stand</span>
-            <h2>Grown by Seed, Made by Hand, Shared Locally</h2>
+            <h2>Grown from Seed, Made by Hand, Shared Locally</h2>
             <p>
-              Offerings shift with the coastal weather and what is in bloom or harvest each weekend. Tap any photo for a closer look.
+              Offerings shift with the coastal weather and what is in bloom or harvested each weekend. Tap any photo for a closer look.
             </p>
           </div>
 
@@ -246,18 +263,17 @@
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarFlorals', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real bouquet &amp; dried floral photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Fresh &amp; Dried Florals</h3>
                 <p class="pillar-card__desc">
-                  Harvested in the cool morning sun and dependent on what's in bloom&mdash;featuring Queeny Lime zinnias, Eveline dahlias, snapdragons, strawflowers, and everlasting dried pieces.
+                  Harvested in the cool morning sun and dependent on what&rsquo;s in bloom&mdash;featuring seasonal stems from anemones to zinnias and everlasting dried pieces.
                 </p>
               </div>
               <div class="pillar-card__menu">
-                <span class="pillar-card__menu-label">Typical Stand Menu</span>
+                <span class="pillar-card__menu-label">Typical Stand Flower Menu</span>
                 <p class="pillar-card__menu-items">
-                  Wrapped Bouquets ($25) &bull; Mason Jar Arrangements ($15) &bull; Statice Bunches ($8) &bull; Dried Wreaths ($50) &bull; Mini Bouquet Magnets ($5)
+                  Wrapped Bouquets ($25) &bull; Mason Jar Arrangements ($15) &bull; Dried Wreaths ($50) &bull; Mini Bouquet Magnets ($5)
                 </p>
               </div>
             </article>
@@ -265,7 +281,6 @@
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real pottery &amp; luminary photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Handmade Pottery</h3>
@@ -276,7 +291,7 @@
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Small-Batch &amp; Seasonal Drops</span>
                 <p class="pillar-card__menu-items">
-                  Wheel-Thrown Bud Vases &amp; Stem Vessels (By Inquiry &amp; Upcoming Drops) &bull; Seasonal Ceramic Christmas Tree Luminaries
+                  Finished Wheel-Thrown Bud Vases &amp; Stem Vessels &bull; Seasonal Ceramic Christmas Tree Luminaries
                 </p>
               </div>
             </article>
@@ -284,18 +299,17 @@
             <article class="pillar-card">
               <div>
                 ${renderPhotoButton('pillarHomestead', 'aspect-1-1')}
-                <span class="founder-note founder-note--compact">[Note: Demo photo &mdash; swap with real orchard, egg, juice &amp; jam photos.]</span>
               </div>
               <div>
                 <h3 class="pillar-card__title">Orchard &amp; Homestead Goods</h3>
                 <p class="pillar-card__desc">
-                  Seasonal harvests from our unsprayed orchard, pond-raised flock, and neighboring hives&mdash;preserved and bottled in small batches.
+                  Seasonal harvests from our orchard, pond-raised flock, and neighboring hives&mdash;preserved and bottled in small batches.
                 </p>
               </div>
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Typical Stand Menu</span>
                 <p class="pillar-card__menu-items">
-                  Duck &amp; Chicken Eggs ($5/doz) &bull; Unsprayed Apple Juice ($10) &bull; 5 lb Bags of Apples &amp; Asian Pears &bull; Quart Baskets of Plums (Seasonal) &bull; Assorted Small-Batch Jams &amp; Plum BBQ Sauce &bull; Local Honey (Katie's Bees)
+                  Duck &amp; Chicken Eggs ($5/doz) &bull; Apple Juice ($10) &bull; 5 lb Bags of Apples &amp; Asian Pears &bull; Quart Baskets of Plums (Seasonal) &bull; Assorted Small-Batch Jams &amp; Plum BBQ Sauce &bull; Local Honey (Katie's Bees)
                 </p>
               </div>
             </article>
@@ -312,10 +326,10 @@
                 <span class="eyebrow">Beyond the Weekend Stand</span>
                 <h2>Events and Custom Orders</h2>
                 <p>
-                  Beyond the weekend roadside stand, we put together seasonal flower buckets for smaller coastal gatherings and craft dried floral pieces and handmade pottery. Fresh stems stay local to Coos Bay, while dried arrangements and select pottery can be packed and shipped directly to your door.
+                  Beyond the weekend roadside stand, we put together seasonal flower buckets for smaller coastal gatherings and craft dried floral pieces. Fresh stems stay local to Coos Bay, while dried arrangements can be packed and shipped directly to your door.
                 </p>
                 <div class="cta-group">
-                  <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom or Event Inquiry</a>
+                  <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom Floral or Event Inquiry</a>
                   <a
                     href="https://www.instagram.com/pipers.petals.or/"
                     target="_blank"
@@ -359,9 +373,9 @@
 
                 <article class="offering-card">
                   <span class="offering-card__num">Pickup or ship</span>
-                  <h3>Pottery &amp; Seasonal Luminaries</h3>
+                  <h3>Finished Pottery &amp; Seasonal Luminaries</h3>
                   <p>
-                    Ask about currently available bud vases, stem vessels, or seasonal ceramic Christmas tree luminaries.
+                    Handmade bud vases, stem vessels, and seasonal ceramic Christmas tree luminaries may be available as finished pieces at the stand.
                   </p>
                 </article>
               </div>
@@ -441,9 +455,9 @@
         <div class="container">
           <div class="page-hero__inner">
             <span class="eyebrow">Custom Work &amp; Events</span>
-            <h1>Seasonal Flower Buckets, Dried Pieces &amp; Studio Pottery</h1>
+            <h1>Seasonal Flower Buckets &amp; Dried Pieces</h1>
             <p class="page-hero__sub">
-              Whether you're planning an intimate coastal gathering, ordering a custom dried arrangement, or inquiring about shippable pottery, share what you have in mind below.
+              Whether you're planning an intimate coastal gathering or ordering a custom dried arrangement, share what you have in mind below.
             </p>
           </div>
         </div>
@@ -452,8 +466,9 @@
       <!-- Section 2: 3 Offering Cards -->
       <section class="section section--tight">
         <div class="container">
-          <div class="offerings-grid">
+          <div class="offerings-grid custom-offerings-grid">
             <article class="offering-card">
+              ${renderPhotoButton('eventFlowerBuckets', 'aspect-4-3', 'offering-card__photo')}
               <span class="offering-card__num">Local only</span>
               <h3>Event Flower Buckets &amp; Small Gatherings</h3>
               <p>
@@ -462,18 +477,11 @@
             </article>
 
             <article class="offering-card">
+              ${renderPhotoButton('customDriedFlorals', 'aspect-4-3', 'offering-card__photo')}
               <span class="offering-card__num">Pickup or ship</span>
               <h3>Custom Dried Florals</h3>
               <p>
                 Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
-              </p>
-            </article>
-
-            <article class="offering-card">
-              <span class="offering-card__num">Pickup or ship</span>
-              <h3>Handmade Pottery &amp; Seasonal Luminaries</h3>
-              <p>
-                Inquire about currently available bud vases, stem vessels, or seasonal pieces like ceramic Christmas tree luminaries (local pickup or shipping available).
               </p>
             </article>
           </div>
@@ -519,7 +527,6 @@
                     <option value="">Select an option...</option>
                     <option value="Event Flower Buckets / Small Gathering">Event Flower Buckets / Small Gathering</option>
                     <option value="Custom Dried Arrangement (Pickup or Ship)">Custom Dried Arrangement (Pickup or Ship)</option>
-                    <option value="Available Pottery / Ceramic Piece">Available Pottery / Ceramic Piece</option>
                     <option value="Other">Other</option>
                   </select>
                   <span class="form-field__error" data-error-for="type"></span>
@@ -565,8 +572,8 @@
   }
 
   function renderPressPage() {
-    const shortBio = `Piper's Petals is a Coos Bay micro-flower farm, small-batch pottery maker, and fair-weather weekend honor-box roadside stand founded by Faith Neff on the Southern Oregon Coast. Named Volunteer of the Year by Wild Rivers Land Trust and starting local Master Gardener training in January, Faith pairs seasonal blooms with handmade ceramics, unsprayed orchard fruit, preserves, eggs, and local honey.`;
-    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade stoneware pottery, and small-batch homestead goods. Open Friday through Sunday on fair-weather weekends, the self-serve locked honor stand offers wrapped bouquets ($25), mason jar arrangements ($15), statice bunches ($8), everlasting dried wreaths ($50), unsprayed orchard fruit and apple juice ($10), assorted small-batch jams, duck and chicken eggs ($5/doz), and local honey, alongside small-batch handmade pottery and seasonal ceramic luminaries. Founded by Faith Neff—named Volunteer of the Year by Wild Rivers Land Trust and starting local Master Gardener training in January—Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
+    const shortBio = `Piper's Petals is a small-scale cut flower farm and orchard with handmade pottery located on the Southern Oregon Coast in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks and chickens, our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, orchard fruit preserves and juice, small-batch jams, and local honey. Faith Neff founded Piper's Petals and is also recognized as Volunteer of the Year by Wild Rivers Land Trust.`;
+    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade stoneware pottery, and small-batch homestead goods. Open Friday through Sunday on fair-weather weekends, the self-serve locked honor stand offers wrapped bouquets ($25), mason jar arrangements ($15), everlasting dried wreaths ($50), mini bouquet magnets ($5), orchard fruit and apple juice ($10), assorted small-batch jams, duck and chicken eggs ($5/doz), and local honey, alongside finished handmade pottery and seasonal ceramic luminaries. Named after farm dog Piper and tended alongside a flock of laying ducks and chickens, Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
 
     return `
       <!-- Section 1: EPK Header & Quick Fact Sheet -->
@@ -601,7 +608,7 @@
               </div>
               <div>
                 <dt>Offerings</dt>
-                <dd>Seasonal cut flowers, dried botanicals, handmade pottery &amp; luminaries, unsprayed orchard fruit &amp; apple juice, assorted small-batch jams, duck &amp; chicken eggs, and local honey</dd>
+                <dd>Seasonal cut flowers, dried botanicals, finished handmade pottery &amp; luminaries, orchard fruit &amp; apple juice, assorted small-batch jams, duck &amp; chicken eggs, and local honey</dd>
               </div>
               <div>
                 <dt>Stand Location</dt>
@@ -707,33 +714,32 @@
             <span class="eyebrow">Media Assets</span>
             <h2>Press Photo Grid &amp; Brand Marks</h2>
             <p>Click any thumbnail to inspect full-size in the on-site viewer. High-resolution print files will be bundled in the downloadable kit.</p>
-            <span class="founder-note founder-note--compact">[Note: Demo thumbnails below &mdash; replace with real high-res photography before sharing with media.]</span>
           </div>
 
           <div class="press-assets-layout">
             <div class="press-photo-grid">
               <div class="press-photo-card">
-                ${renderPhotoButton('heroHarvest', 'aspect-4-3')}
-                <p class="press-photo-card__label">Roadside Stand &amp; Harvest Buckets</p>
-                <p class="press-photo-card__meta">4:3 landscape &bull; Demo placeholder</p>
+                ${renderPhotoButton('roadsideStand', 'aspect-4-3')}
+                <p class="press-photo-card__label">Roadside Stand &amp; Seasonal Goods</p>
+                <p class="press-photo-card__meta">Landscape photo</p>
               </div>
 
               <div class="press-photo-card">
                 ${renderPhotoButton('pillarFlorals', 'aspect-4-3')}
-                <p class="press-photo-card__label">Seasonal Bouquets &amp; Dried Wreaths</p>
-                <p class="press-photo-card__meta">1:1 harvest florals &bull; Demo placeholder</p>
+                <p class="press-photo-card__label">Seasonal Flowers</p>
+                <p class="press-photo-card__meta">Landscape photo</p>
               </div>
 
               <div class="press-photo-card">
                 ${renderPhotoButton('pillarPottery', 'aspect-4-3')}
-                <p class="press-photo-card__label">Handmade Pottery</p>
-                <p class="press-photo-card__meta">1:1 stoneware vessels &bull; Demo placeholder</p>
+                <p class="press-photo-card__label">Seasonal Ceramic Luminaries</p>
+                <p class="press-photo-card__meta">Landscape photo</p>
               </div>
 
               <div class="press-photo-card">
                 ${renderPhotoButton('pillarHomestead', 'aspect-4-3')}
-                <p class="press-photo-card__label">Orchard &amp; Homestead Goods</p>
-                <p class="press-photo-card__meta">1:1 eggs, juice &amp; jams &bull; Demo placeholder</p>
+                <p class="press-photo-card__label">Orchard Preserves</p>
+                <p class="press-photo-card__meta">Landscape photo</p>
               </div>
             </div>
 

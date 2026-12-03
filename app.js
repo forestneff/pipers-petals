@@ -309,8 +309,8 @@
           <div class="shippable-band">
             <div class="shippable-band__top">
               <div class="shippable-band__copy">
-                <span class="eyebrow">Custom Orders, Small Events &amp; Shipping</span>
-                <h2>Flower Buckets, Custom Dried Pieces &amp; Shippable Pottery</h2>
+                <span class="eyebrow">Beyond the Weekend Stand</span>
+                <h2>Events and Custom Orders</h2>
                 <p>
                   Beyond the weekend roadside stand, we put together seasonal flower buckets for smaller coastal gatherings and craft dried floral pieces and handmade pottery. Fresh stems stay local to Coos Bay, while dried arrangements and select pottery can be packed and shipped directly to your door.
                 </p>

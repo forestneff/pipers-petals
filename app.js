@@ -213,7 +213,7 @@
           <div class="follow-strip">
             <div>
               <p class="follow-strip__lead">Want to see what's freshly stocked before you drive out?</p>
-              <p class="follow-strip__sub">Real-time weekend restocks and rain-closure calls are posted on Instagram Stories and OneStand.</p>
+              <p class="follow-strip__sub">Instagram Stories is the best spot for real-time weekend restocks and rain closures (with occasional updates on OneStand).</p>
             </div>
             <div class="follow-strip__actions">
               <a
@@ -225,7 +225,7 @@
                 ${ICONS.spark}
                 <span>Follow @pipers.petals.or</span>
               </a>
-              <span class="sage-pill">Also on the OneStand App</span>
+              <span class="sage-pill">Also on OneStand</span>
             </div>
           </div>
         </div>
@@ -274,9 +274,9 @@
                 </p>
               </div>
               <div class="pillar-card__menu">
-                <span class="pillar-card__menu-label">Typical Stand Menu</span>
+                <span class="pillar-card__menu-label">Small-Batch &amp; Seasonal Drops</span>
                 <p class="pillar-card__menu-items">
-                  Wheel-Thrown Bud Vases &bull; Stem Vessels &bull; Seasonal Ceramic Luminaries (Rotating Drops)
+                  Wheel-Thrown Bud Vases &amp; Stem Vessels (By Inquiry &amp; Upcoming Drops) &bull; Seasonal Ceramic Christmas Tree Luminaries
                 </p>
               </div>
             </article>
@@ -376,7 +376,7 @@
                     <p>
                       Check
                       <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
-                      on Instagram Stories for weekend weather calls and restocks, or browse current stand items on the <strong>OneStand</strong> app.
+                      on Instagram Stories for the most up-to-date weekend weather calls and restocks, or check occasional stand listings on the <strong>OneStand</strong> app.
                     </p>
                   </div>
                 </li>
@@ -535,8 +535,8 @@
   }
 
   function renderPressPage() {
-    const shortBio = `Piper's Petals is a Coos Bay micro-flower farm, small-batch pottery maker, and fair-weather weekend honor-box roadside stand founded by Faith Neff on the Southern Oregon Coast. Named Volunteer of the Year by Wild Rivers Land Trust and an incoming OSU Extension Master Gardener trainee, Faith pairs seasonal blooms with handmade ceramics, unsprayed orchard fruit, preserves, eggs, and local honey.`;
-    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade stoneware pottery, and small-batch homestead goods. Open Friday through Sunday on fair-weather weekends, the self-serve locked honor stand offers wrapped bouquets ($25), mason jar arrangements ($15), statice bunches ($8), everlasting dried wreaths ($50), handmade bud vases and seasonal ceramic luminaries, unsprayed orchard fruit and apple juice ($10), assorted small-batch jams, duck and chicken eggs ($5/doz), and local honey. Founded by Faith Neff—named Volunteer of the Year by Wild Rivers Land Trust and starting OSU Extension Master Gardener training in January—Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
+    const shortBio = `Piper's Petals is a Coos Bay micro-flower farm, small-batch pottery maker, and fair-weather weekend honor-box roadside stand founded by Faith Neff on the Southern Oregon Coast. Named Volunteer of the Year by Wild Rivers Land Trust and starting local Master Gardener training in January, Faith pairs seasonal blooms with handmade ceramics, unsprayed orchard fruit, preserves, eggs, and local honey.`;
+    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade stoneware pottery, and small-batch homestead goods. Open Friday through Sunday on fair-weather weekends, the self-serve locked honor stand offers wrapped bouquets ($25), mason jar arrangements ($15), statice bunches ($8), everlasting dried wreaths ($50), unsprayed orchard fruit and apple juice ($10), assorted small-batch jams, duck and chicken eggs ($5/doz), and local honey, alongside small-batch handmade pottery and seasonal ceramic luminaries. Founded by Faith Neff—named Volunteer of the Year by Wild Rivers Land Trust and starting local Master Gardener training in January—Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
 
     return `
       <!-- Section 1: EPK Header & Quick Fact Sheet -->
@@ -567,7 +567,7 @@
               </div>
               <div>
                 <dt>Recognition &amp; Training</dt>
-                <dd>Named Volunteer of the Year by Wild Rivers Land Trust (featured in their newsletter); incoming OSU Extension Master Gardener trainee (starting January)</dd>
+                <dd>Named Volunteer of the Year by Wild Rivers Land Trust (featured in their newsletter); starting local Master Gardener course in January</dd>
               </div>
               <div>
                 <dt>Offerings</dt>
@@ -655,9 +655,9 @@
             </article>
 
             <article class="collab-card">
-              <span class="collab-card__tag">OSU Extension</span>
+              <span class="collab-card__tag">Horticulture</span>
               <h3>Master Gardener Training</h3>
-              <p>Expanding coastal horticulture and sustainable growing practices through the OSU Extension Master Gardener program starting this January.</p>
+              <p>Starting the local Master Gardener course this January to deepen coastal horticulture and sustainable growing practices.</p>
             </article>
 
             <article class="collab-card">

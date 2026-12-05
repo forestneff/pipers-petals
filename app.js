@@ -15,7 +15,7 @@
   function detectBasePath() {
     if (USE_HASH_ROUTING) return '.';
     const rawPath = window.location.pathname.replace(/\/index\.html$/, '');
-    const stripped = rawPath.replace(/\/(custom|press)\/?$/, '').replace(/\/$/, '');
+    const stripped = rawPath.replace(/\/(custom|farmstand|press)\/?$/, '').replace(/\/$/, '');
     return stripped;
   }
 
@@ -102,7 +102,14 @@
       category: 'Roadside Honor Stand',
       title: 'A Weekend at the Stand',
       caption: 'Seasonal flowers and small-batch farm goods at the neighborhood stand in Coos Bay.'
-    }
+    },
+    miniBouquet: {
+      src: `${ASSET_PREFIX}dried-mini-bouquet-tray.jpg`,
+      alt: 'A tray of handmade dried mini bouquets ready for the farmstand',
+      category: 'Dried Florals',
+      title: 'Mini Bouquet Magnets',
+      caption: 'Small dried-flower keepsakes made by hand and offered seasonally.'
+    },
   };
 
   /* ------------------------------------------------------------------------
@@ -127,6 +134,81 @@
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen
       ></iframe>
+    `;
+  }
+
+  function renderStandVisitSection(id, includeFarmstandLink = false) {
+    return `
+      <section class="section section--${id === 'visit' ? 'tight' : 'alt'}" id="${id}">
+        <div class="container">
+          ${id === 'visit' ? `
+            <div class="section-header">
+              <span class="eyebrow">Plan Your Visit</span>
+              <h2>Find the Weekend Honor Stand</h2>
+              <p>Seasonal flowers, handmade pottery, and small-batch farm goods in Coos Bay.</p>
+            </div>
+          ` : ''}
+          <div class="visit-box">
+            <div>
+              <span class="eyebrow">Visit the Stand</span>
+              <h2>Weekend Honor-Box Pickup</h2>
+              <ul class="logistics-list">
+                <li class="logistics-item">
+                  <span class="logistics-item__icon">${ICONS.pin}</span>
+                  <div>
+                    <strong>Where</strong>
+                    <p>Corner of Norby Ln &amp; Olive Barber Rd, Coos Bay, OR</p>
+                  </div>
+                </li>
+                <li class="logistics-item">
+                  <span class="logistics-item__icon">${ICONS.clock}</span>
+                  <div>
+                    <strong>When</strong>
+                    <p>Friday &ndash; Sunday, 9:00 AM until Dusk (or until sold out). Fair-weather weekends only&mdash;closed during heavy rain to protect fresh blooms and goods.</p>
+                  </div>
+                </li>
+                <li class="logistics-item">
+                  <span class="logistics-item__icon">${ICONS.box}</span>
+                  <div>
+                    <strong>How It Works</strong>
+                    <p>Self-serve locked honor box. Pay with cash in the lockbox or scan the Venmo QR code posted right on the box.</p>
+                  </div>
+                </li>
+                <li class="logistics-item">
+                  <span class="logistics-item__icon">${ICONS.spark}</span>
+                  <div>
+                    <strong>Live Stock &amp; Weather Updates</strong>
+                    <p>
+                      Check
+                      <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
+                      on Instagram Stories for the most up-to-date weekend weather calls and restocks, or check occasional stand listings on the <strong>OneStand</strong> app.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+              ${includeFarmstandLink ? `
+                <a href="/farmstand" class="btn btn--primary btn--sm visit-box__farmstand-link" data-route="/farmstand">Check Out the Stand</a>
+              ` : ''}
+            </div>
+
+            <div class="map-card">
+              ${renderLocationMapEmbed()}
+              <div class="map-card__footer">
+                <span class="map-card__coords">Norby Ln &amp; Olive Barber Rd &bull; Coos Bay</span>
+                <a
+                  href="${STAND_MAP_URL}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  <span>Open in Google Maps</span>
+                  ${ICONS.external}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     `;
   }
 
@@ -161,19 +243,64 @@
     `;
   }
 
-  function renderPhotoButton(photoKey, aspectClass, extraClass = '', loading = 'lazy') {
+  function renderPhotoImage(photoKey, loading = 'lazy', decorative = false) {
     const p = PHOTOS[photoKey];
+    const alt = decorative ? '' : p.alt;
+    const img = `<img src="${p.src}" alt="${alt}" loading="${loading}" ${loading === 'eager' ? 'fetchpriority="high"' : ''} />`;
+    return p.mobileSrc
+      ? `<picture><source media="(max-width: 768px)" srcset="${p.mobileSrc}" />${img}</picture>`
+      : img;
+  }
+
+  function renderPhotoButton(photoKey, aspectClass, extraClass = '', loading = 'lazy', galleryKeys = null, galleryLabel = 'category') {
+    const p = PHOTOS[photoKey];
+    const galleryAttributes = galleryKeys
+      ? `data-lightbox-gallery="${galleryKeys.join(' ')}" aria-label="View ${galleryLabel} gallery, starting with ${p.title}"`
+      : `aria-label="Inspect larger photo: ${p.title}"`;
     return `
       <button
         type="button"
         class="photo-trigger ${aspectClass} ${extraClass}"
         data-lightbox-key="${photoKey}"
-        aria-label="Inspect larger photo: ${p.title}"
+        ${galleryAttributes}
       >
-        ${p.mobileSrc
-          ? `<picture><source media="(max-width: 768px)" srcset="${p.mobileSrc}" /><img src="${p.src}" alt="${p.alt}" loading="${loading}" ${loading === 'eager' ? 'fetchpriority="high"' : ''} /></picture>`
-          : `<img src="${p.src}" alt="${p.alt}" loading="${loading}" ${loading === 'eager' ? 'fetchpriority="high"' : ''} />`}
-        <span class="photo-trigger__badge">${ICONS.zoom} View</span>
+        ${renderPhotoImage(photoKey, loading)}
+        <span class="photo-trigger__badge">${ICONS.zoom} ${galleryKeys ? `View ${galleryLabel} gallery` : 'View'}</span>
+      </button>
+    `;
+  }
+
+  function renderGalleryCard(photoKey, galleryKeys, extraClass, content) {
+    const p = PHOTOS[photoKey];
+    return `
+      <article class="offering-card offering-card--gallery ${extraClass}">
+        <button
+          type="button"
+          class="offering-card__gallery-image"
+          data-lightbox-key="${photoKey}"
+          data-lightbox-gallery="${galleryKeys.join(' ')}"
+          aria-label="View ${p.category} gallery, starting with ${p.title}"
+        >
+          ${renderPhotoImage(photoKey, 'lazy', true)}
+          <span class="offering-card__gallery-prompt">${ICONS.zoom}<span>View category gallery</span></span>
+        </button>
+        ${content}
+      </article>
+    `;
+  }
+
+  function renderTextGalleryCard(photoKey, galleryKeys, extraClass, content, galleryLabel) {
+    const p = PHOTOS[photoKey];
+    return `
+      <button
+        type="button"
+        class="offering-card offering-card--gallery offering-card--text-gallery ${extraClass}"
+        data-lightbox-key="${photoKey}"
+        data-lightbox-gallery="${galleryKeys.join(' ')}"
+        aria-label="View ${galleryLabel} gallery, starting with ${p.title}"
+      >
+        ${content}
+        <span class="offering-card__gallery-prompt">${ICONS.zoom}<span>View ${galleryLabel} gallery</span></span>
       </button>
     `;
   }
@@ -255,14 +382,14 @@
             <span class="eyebrow">At the Roadside Stand</span>
             <h2>Grown from Seed, Made by Hand, Shared Locally</h2>
             <p>
-              Offerings shift with the coastal weather and what is in bloom or harvested each weekend. Tap any photo for a closer look.
+              Offerings shift with the coastal weather and what is in bloom or harvested each weekend. Choose a card photo to browse its gallery.
             </p>
           </div>
 
           <div class="pillars-grid">
             <article class="pillar-card">
               <div>
-                ${renderPhotoButton('pillarFlorals', 'aspect-1-1')}
+                ${renderPhotoButton('pillarFlorals', 'aspect-1-1', '', 'lazy', ['pillarFlorals', 'eventFlowerBuckets', 'customDriedFlorals', 'shippableWreath', 'miniBouquet'], 'floral')}
               </div>
               <div>
                 <h3 class="pillar-card__title">Fresh &amp; Dried Florals</h3>
@@ -280,7 +407,7 @@
 
             <article class="pillar-card">
               <div>
-                ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
+                ${renderPhotoButton('pillarPottery', 'aspect-1-1', '', 'lazy', ['pillarPottery'], 'pottery')}
               </div>
               <div>
                 <h3 class="pillar-card__title">Handmade Pottery</h3>
@@ -298,7 +425,7 @@
 
             <article class="pillar-card">
               <div>
-                ${renderPhotoButton('pillarHomestead', 'aspect-1-1')}
+                ${renderPhotoButton('pillarHomestead', 'aspect-1-1', '', 'lazy', ['pillarHomestead', 'roadsideStand'], 'homestead')}
               </div>
               <div>
                 <h3 class="pillar-card__title">Orchard &amp; Homestead Goods</h3>
@@ -355,96 +482,37 @@
 
             <div class="shippable-band__cards">
               <div class="offerings-grid">
-                <article class="offering-card">
+                ${renderTextGalleryCard('eventFlowerBuckets', ['eventFlowerBuckets', 'pillarFlorals'], 'home-offering-card', `
                   <span class="offering-card__num">Local only</span>
                   <h3>Event Flower Buckets</h3>
                   <p>
                     DIY bulk bloom buckets for smaller gatherings, tailored to what's blooming in our cutting patch. Please reach out 2&ndash;4 weeks ahead.
                   </p>
-                </article>
+                `, 'event flower')}
 
-                <article class="offering-card">
+                ${renderTextGalleryCard('customDriedFlorals', ['customDriedFlorals', 'shippableWreath', 'miniBouquet'], 'home-offering-card', `
                   <span class="offering-card__num">Pickup or ship</span>
                   <h3>Custom Dried Florals</h3>
                   <p>
                     Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom color-palette arrangements&mdash;usually ready within a few days.
                   </p>
-                </article>
+                `, 'dried floral')}
 
-                <article class="offering-card">
+                ${renderTextGalleryCard('pillarPottery', ['pillarPottery'], 'home-offering-card', `
                   <span class="offering-card__num">Pickup or ship</span>
                   <h3>Finished Pottery &amp; Seasonal Luminaries</h3>
                   <p>
                     Handmade bud vases, stem vessels, and seasonal ceramic Christmas tree luminaries may be available as finished pieces at the stand.
                   </p>
-                </article>
+                `, 'pottery')}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 5: Roadside Stand Logistics & Honor-Box Guide -->
-      <section class="section" id="visit">
-        <div class="container">
-          <div class="visit-box">
-            <div>
-              <span class="eyebrow">Visit the Stand</span>
-              <h2>Weekend Honor-Box Pickup</h2>
-              <ul class="logistics-list">
-                <li class="logistics-item">
-                  <span class="logistics-item__icon">${ICONS.pin}</span>
-                  <div>
-                    <strong>Where</strong>
-                    <p>Corner of Norby Ln &amp; Olive Barber Rd, Coos Bay, OR</p>
-                  </div>
-                </li>
-                <li class="logistics-item">
-                  <span class="logistics-item__icon">${ICONS.clock}</span>
-                  <div>
-                    <strong>When</strong>
-                    <p>Friday &ndash; Sunday, 9:00 AM until Dusk (or until sold out). Fair-weather weekends only&mdash;closed during heavy rain to protect fresh blooms and goods.</p>
-                  </div>
-                </li>
-                <li class="logistics-item">
-                  <span class="logistics-item__icon">${ICONS.box}</span>
-                  <div>
-                    <strong>How It Works</strong>
-                    <p>Self-serve locked honor box. Pay with cash in the lockbox or scan the Venmo QR code posted right on the box.</p>
-                  </div>
-                </li>
-                <li class="logistics-item">
-                  <span class="logistics-item__icon">${ICONS.spark}</span>
-                  <div>
-                    <strong>Live Stock &amp; Weather Updates</strong>
-                    <p>
-                      Check
-                      <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
-                      on Instagram Stories for the most up-to-date weekend weather calls and restocks, or check occasional stand listings on the <strong>OneStand</strong> app.
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-
-            <div class="map-card">
-              ${renderLocationMapEmbed()}
-              <div class="map-card__footer">
-                <span class="map-card__coords">Norby Ln &amp; Olive Barber Rd &bull; Coos Bay</span>
-                <a
-                  href="${STAND_MAP_URL}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn--primary btn--sm"
-                >
-                  <span>Open in Google Maps</span>
-                  ${ICONS.external}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- Section 5: Stand Summary, Logistics & Map -->
+      ${renderStandVisitSection('visit', true)}
     `;
   }
 
@@ -463,27 +531,27 @@
         </div>
       </section>
 
-      <!-- Section 2: 3 Offering Cards -->
+      <!-- Section 2: Offering Galleries -->
       <section class="section section--tight">
         <div class="container">
           <div class="offerings-grid custom-offerings-grid">
-            <article class="offering-card">
-              ${renderPhotoButton('eventFlowerBuckets', 'aspect-4-3', 'offering-card__photo')}
+            ${renderGalleryCard('eventFlowerBuckets', ['eventFlowerBuckets', 'pillarFlorals'], 'custom-offering-card', `
               <span class="offering-card__num">Local only</span>
               <h3>Event Flower Buckets &amp; Small Gatherings</h3>
               <p>
                 DIY bulk bloom buckets and seasonal stems tailored to what's blooming in our Coos Bay cutting patch. Please reach out 2 to 4 weeks ahead of your event date.
               </p>
-            </article>
+              <span class="offering-card__examples">Seasonal bucket and fresh bouquet examples</span>
+            `)}
 
-            <article class="offering-card">
-              ${renderPhotoButton('customDriedFlorals', 'aspect-4-3', 'offering-card__photo')}
+            ${renderGalleryCard('customDriedFlorals', ['customDriedFlorals', 'shippableWreath', 'miniBouquet'], 'custom-offering-card', `
               <span class="offering-card__num">Pickup or ship</span>
               <h3>Custom Dried Florals</h3>
               <p>
                 Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
               </p>
-            </article>
+              <span class="offering-card__examples">Wreath and mini-bouquet examples</span>
+            `)}
           </div>
         </div>
       </section>
@@ -526,7 +594,8 @@
                   <select id="inq-type" name="type" required>
                     <option value="">Select an option...</option>
                     <option value="Event Flower Buckets / Small Gathering">Event Flower Buckets / Small Gathering</option>
-                    <option value="Custom Dried Arrangement (Pickup or Ship)">Custom Dried Arrangement (Pickup or Ship)</option>
+                    <option value="Custom Fresh Bouquet (Local Pickup)">Custom Fresh Bouquet (Local Pickup)</option>
+                    <option value="Custom Dried Arrangement (Pickup or Ship)">Custom Dried Florals (Pickup or Shipping)</option>
                     <option value="Other">Other</option>
                   </select>
                   <span class="form-field__error" data-error-for="type"></span>
@@ -568,6 +637,93 @@
           </div>
         </div>
       </section>
+    `;
+  }
+
+  function renderFarmstandPage() {
+    return `
+      <section class="page-hero farmstand-page-hero">
+        <div class="container">
+          <div class="farmstand-page-hero__grid">
+            <div class="page-hero__inner">
+              <span class="eyebrow">Weekend Farmstand</span>
+              <h1>Seasonal Finds, Grown &amp; Made Here</h1>
+              <p class="page-hero__sub">
+                Browse examples of what we bring to the self-serve stand. Flowers, pottery, and homestead goods change with the season and weekend harvest.
+              </p>
+              <div class="cta-group">
+                <a href="/farmstand#farmstand-visit" class="btn btn--primary" data-route="/farmstand" data-anchor="farmstand-visit">Hours &amp; Directions</a>
+                <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer" class="text-link">Check current restocks &rarr;</a>
+              </div>
+            </div>
+            <div class="farmstand-page-hero__photo">
+              ${renderPhotoButton('roadsideStand', 'aspect-4-3')}
+              <p class="farmstand-page-hero__caption">The Piper's Petals neighborhood honor stand in Coos Bay</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Browse by Category</span>
+            <h2>Farmstand Menu &amp; Examples</h2>
+            <p>Open a category card to browse its related photos. Selection and availability vary with the season and may sell out.</p>
+          </div>
+
+          <div class="offerings-grid farmstand-grid">
+            ${renderGalleryCard('pillarFlorals', ['pillarFlorals', 'eventFlowerBuckets'], 'farmstand-card', `
+              <span class="offering-card__num">Fresh florals</span>
+              <h3>Seasonal Bouquets</h3>
+              <p>Fresh-cut stems gathered from the cutting patch, with arrangements shaped by what's blooming.</p>
+              <span class="farmstand-card__inventory-label">Typical examples</span>
+              <ul class="farmstand-card__inventory">
+                <li>Wrapped bouquets <span>$25</span></li>
+                <li>Mason jar arrangements <span>$15</span></li>
+              </ul>
+              <a href="/custom#inquiry-panel" class="offering-card__inquiry-link" data-route="/custom" data-anchor="inquiry-panel" data-inquiry-type="Custom Fresh Bouquet (Local Pickup)">Ask about a local custom bouquet &rarr;</a>
+            `)}
+
+            ${renderGalleryCard('customDriedFlorals', ['customDriedFlorals', 'shippableWreath', 'miniBouquet'], 'farmstand-card', `
+              <span class="offering-card__num">Everlasting florals</span>
+              <h3>Dried Wreaths &amp; Mini Bouquets</h3>
+              <p>Handmade dried pieces in seasonal colors and natural textures.</p>
+              <span class="farmstand-card__inventory-label">Typical examples</span>
+              <ul class="farmstand-card__inventory">
+                <li>Dried wreaths <span>$50</span></li>
+                <li>Mini bouquet magnets <span>$5</span></li>
+              </ul>
+              <a href="/custom#inquiry-panel" class="offering-card__inquiry-link" data-route="/custom" data-anchor="inquiry-panel" data-inquiry-type="Custom Dried Arrangement (Pickup or Ship)">Ask about shipped dried florals &rarr;</a>
+            `)}
+
+            ${renderGalleryCard('pillarPottery', ['pillarPottery'], 'farmstand-card', `
+              <span class="offering-card__num">Handmade pottery</span>
+              <h3>Small-Batch Ceramics</h3>
+              <p>Wheel-thrown stoneware and seasonal handmade pieces.</p>
+              <span class="farmstand-card__inventory-label">Examples</span>
+              <ul class="farmstand-card__inventory">
+                <li>Bud vases and stem vessels</li>
+                <li>Seasonal ceramic luminaries</li>
+              </ul>
+            `)}
+
+            ${renderGalleryCard('pillarHomestead', ['pillarHomestead'], 'farmstand-card', `
+              <span class="offering-card__num">Orchard &amp; homestead</span>
+              <h3>Preserves &amp; Seasonal Harvests</h3>
+              <p>Small-batch goods from our orchard, flock, and neighboring hives.</p>
+              <span class="farmstand-card__inventory-label">Typical examples</span>
+              <ul class="farmstand-card__inventory">
+                <li>Small-batch jams and plum BBQ sauce</li>
+                <li>Apple juice, apples, and Asian pears</li>
+                <li>Duck and chicken eggs, local honey, and seasonal fruit</li>
+              </ul>
+            `)}
+          </div>
+        </div>
+      </section>
+
+      ${renderStandVisitSection('farmstand-visit')}
     `;
   }
 
@@ -771,6 +927,10 @@
       title: "Custom Orders & Events — Piper's Petals (Coos Bay, OR)",
       render: renderCustomPage
     },
+    '/farmstand': {
+      title: "Farmstand Menu & Seasonal Finds — Piper's Petals (Coos Bay, OR)",
+      render: renderFarmstandPage
+    },
     '/press': {
       title: "Press & Recognition (EPK) — Piper's Petals (Coos Bay, OR)",
       render: renderPressPage
@@ -781,11 +941,13 @@
     if (USE_HASH_ROUTING) {
       const hash = window.location.hash.replace(/^#/, '');
       if (hash.startsWith('/custom')) return '/custom';
+      if (hash.startsWith('/farmstand')) return '/farmstand';
       if (hash.startsWith('/press')) return '/press';
       return '/';
     }
     const p = window.location.pathname.replace(/\/$/, '');
     if (p.endsWith('/custom')) return '/custom';
+    if (p.endsWith('/farmstand')) return '/farmstand';
     if (p.endsWith('/press')) return '/press';
     return '/';
   }
@@ -892,7 +1054,11 @@
   function openLightbox(photoKey, triggerEl) {
     const pageTriggers = Array.from(document.querySelectorAll('#app [data-lightbox-key]'));
     const uniqueKeys = [...new Set(pageTriggers.map((el) => el.getAttribute('data-lightbox-key')))];
-    activeGalleryKeys = uniqueKeys.length ? uniqueKeys : [photoKey];
+    const galleryAttribute = triggerEl && triggerEl.getAttribute('data-lightbox-gallery');
+    const groupedKeys = galleryAttribute
+      ? galleryAttribute.split(/\s+/).filter((key) => PHOTOS[key])
+      : [];
+    activeGalleryKeys = groupedKeys.length ? groupedKeys : uniqueKeys.length ? uniqueKeys : [photoKey];
     activeGalleryIndex = Math.max(0, activeGalleryKeys.indexOf(photoKey));
     lastFocusedEl = triggerEl || document.activeElement;
 
@@ -1035,7 +1201,8 @@
   function bindPageInteractions() {
     // Lightbox triggers
     document.querySelectorAll('#app [data-lightbox-key]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (event) => {
+        event.preventDefault();
         openLightbox(btn.getAttribute('data-lightbox-key'), btn);
       });
     });
@@ -1081,6 +1248,11 @@
     const targetRoute = link.getAttribute('data-route');
     const targetAnchor = link.getAttribute('data-anchor') || '';
     navigateTo(targetRoute, targetAnchor, true);
+    const inquiryType = link.getAttribute('data-inquiry-type');
+    if (inquiryType) {
+      const inquiryTypeField = document.getElementById('inq-type');
+      if (inquiryTypeField) inquiryTypeField.value = inquiryType;
+    }
   });
 
   window.addEventListener('popstate', () => {

@@ -1038,6 +1038,98 @@ p {
   gap: 0.75rem;
 }
 
+.offering-card--gallery {
+  color: var(--text-primary);
+  text-align: left;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.offering-card--text-gallery {
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+
+.offering-card--gallery:hover {
+  border-color: var(--border-sage);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.offering-card--gallery:focus-visible,
+.offering-card__inquiry-link:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.offering-card--text-gallery .offering-card__gallery-prompt {
+  position: static;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-primary);
+}
+
+.offering-card__gallery-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  cursor: pointer;
+}
+
+.offering-card__gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.offering-card__gallery-prompt {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.offering-card__examples {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.offering-card__inquiry-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--accent-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.offering-card__inquiry-link:hover {
+  color: var(--accent-primary-hover);
+}
+
 .offering-card__photo {
   border-radius: var(--radius-sm);
 }
@@ -1051,6 +1143,56 @@ p {
 .offering-card p {
   font-size: 0.95rem;
   color: var(--text-muted);
+}
+
+.farmstand-page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.farmstand-page-hero__caption {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.farmstand-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.farmstand-card__inventory-label {
+  margin-top: 0.25rem;
+  color: var(--accent-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.farmstand-card__inventory {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.farmstand-card__inventory li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.farmstand-card__inventory li span {
+  flex: 0 0 auto;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-box__farmstand-link {
+  margin-top: 1.5rem;
 }
 
 .inquiry-panel {
@@ -1600,6 +1742,7 @@ p {
 
   .bio-card,
   .visit-box,
+  .farmstand-page-hero__grid,
   .shippable-band__top,
   .epk-header-grid,
   .press-bios-grid,

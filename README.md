@@ -6,6 +6,7 @@ Editorial micro-flower farm, handmade stoneware pottery, and roadside honor-box 
 - **Site URL:** `https://forestneff.github.io/pipers-petals/`
 - **Routes:**
   - Home: `/` (`/#story`, `/#visit`)
+  - Farmstand menu & seasonal examples: `/farmstand`
   - Custom & Events: `/custom`
   - Press & Recognition (EPK): `/press`
 
@@ -16,5 +17,5 @@ node serve.mjs
 Then open `http://127.0.0.1:4173`.
 
 ## Remaining Open Items
-- Selected farm, floral, pottery, stand, and preserve photos are now in use throughout the site.
+- Farmstand categories and Custom & Events offerings open scoped photo galleries with related examples.
 - Optional: Add 1–2 sentences on the founding year/inspiration in `#story` and attach the final `.zip` media kit on `/press`.

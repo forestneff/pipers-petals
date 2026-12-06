@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140">
+  <!-- Piper's Petals stamp mark: the footer stamp without its ring lettering.
+       Placeholder until the final branded logo arrives. -->
+  <circle cx="70" cy="70" r="65" fill="#FAF8F4" stroke="#5A3344" stroke-width="5"/>
+  <circle cx="70" cy="70" r="44" fill="none" stroke="#5C6F5B" stroke-width="3" stroke-dasharray="5 6"/>
+  <g transform="translate(70,70)">
+    <g fill="#D89A8E">
+      <ellipse cx="0" cy="-14" rx="4.2" ry="8"/>
+      <ellipse cx="0" cy="14" rx="4.2" ry="8"/>
+      <ellipse cx="-14" cy="0" rx="8" ry="4.2"/>
+      <ellipse cx="14" cy="0" rx="8" ry="4.2"/>
+      <ellipse cx="0" cy="-14" rx="4.2" ry="8" transform="rotate(45)"/>
+      <ellipse cx="0" cy="14" rx="4.2" ry="8" transform="rotate(45)"/>
+      <ellipse cx="-14" cy="0" rx="8" ry="4.2" transform="rotate(45)"/>
+      <ellipse cx="14" cy="0" rx="8" ry="4.2" transform="rotate(45)"/>
+    </g>
+    <circle cx="0" cy="0" r="6.5" fill="#FAF8F4"/>
+    <circle cx="0" cy="0" r="3.2" fill="#5A3344"/>
+  </g>
+</svg>

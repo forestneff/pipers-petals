@@ -7,6 +7,24 @@
   const USE_HASH_ROUTING = window.location.protocol === 'file:';
   const STAND_MAP_URL = 'https://maps.app.goo.gl/ZpjkivodPdZALpiy5';
   const CONTACT_EMAIL = 'info@piperspetals.com';
+  const INSTAGRAM_URL = 'https://www.instagram.com/pipers.petals.or/';
+  const ONESTAND_URL = 'https://onestandapp.com/farm/3hobYvhYqXWy17dfLPai';
+
+  /* ------------------------------------------------------------------------
+     Shopify (prepared, off by default)
+     Fill in the store domain, a Storefront API access token, and the
+     collection ID, then set enabled: true. A "Shop" link appears in the
+     nav and the /shop page renders the collection with Shopify's
+     Buy Button SDK; checkout itself happens on Shopify.
+     ------------------------------------------------------------------------ */
+  const SHOPIFY = {
+    enabled: false,
+    domain: '',                // e.g. 'pipers-petals.myshopify.com'
+    storefrontAccessToken: '', // Shopify admin → Sales channels → Buy Button
+    collectionId: ''           // numeric ID of the collection to show
+  };
+  const SHOPIFY_SDK_URL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
+  const shopifyReady = SHOPIFY.enabled && SHOPIFY.domain && SHOPIFY.storefrontAccessToken && SHOPIFY.collectionId;
 
   /* ------------------------------------------------------------------------
      Base Path Resolution (Supports GitHub Pages subpath /pipers-petals/
@@ -15,7 +33,7 @@
   function detectBasePath() {
     if (USE_HASH_ROUTING) return '.';
     const rawPath = window.location.pathname.replace(/\/index\.html$/, '');
-    const stripped = rawPath.replace(/\/(custom|farmstand|press)\/?$/, '').replace(/\/$/, '');
+    const stripped = rawPath.replace(/\/(custom|farmstand|press|shop)\/?$/, '').replace(/\/$/, '');
     return stripped;
   }
 
@@ -62,8 +80,8 @@
       caption: 'Seasonal zinnias and dahlias gathered from the cutting patch.'
     },
     pillarPottery: {
-      src: `${ASSET_PREFIX}seasonal-pottery-christmas.jpg`,
-      alt: 'Handmade ceramic Christmas tree luminaries with glowing cutout details',
+      src: `${ASSET_PREFIX}seasonal-pottery-luminaries.jpg`,
+      alt: 'Handmade ceramic tree luminaries with glowing cutout details',
       category: 'Made by Hand',
       title: 'Seasonal Ceramic Luminaries',
       caption: 'Handmade ceramic luminaries offered as finished seasonal pieces.'
@@ -181,7 +199,8 @@
                     <p>
                       Check
                       <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
-                      on Instagram Stories for the most up-to-date weekend weather calls and restocks, or check occasional stand listings on the <strong>OneStand</strong> app.
+                      on Instagram Stories for the most up-to-date weekend weather calls and restocks, or check stand listings on
+                      <a href="${ONESTAND_URL}" target="_blank" rel="noopener noreferrer">OneStand</a>.
                     </p>
                   </div>
                 </li>
@@ -345,10 +364,10 @@
               <span class="eyebrow">Our lil farm</span>
               <h2>Rooted in slow coastal mornings and handmade craft</h2>
               <p>
-                Piper's Petals is a small-scale cut flower farm and orchard with handmade pottery located on the Southern Oregon Coast in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks and chickens, our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, orchard fruit preserves and juice, small-batch jams, and local honey.
+                Piper's Petals is a small-scale cut flower farm and orchard with handmade pottery located on the Southern Oregon Coast in Coos Bay. Named after our farm dog Piper and tended alongside our flock of laying ducks and chickens, our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, orchard fruit preserves and juice, small-batch jams, and local honey.
               </p>
               <p>
-                <span class="founder-note">[Note: Optional 1&ndash;2 sentences on the year you started and what inspired Piper's Petals.]</span>
+                Started in 2026 after retiring from the Coast Guard, Piper&rsquo;s Petals has been a way to reconnect with the land and our community. Tending the farm from seed to harvest and sharing our abundance with others has been just the medicine my heart craved. Thank you for being a part of our journey!
               </p>
             </div>
           </div>
@@ -361,7 +380,7 @@
             </div>
             <div class="follow-strip__actions">
               <a
-                href="https://www.instagram.com/pipers.petals.or/"
+                href="${INSTAGRAM_URL}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--primary btn--sm"
@@ -369,7 +388,7 @@
                 ${ICONS.spark}
                 <span>Follow @pipers.petals.or</span>
               </a>
-              <span class="sage-pill">Also on OneStand</span>
+              <a class="sage-pill" href="${ONESTAND_URL}" target="_blank" rel="noopener noreferrer">Also on OneStand ${ICONS.external}</a>
             </div>
           </div>
         </div>
@@ -382,7 +401,7 @@
             <span class="eyebrow">At the Roadside Stand</span>
             <h2>Grown from Seed, Made by Hand, Shared Locally</h2>
             <p>
-              Offerings shift with the coastal weather and what is in bloom or harvested each weekend. Choose a card photo to browse its gallery.
+              Offerings shift with the coastal weather and what is in bloom or harvested each weekend. Tap any photo for a closer look.
             </p>
           </div>
 
@@ -394,13 +413,13 @@
               <div>
                 <h3 class="pillar-card__title">Fresh &amp; Dried Florals</h3>
                 <p class="pillar-card__desc">
-                  Harvested in the cool morning sun and dependent on what&rsquo;s in bloom&mdash;featuring seasonal stems from anemones to zinnias and everlasting dried pieces.
+                  Harvested in the cool morning sun and dependent on what&rsquo;s in season&mdash;featuring seasonal stems from anemones to zinnias and everlasting dried pieces.
                 </p>
               </div>
               <div class="pillar-card__menu">
-                <span class="pillar-card__menu-label">Typical Stand Flower Menu</span>
+                <span class="pillar-card__menu-label">Typical Farm Stand Offerings</span>
                 <p class="pillar-card__menu-items">
-                  Wrapped Bouquets ($25) &bull; Mason Jar Arrangements ($15) &bull; Dried Wreaths ($50) &bull; Mini Bouquet Magnets ($5)
+                  Handwrapped Market Bouquets &bull; Mason Jar Arrangements &bull; Dried Flower Wreaths &bull; Mini Bouquet Magnets
                 </p>
               </div>
             </article>
@@ -410,15 +429,15 @@
                 ${renderPhotoButton('pillarPottery', 'aspect-1-1', '', 'lazy', ['pillarPottery'], 'pottery')}
               </div>
               <div>
-                <h3 class="pillar-card__title">Handmade Pottery</h3>
+                <h3 class="pillar-card__title">Handmade Pottery &amp; Seasonal Luminaries</h3>
                 <p class="pillar-card__desc">
-                  Small-batch stoneware bud vases, stem vessels, and seasonal pieces like ceramic Christmas tree luminaries crafted by hand to pair with seasonal stems.
+                  Handmade bud vases, candles, vases, and seasonal ceramic tree luminaries may be available at the stand.
                 </p>
               </div>
               <div class="pillar-card__menu">
                 <span class="pillar-card__menu-label">Small-Batch &amp; Seasonal Drops</span>
                 <p class="pillar-card__menu-items">
-                  Finished Wheel-Thrown Bud Vases &amp; Stem Vessels &bull; Seasonal Ceramic Christmas Tree Luminaries
+                  Bud Vases &bull; Candles &bull; Vases &bull; Seasonal Ceramic Tree Luminaries
                 </p>
               </div>
             </article>
@@ -434,9 +453,9 @@
                 </p>
               </div>
               <div class="pillar-card__menu">
-                <span class="pillar-card__menu-label">Typical Stand Menu</span>
+                <span class="pillar-card__menu-label">Typical Farm Stand Offerings</span>
                 <p class="pillar-card__menu-items">
-                  Duck &amp; Chicken Eggs ($5/doz) &bull; Apple Juice ($10) &bull; 5 lb Bags of Apples &amp; Asian Pears &bull; Quart Baskets of Plums (Seasonal) &bull; Assorted Small-Batch Jams &amp; Plum BBQ Sauce &bull; Local Honey (Katie's Bees)
+                  Assorted Jams &bull; Apple Juice &bull; Farm Fresh Duck and Chicken Eggs &bull; Seasonal Apples, Asian Pears &amp; Plums &bull; Local Honey
                 </p>
               </div>
             </article>
@@ -458,7 +477,7 @@
                 <div class="cta-group">
                   <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom Floral or Event Inquiry</a>
                   <a
-                    href="https://www.instagram.com/pipers.petals.or/"
+                    href="${INSTAGRAM_URL}"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="text-link"
@@ -471,11 +490,11 @@
               <div class="collab-collage">
                 <div class="collab-collage__item">
                   ${renderPhotoButton('shippableWreath', 'aspect-1-1')}
-                  <p class="collab-collage__caption">Everlasting dried floral wreath ($50)</p>
+                  <p class="collab-collage__caption">Everlasting dried floral wreath</p>
                 </div>
                 <div class="collab-collage__item">
                   ${renderPhotoButton('pillarPottery', 'aspect-1-1')}
-                  <p class="collab-collage__caption">Small-batch stoneware bud vases &amp; vessels</p>
+                  <p class="collab-collage__caption">Seasonal ceramic tree luminaries</p>
                 </div>
               </div>
             </div>
@@ -494,15 +513,15 @@
                   <span class="offering-card__num">Pickup or ship</span>
                   <h3>Custom Dried Florals</h3>
                   <p>
-                    Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom color-palette arrangements&mdash;usually ready within a few days.
+                    Everlasting wreaths, mini bouquet magnets, and custom color-palette arrangements&mdash;usually ready within a few days.
                   </p>
                 `, 'dried floral')}
 
                 ${renderTextGalleryCard('pillarPottery', ['pillarPottery'], 'home-offering-card', `
                   <span class="offering-card__num">Pickup or ship</span>
-                  <h3>Finished Pottery &amp; Seasonal Luminaries</h3>
+                  <h3>Handmade Pottery &amp; Seasonal Luminaries</h3>
                   <p>
-                    Handmade bud vases, stem vessels, and seasonal ceramic Christmas tree luminaries may be available as finished pieces at the stand.
+                    Handmade bud vases, candles, vases, and seasonal ceramic tree luminaries may be available at the stand.
                   </p>
                 `, 'pottery')}
               </div>
@@ -548,7 +567,7 @@
               <span class="offering-card__num">Pickup or ship</span>
               <h3>Custom Dried Florals</h3>
               <p>
-                Everlasting wreaths ($50+), mini bouquet magnets ($5), and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
+                Everlasting wreaths, mini bouquet magnets, and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
               </p>
               <span class="offering-card__examples">Wreath and mini-bouquet examples</span>
             `)}
@@ -607,14 +626,8 @@
                 </div>
 
                 <div class="form-field">
-                  <label for="inq-budget">Estimated Budget Range</label>
-                  <select id="inq-budget" name="budget">
-                    <option value="Not sure yet">Not sure yet</option>
-                    <option value="Under $75">Under $75</option>
-                    <option value="$75 – $150">$75 &ndash; $150</option>
-                    <option value="$150 – $350">$150 &ndash; $350</option>
-                    <option value="$350+">$350+</option>
-                  </select>
+                  <label for="inq-budget">Budget (Optional)</label>
+                  <input id="inq-budget" name="budget" type="text" placeholder="A rough idea helps us plan" />
                 </div>
 
                 <div class="form-field form-field--full">
@@ -630,7 +643,7 @@
               </div>
 
               <div class="form-actions">
-                <span class="form-note">Demo mode: submissions display an on-page confirmation state.</span>
+                <span class="form-note">Sending opens a pre-filled email to ${CONTACT_EMAIL} in your mail app.</span>
                 <button type="submit" class="btn btn--primary">Send Inquiry</button>
               </div>
             </form>
@@ -653,7 +666,7 @@
               </p>
               <div class="cta-group">
                 <a href="/farmstand#farmstand-visit" class="btn btn--primary" data-route="/farmstand" data-anchor="farmstand-visit">Hours &amp; Directions</a>
-                <a href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer" class="text-link">Check current restocks &rarr;</a>
+                <a href="${ONESTAND_URL}" target="_blank" rel="noopener noreferrer" class="text-link">See this weekend's stand on OneStand &rarr;</a>
               </div>
             </div>
             <div class="farmstand-page-hero__photo">
@@ -679,8 +692,8 @@
               <p>Fresh-cut stems gathered from the cutting patch, with arrangements shaped by what's blooming.</p>
               <span class="farmstand-card__inventory-label">Typical examples</span>
               <ul class="farmstand-card__inventory">
-                <li>Wrapped bouquets <span>$25</span></li>
-                <li>Mason jar arrangements <span>$15</span></li>
+                <li>Handwrapped market bouquets</li>
+                <li>Mason jar arrangements</li>
               </ul>
               <a href="/custom#inquiry-panel" class="offering-card__inquiry-link" data-route="/custom" data-anchor="inquiry-panel" data-inquiry-type="Custom Fresh Bouquet (Local Pickup)">Ask about a local custom bouquet &rarr;</a>
             `)}
@@ -691,8 +704,8 @@
               <p>Handmade dried pieces in seasonal colors and natural textures.</p>
               <span class="farmstand-card__inventory-label">Typical examples</span>
               <ul class="farmstand-card__inventory">
-                <li>Dried wreaths <span>$50</span></li>
-                <li>Mini bouquet magnets <span>$5</span></li>
+                <li>Dried flower wreaths</li>
+                <li>Mini bouquet magnets</li>
               </ul>
               <a href="/custom#inquiry-panel" class="offering-card__inquiry-link" data-route="/custom" data-anchor="inquiry-panel" data-inquiry-type="Custom Dried Arrangement (Pickup or Ship)">Ask about shipped dried florals &rarr;</a>
             `)}
@@ -700,11 +713,11 @@
             ${renderGalleryCard('pillarPottery', ['pillarPottery'], 'farmstand-card', `
               <span class="offering-card__num">Handmade pottery</span>
               <h3>Small-Batch Ceramics</h3>
-              <p>Wheel-thrown stoneware and seasonal handmade pieces.</p>
+              <p>Handmade bud vases, candles, vases, and seasonal ceramic tree luminaries may be available at the stand.</p>
               <span class="farmstand-card__inventory-label">Examples</span>
               <ul class="farmstand-card__inventory">
-                <li>Bud vases and stem vessels</li>
-                <li>Seasonal ceramic luminaries</li>
+                <li>Bud vases, candles, and vases</li>
+                <li>Seasonal ceramic tree luminaries</li>
               </ul>
             `)}
 
@@ -714,9 +727,10 @@
               <p>Small-batch goods from our orchard, flock, and neighboring hives.</p>
               <span class="farmstand-card__inventory-label">Typical examples</span>
               <ul class="farmstand-card__inventory">
-                <li>Small-batch jams and plum BBQ sauce</li>
-                <li>Apple juice, apples, and Asian pears</li>
-                <li>Duck and chicken eggs, local honey, and seasonal fruit</li>
+                <li>Assorted jams and apple juice</li>
+                <li>Farm fresh duck and chicken eggs</li>
+                <li>Seasonal apples, Asian pears, and plums</li>
+                <li>Local honey</li>
               </ul>
             `)}
           </div>
@@ -728,8 +742,8 @@
   }
 
   function renderPressPage() {
-    const shortBio = `Piper's Petals is a small-scale cut flower farm and orchard with handmade pottery located on the Southern Oregon Coast in Coos Bay. Named after farm dog Piper and tended alongside our flock of laying ducks and chickens, our weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, orchard fruit preserves and juice, small-batch jams, and local honey. Faith Neff founded Piper's Petals and is also recognized as Volunteer of the Year by Wild Rivers Land Trust.`;
-    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade stoneware pottery, and small-batch homestead goods. Open Friday through Sunday on fair-weather weekends, the self-serve locked honor stand offers wrapped bouquets ($25), mason jar arrangements ($15), everlasting dried wreaths ($50), mini bouquet magnets ($5), orchard fruit and apple juice ($10), assorted small-batch jams, duck and chicken eggs ($5/doz), and local honey, alongside finished handmade pottery and seasonal ceramic luminaries. Named after farm dog Piper and tended alongside a flock of laying ducks and chickens, Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
+    const shortBio = `Piper's Petals is a small-scale cut flower farm and orchard with handmade pottery located on the Southern Oregon Coast in Coos Bay. Named after farm dog Piper and tended alongside a flock of laying ducks and chickens, the weekend neighborhood stand brings together seasonal bouquets, handmade ceramics, orchard fruit preserves and juice, small-batch jams, and local honey. Faith Neff founded Piper's Petals in 2026 after retiring from the Coast Guard, and was named Volunteer of the Year by Wild Rivers Land Trust.`;
+    const extendedBio = `Located at the corner of Norby Lane and Olive Barber Road in Coos Bay, Oregon, Piper's Petals brings together seasonal cut-flower growing, handmade pottery, and small-batch homestead goods. Faith Neff started the farm in 2026 after retiring from the Coast Guard, as a way to reconnect with the land and her community. Open Friday through Sunday on fair-weather weekends, the self-serve honor stand offers handwrapped market bouquets, mason jar arrangements, dried flower wreaths, mini bouquet magnets, assorted jams, apple juice, farm fresh duck and chicken eggs, and local honey, alongside handmade pottery and seasonal ceramic tree luminaries. Named after farm dog Piper and tended alongside a flock of laying ducks and chickens, Piper's Petals celebrates stewardship, seasonal craft, and neighborly South Coast living.`;
 
     return `
       <!-- Section 1: EPK Header & Quick Fact Sheet -->
@@ -755,6 +769,10 @@
                 <dd>Faith Neff</dd>
               </div>
               <div>
+                <dt>Founded</dt>
+                <dd>2026, after Faith's retirement from the U.S. Coast Guard</dd>
+              </div>
+              <div>
                 <dt>Location</dt>
                 <dd>Coos Bay, Oregon (Southern Oregon Coast)</dd>
               </div>
@@ -764,7 +782,7 @@
               </div>
               <div>
                 <dt>Offerings</dt>
-                <dd>Seasonal cut flowers, dried botanicals, finished handmade pottery &amp; luminaries, orchard fruit &amp; apple juice, assorted small-batch jams, duck &amp; chicken eggs, and local honey</dd>
+                <dd>Seasonal cut flowers, dried florals, handmade pottery &amp; luminaries, orchard fruit &amp; apple juice, assorted jams, duck &amp; chicken eggs, and local honey</dd>
               </div>
               <div>
                 <dt>Stand Location</dt>
@@ -773,11 +791,11 @@
               <div>
                 <dt>Social &amp; Contact</dt>
                 <dd>
-                  <a class="text-link" href="https://www.instagram.com/pipers.petals.or/" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
+                  <a class="text-link" href="${INSTAGRAM_URL}" target="_blank" rel="noopener noreferrer">@pipers.petals.or</a>
                   &nbsp;|&nbsp;
                   <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
                   &nbsp;|&nbsp;
-                  <span>OneStand App</span>
+                  <a class="text-link" href="${ONESTAND_URL}" target="_blank" rel="noopener noreferrer">OneStand</a>
                 </dd>
               </div>
             </dl>
@@ -808,7 +826,7 @@
                 <button type="button" class="btn btn--outline btn--sm" data-copy-text="${extendedBio.replace(/"/g, '&quot;')}">Copy</button>
               </div>
               <p>${extendedBio}</p>
-              <span class="founder-note founder-note--compact">[Note: Optional — add founding year or a short quote from Faith for journalists.]</span>
+              <blockquote class="press-bio-card__quote">&ldquo;Tending the farm from seed to harvest and sharing our abundance with others has been just the medicine my heart craved.&rdquo; &mdash; Faith Neff</blockquote>
             </article>
           </div>
 
@@ -822,6 +840,11 @@
               <span class="eyebrow">Honor stand</span>
               <h3>The Modern Coastal Honor Stand</h3>
               <p>Reviving neighborly self-serve farmstands on the Southern Oregon Coast with Venmo QR honor-box pickup and fair-weather seasonal harvests.</p>
+            </article>
+            <article class="angle-card">
+              <span class="eyebrow">Second chapter</span>
+              <h3>From Coast Guard to Cutting Garden</h3>
+              <p>After retiring from the Coast Guard in 2026, Faith turned to growing from seed as a way to reconnect with the land and her South Coast neighbors.</p>
             </article>
             <article class="angle-card">
               <span class="eyebrow">Craft</span>
@@ -915,6 +938,78 @@
     `;
   }
 
+  function renderShopPage() {
+    return `
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero__inner">
+            <span class="eyebrow">Shop Online</span>
+            <h1>Dried Florals &amp; Handmade Goods</h1>
+            <p class="page-hero__sub">
+              A small selection of pieces available for pickup or shipping. Fresh flowers stay at the weekend stand.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <div id="shopify-collection" class="shopify-collection">
+            <p class="form-note">Loading the shop&hellip;</p>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  let shopifySdkPromise = null;
+
+  function loadShopifySdk() {
+    if (window.ShopifyBuy && window.ShopifyBuy.UI) return Promise.resolve(window.ShopifyBuy);
+    if (!shopifySdkPromise) {
+      shopifySdkPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = SHOPIFY_SDK_URL;
+        script.onload = () => resolve(window.ShopifyBuy);
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return shopifySdkPromise;
+  }
+
+  function mountShopifyCollection() {
+    const node = document.getElementById('shopify-collection');
+    if (!node || !shopifyReady) return;
+    loadShopifySdk()
+      .then((ShopifyBuy) => {
+        const client = ShopifyBuy.buildClient({
+          domain: SHOPIFY.domain,
+          storefrontAccessToken: SHOPIFY.storefrontAccessToken
+        });
+        return ShopifyBuy.UI.onReady(client).then((ui) => {
+          node.innerHTML = '';
+          ui.createComponent('collection', {
+            id: SHOPIFY.collectionId,
+            node,
+            moneyFormat: '%24%7B%7Bamount%7D%7D',
+            options: {
+              product: {
+                buttonDestination: 'modal',
+                contents: { options: false },
+                text: { button: 'View details' }
+              },
+              cart: { text: { total: 'Subtotal', button: 'Checkout' } }
+            }
+          });
+        });
+      })
+      .catch(() => {
+        node.innerHTML = `<p>The shop couldn't load right now. Please try again, or email <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
+      });
+  }
+
   /* ------------------------------------------------------------------------
      Router & Navigation
      ------------------------------------------------------------------------ */
@@ -937,18 +1032,33 @@
     }
   };
 
+  if (shopifyReady) {
+    ROUTES['/shop'] = {
+      title: "Shop — Piper's Petals (Coos Bay, OR)",
+      render: renderShopPage
+    };
+    const navList = document.querySelector('.site-nav__list');
+    if (navList) {
+      const li = document.createElement('li');
+      li.innerHTML = '<a href="/shop" class="site-nav__link" data-route="/shop">Shop</a>';
+      navList.appendChild(li);
+    }
+  }
+
   function getCurrentRoutePath() {
     if (USE_HASH_ROUTING) {
       const hash = window.location.hash.replace(/^#/, '');
       if (hash.startsWith('/custom')) return '/custom';
       if (hash.startsWith('/farmstand')) return '/farmstand';
       if (hash.startsWith('/press')) return '/press';
+      if (hash.startsWith('/shop')) return '/shop';
       return '/';
     }
     const p = window.location.pathname.replace(/\/$/, '');
     if (p.endsWith('/custom')) return '/custom';
     if (p.endsWith('/farmstand')) return '/farmstand';
     if (p.endsWith('/press')) return '/press';
+    if (p.endsWith('/shop')) return '/shop';
     return '/';
   }
 
@@ -1141,7 +1251,9 @@
       const name = String(data.get('name') || '').trim();
       const email = String(data.get('email') || '').trim();
       const type = String(data.get('type') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
       const date = String(data.get('date') || '').trim();
+      const budget = String(data.get('budget') || '').trim();
       const details = String(data.get('details') || '').trim();
 
       form.querySelectorAll('.form-field__error').forEach((el) => {
@@ -1168,14 +1280,32 @@
 
       if (hasError) return;
 
+      const subject = `${type} inquiry from ${name}`;
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        phone ? `Phone: ${phone}` : '',
+        `Inquiry type: ${type}`,
+        date ? `Target date / season: ${date}` : '',
+        budget ? `Budget: ${budget}` : '',
+        '',
+        details
+      ].filter((line, i, arr) => line !== '' || arr[i - 1] !== '').join('\n');
+      const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailtoHref;
+
       panel.innerHTML = `
         <div class="confirmation-box">
-          <span class="eyebrow">Inquiry received (demo mode)</span>
+          <span class="eyebrow">Almost there</span>
           <h3>Thank you, ${escapeHtml(name)}</h3>
           <p>
-            Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} was submitted in demo mode. On the live site, inquiries will route to <strong>${CONTACT_EMAIL}</strong> so we can reply to <strong>${escapeHtml(email)}</strong>.
+            Your <strong>${escapeHtml(type)}</strong> inquiry${date ? ` for <strong>${escapeHtml(date)}</strong>` : ''} should now be open in your email app, addressed to <strong>${CONTACT_EMAIL}</strong>. Press send there and we'll reply to <strong>${escapeHtml(email)}</strong>.
           </p>
-          <button type="button" class="btn btn--outline btn--sm" id="reset-inquiry-btn">Send Another Inquiry</button>
+          <p>
+            Didn't open? <a class="text-link" href="${mailtoHref.replace(/"/g, '&quot;')}">Try again</a> or email us directly at
+            <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.
+          </p>
+          <button type="button" class="btn btn--outline btn--sm" id="reset-inquiry-btn">Start a New Inquiry</button>
         </div>
       `;
 
@@ -1209,6 +1339,9 @@
 
     // Custom inquiry form
     bindCustomInquiryForm();
+
+    // Shopify collection (only on /shop, only when configured)
+    mountShopifyCollection();
 
     // Press / EPK buttons
     document.querySelectorAll('[data-copy-text]').forEach((btn) => {

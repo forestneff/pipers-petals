@@ -58,71 +58,71 @@
      ------------------------------------------------------------------------ */
   const PHOTOS = {
     heroHarvest: {
-      src: `${ASSET_PREFIX}hero-piper-pond-wide.jpg`,
-      mobileSrc: `${ASSET_PREFIX}hero-piper-pond-portrait.jpg`,
+      src: `${ASSET_PREFIX}piper/pond-wide.jpg`,
+      mobileSrc: `${ASSET_PREFIX}piper/pond-portrait.jpg`,
       alt: 'Piper the golden retriever resting beside a garden pond among daisies at Piper’s Petals',
       category: 'Our Farm',
       title: 'Piper by the Garden Pond',
       caption: 'Piper, the farm dog, enjoying the pond and flowers at Piper’s Petals in Coos Bay.'
     },
     growerPortrait: {
-      src: `${ASSET_PREFIX}piper-with-bouquet.jpg`,
+      src: `${ASSET_PREFIX}piper/with-bouquet.jpg`,
       alt: 'Piper the golden retriever sitting among colorful seasonal flowers',
       category: 'Farm Dog Piper',
       title: 'Piper Among the Flowers',
       caption: 'Named for Piper, the golden retriever who keeps the farm company.'
     },
     pillarFlorals: {
-      src: `${ASSET_PREFIX}zinnia-dahlia-bouquet.jpg`,
+      src: `${ASSET_PREFIX}florals/bouquet-zinnia-dahlia-crock.jpg`,
       alt: 'A colorful seasonal bouquet of zinnias and dahlias',
       category: 'Grown by Seed',
       title: 'Zinnia & Dahlia Bouquet',
       caption: 'Seasonal zinnias and dahlias gathered from the cutting patch.'
     },
     pillarPottery: {
-      src: `${ASSET_PREFIX}seasonal-pottery-luminaries.jpg`,
+      src: `${ASSET_PREFIX}pottery/tree-luminaries.jpg`,
       alt: 'Handmade ceramic tree luminaries with glowing cutout details',
       category: 'Made by Hand',
       title: 'Seasonal Ceramic Luminaries',
       caption: 'Handmade ceramic luminaries offered as finished seasonal pieces.'
     },
     pillarHomestead: {
-      src: `${ASSET_PREFIX}jam-crate-display.jpg`,
+      src: `${ASSET_PREFIX}homestead/jam-crate-display.jpg`,
       alt: 'Small-batch jars of plum, pear, and blackberry preserves arranged in wooden crates',
       category: 'Orchard & Homestead',
       title: 'Small-Batch Orchard Preserves',
       caption: 'A selection of small-batch jams and preserves made with seasonal orchard fruit.'
     },
     shippableWreath: {
-      src: `${ASSET_PREFIX}dried-wreath-purple.jpg`,
+      src: `${ASSET_PREFIX}dried/wreath-purple.jpg`,
       alt: 'A handmade dried-flower wreath with purple blooms, grasses, and feathers on a wooden fence',
       category: 'Available to Ship',
       title: 'Everlasting Dried Floral Wreath',
       caption: 'Handmade dried wreaths are available seasonally for local pickup or shipping.'
     },
     eventFlowerBuckets: {
-      src: `${ASSET_PREFIX}seasonal-bucket-bouquet.jpg`,
+      src: `${ASSET_PREFIX}florals/bucket-bouquet-seasonal.jpg`,
       alt: 'A seasonal bucket bouquet of freshly gathered garden flowers',
       category: 'Local Gatherings',
       title: 'Seasonal Event Flowers',
       caption: 'Seasonal stems gathered for smaller coastal events and gatherings.'
     },
     customDriedFlorals: {
-      src: `${ASSET_PREFIX}dried-wreath-pink.jpg`,
+      src: `${ASSET_PREFIX}dried/wreath-pink.jpg`,
       alt: 'A handmade dried-flower wreath with soft pink blooms and natural grasses',
       category: 'Custom Dried Florals',
       title: 'Pink Dried-Flower Wreath',
       caption: 'An example of the colors and textures available in handmade dried pieces.'
     },
     roadsideStand: {
-      src: `${ASSET_PREFIX}roadside-stand-stocked.jpg`,
+      src: `${ASSET_PREFIX}stand/stocked-wreaths-and-preserves.jpg`,
       alt: 'The Piper’s Petals roadside stand stocked with wreaths, flower magnets, fruit, and preserves',
       category: 'Roadside Honor Stand',
       title: 'A Weekend at the Stand',
       caption: 'Seasonal flowers and small-batch farm goods at the neighborhood stand in Coos Bay.'
     },
     miniBouquet: {
-      src: `${ASSET_PREFIX}dried-mini-bouquet-tray.jpg`,
+      src: `${ASSET_PREFIX}dried/mini-bouquet-tray.jpg`,
       alt: 'A tray of handmade dried mini bouquets ready for the farmstand',
       category: 'Dried Florals',
       title: 'Mini Bouquet Magnets',
@@ -130,81 +130,80 @@
     },
   };
 
-  /* Farm gallery photos (assets/images/gallery/, web-optimized) */
-  const GALLERY_PREFIX = `${ASSET_PREFIX}gallery/`;
+  /* More farm photos. Paths are relative to assets/images/: one folder per subject (see README). */
   function addGalleryPhoto(key, file, category, title, caption, alt = caption) {
-    PHOTOS[key] = { src: `${GALLERY_PREFIX}${file}.jpg`, alt, category, title, caption };
+    PHOTOS[key] = { src: `${ASSET_PREFIX}${file}.jpg`, alt, category, title, caption };
   }
 
   // Fresh flowers: bouquets & arrangements
-  addGalleryPhoto('bqSunflowerJar', 'bouquet-sunflower-mason-jar', 'Fresh Florals', 'Sunflower Mason Jar', 'A mason jar of sunflowers, zinnias, and statice held up in the driveway.');
-  addGalleryPhoto('bqZinniaBells', 'bouquet-zinnia-bells-of-ireland', 'Fresh Florals', 'Zinnias & Bells of Ireland', 'Pink zinnias, snapdragons, and green bells of Ireland in a glass vase.');
-  addGalleryPhoto('bqCoralCrock', 'bouquet-coral-zinnia-dahlia-crock', 'Fresh Florals', 'Coral Zinnias & Dahlias', 'Coral zinnias, dahlias, and statice in a handmade stoneware crock.');
-  addGalleryPhoto('bqPinkZinnia', 'bouquet-pink-zinnia-cosmos', 'Fresh Florals', 'Pink Zinnias & Cosmos', 'A bright mix of pink zinnias, cosmos, and bells of Ireland.');
-  addGalleryPhoto('bqDahliaStatice', 'bouquet-dahlia-statice-jar', 'Fresh Florals', 'Dahlias & Statice', 'Magenta and white dahlias with purple statice in a mason jar.');
-  addGalleryPhoto('bqRudbeckia', 'bouquet-rudbeckia-celosia-jar', 'Fresh Florals', 'Late-Summer Jewel Tones', 'Rudbeckia, celosia, zinnias, and strawflowers in deep autumn reds.');
-  addGalleryPhoto('bqBellsHandheld', 'bouquet-bells-of-ireland-handheld', 'Fresh Florals', 'Garden Bouquet', 'Dahlias, zinnias, statice, and bells of Ireland fresh from the cutting patch.');
-  addGalleryPhoto('bqWithPiper', 'bouquet-handheld-with-piper', 'Fresh Florals', 'Bouquet, with Piper Supervising', 'A freshly gathered bouquet, with Piper keeping an eye on things.');
-  addGalleryPhoto('bqYellowDahlia', 'bouquet-yellow-dahlia-snapdragon', 'Fresh Florals', 'Dahlias & Snapdragons', 'Soft yellow and blush dahlias with pink snapdragons.');
-  addGalleryPhoto('bqCoralMeadow', 'bouquet-coral-dahlias-meadow', 'Fresh Florals', 'Coral Dahlias', 'A handheld bouquet of coral and pink dahlias with dusty miller.');
-  addGalleryPhoto('bqPinkWhiteMeadow', 'bouquet-pink-white-dahlias-meadow', 'Fresh Florals', 'Pink & White Dahlias', 'Pink and white dahlias gathered by hand in front of the meadow.');
-  addGalleryPhoto('bqCosmosVase', 'bouquet-cosmos-wildflower-vase', 'Fresh Florals', 'Early-Season Mix', 'Cosmos, daisies, and columbine in a small stoneware vase.');
-  addGalleryPhoto('bqDelphiniumFern', 'bouquet-delphinium-fern-flatlay', 'Fresh Florals', 'Delphinium & Fern', 'Delphinium, daisies, and fern fronds laid out for a market bouquet.');
-  addGalleryPhoto('bqDaisyRibbon', 'bouquet-daisy-ribbon-handheld', 'Fresh Florals', 'Ribbon-Tied Bouquet', 'Daisies and delphinium tied with a pale blue ribbon.');
-  addGalleryPhoto('bqBorageCrock', 'bouquet-borage-dahlia-crock', 'Fresh Florals', 'Borage & Dahlia', 'Borage, dahlias, and variegated foliage in a striped crock.');
-  addGalleryPhoto('bqZinniaStove', 'bouquet-zinnia-cosmos-stove', 'Fresh Florals', 'Zinnias & Cosmos', 'A full arrangement of zinnias, cosmos, and delphinium at home.');
-  addGalleryPhoto('bqWhiteDahliaStatice', 'bouquet-white-dahlia-statice', 'Fresh Florals', 'White Dahlia & Strawflower', 'A white dahlia with strawflowers and purple statice.');
-  addGalleryPhoto('bqMiniDahlia', 'bouquet-dahlia-snapdragon-mini', 'Fresh Florals', 'Mini Bud Vase Bouquet', 'A small bouquet of dahlia, snapdragon, and larkspur.');
-  addGalleryPhoto('bqZinniaStraw', 'bouquet-zinnia-strawflower-vase', 'Fresh Florals', 'Zinnias & Strawflowers', 'Coral and burgundy zinnias with pale strawflowers.');
-  addGalleryPhoto('bqWrappedFlatlay', 'bouquet-wrapped-dahlia-flatlay', 'Fresh Florals', 'Handwrapped Market Bouquet', 'A paper-wrapped market bouquet of dahlias, zinnias, and snapdragons.');
-  addGalleryPhoto('bqWrappedGroup', 'bouquets-wrapped-sunflower-group', 'Fresh Florals', 'Handwrapped Market Bouquets', 'Four paper-wrapped market bouquets with sunflowers and strawflowers.');
-  addGalleryPhoto('bqDahliaZinniaClose', 'bouquet-dahlia-zinnia-closeup', 'Fresh Florals', 'Dahlias & Zinnias Up Close', 'A close look at magenta dahlias, red zinnias, and craspedia.');
-  addGalleryPhoto('bqZinniaRudbeckiaClose', 'bouquet-zinnia-rudbeckia-closeup', 'Fresh Florals', 'Zinnias & Rudbeckia', 'Yellow and coral zinnias with rudbeckia and statice.');
-  addGalleryPhoto('bqZinniaStrawStand', 'bouquet-zinnia-strawflower-stand', 'Fresh Florals', 'Zinnias & Bells of Ireland', 'Zinnias, strawflowers, and bells of Ireland at the stand.');
-  addGalleryPhoto('arPairVases', 'arrangements-pair-pottery-vases', 'Fresh Florals', 'Arrangements in Handmade Vases', 'Two arrangements in handmade stoneware vases.');
-  addGalleryPhoto('arWhiteDahlia', 'arrangement-white-dahlia-yarrow', 'Fresh Florals', 'White Dahlia & Yarrow', 'A loose arrangement of white dahlia, yarrow, and zinnias.');
-  addGalleryPhoto('arDelphHydrangea', 'arrangement-delphinium-hydrangea', 'Fresh Florals', 'Delphinium & Hydrangea', 'Delphinium, hydrangea, and statice in cool purples.');
-  addGalleryPhoto('bucketHomegrown', 'bucket-homegrown-dahlias', 'Local Gatherings', 'Homegrown Dahlia Tub', 'A tub of homegrown dahlias, zinnias, and rudbeckia.');
-  addGalleryPhoto('truckBedDahlias', 'bouquets-truck-bed-dahlias', 'Local Gatherings', 'Dahlias on the Way', 'Jars of dahlias and zinnias loaded up for delivery.');
+  addGalleryPhoto('bqSunflowerJar', 'florals/bouquet-sunflower-mason-jar', 'Fresh Florals', 'Sunflower Mason Jar', 'A mason jar of sunflowers, zinnias, and statice held up in the driveway.');
+  addGalleryPhoto('bqZinniaBells', 'florals/bouquet-zinnia-bells-of-ireland', 'Fresh Florals', 'Zinnias & Bells of Ireland', 'Pink zinnias, snapdragons, and green bells of Ireland in a glass vase.');
+  addGalleryPhoto('bqCoralCrock', 'florals/bouquet-coral-zinnia-dahlia-crock', 'Fresh Florals', 'Coral Zinnias & Dahlias', 'Coral zinnias, dahlias, and statice in a handmade stoneware crock.');
+  addGalleryPhoto('bqPinkZinnia', 'florals/bouquet-pink-zinnia-cosmos', 'Fresh Florals', 'Pink Zinnias & Cosmos', 'A bright mix of pink zinnias, cosmos, and bells of Ireland.');
+  addGalleryPhoto('bqDahliaStatice', 'florals/bouquet-dahlia-statice-jar', 'Fresh Florals', 'Dahlias & Statice', 'Magenta and white dahlias with purple statice in a mason jar.');
+  addGalleryPhoto('bqRudbeckia', 'florals/bouquet-rudbeckia-celosia-jar', 'Fresh Florals', 'Late-Summer Jewel Tones', 'Rudbeckia, celosia, zinnias, and strawflowers in deep autumn reds.');
+  addGalleryPhoto('bqBellsHandheld', 'florals/bouquet-bells-of-ireland-handheld', 'Fresh Florals', 'Garden Bouquet', 'Dahlias, zinnias, statice, and bells of Ireland fresh from the cutting patch.');
+  addGalleryPhoto('bqWithPiper', 'florals/bouquet-handheld-with-piper', 'Fresh Florals', 'Bouquet, with Piper Supervising', 'A freshly gathered bouquet, with Piper keeping an eye on things.');
+  addGalleryPhoto('bqYellowDahlia', 'florals/bouquet-yellow-dahlia-snapdragon', 'Fresh Florals', 'Dahlias & Snapdragons', 'Soft yellow and blush dahlias with pink snapdragons.');
+  addGalleryPhoto('bqCoralMeadow', 'florals/bouquet-coral-dahlias-meadow', 'Fresh Florals', 'Coral Dahlias', 'A handheld bouquet of coral and pink dahlias with dusty miller.');
+  addGalleryPhoto('bqPinkWhiteMeadow', 'florals/bouquet-pink-white-dahlias-meadow', 'Fresh Florals', 'Pink & White Dahlias', 'Pink and white dahlias gathered by hand in front of the meadow.');
+  addGalleryPhoto('bqCosmosVase', 'florals/bouquet-cosmos-wildflower-vase', 'Fresh Florals', 'Early-Season Mix', 'Cosmos, daisies, and columbine in a small stoneware vase.');
+  addGalleryPhoto('bqDelphiniumFern', 'florals/bouquet-delphinium-fern-flatlay', 'Fresh Florals', 'Delphinium & Fern', 'Delphinium, daisies, and fern fronds laid out for a market bouquet.');
+  addGalleryPhoto('bqDaisyRibbon', 'florals/bouquet-daisy-ribbon-handheld', 'Fresh Florals', 'Ribbon-Tied Bouquet', 'Daisies and delphinium tied with a pale blue ribbon.');
+  addGalleryPhoto('bqBorageCrock', 'florals/bouquet-borage-dahlia-crock', 'Fresh Florals', 'Borage & Dahlia', 'Borage, dahlias, and variegated foliage in a striped crock.');
+  addGalleryPhoto('bqZinniaStove', 'florals/bouquet-zinnia-cosmos-stove', 'Fresh Florals', 'Zinnias & Cosmos', 'A full arrangement of zinnias, cosmos, and delphinium at home.');
+  addGalleryPhoto('bqWhiteDahliaStatice', 'florals/bouquet-white-dahlia-statice', 'Fresh Florals', 'White Dahlia & Strawflower', 'A white dahlia with strawflowers and purple statice.');
+  addGalleryPhoto('bqMiniDahlia', 'florals/bouquet-dahlia-snapdragon-mini', 'Fresh Florals', 'Mini Bud Vase Bouquet', 'A small bouquet of dahlia, snapdragon, and larkspur.');
+  addGalleryPhoto('bqZinniaStraw', 'florals/bouquet-zinnia-strawflower-vase', 'Fresh Florals', 'Zinnias & Strawflowers', 'Coral and burgundy zinnias with pale strawflowers.');
+  addGalleryPhoto('bqWrappedFlatlay', 'florals/bouquet-wrapped-dahlia-flatlay', 'Fresh Florals', 'Handwrapped Market Bouquet', 'A paper-wrapped market bouquet of dahlias, zinnias, and snapdragons.');
+  addGalleryPhoto('bqWrappedGroup', 'florals/bouquets-wrapped-sunflower-group', 'Fresh Florals', 'Handwrapped Market Bouquets', 'Four paper-wrapped market bouquets with sunflowers and strawflowers.');
+  addGalleryPhoto('bqDahliaZinniaClose', 'florals/bouquet-dahlia-zinnia-closeup', 'Fresh Florals', 'Dahlias & Zinnias Up Close', 'A close look at magenta dahlias, red zinnias, and craspedia.');
+  addGalleryPhoto('bqZinniaRudbeckiaClose', 'florals/bouquet-zinnia-rudbeckia-closeup', 'Fresh Florals', 'Zinnias & Rudbeckia', 'Yellow and coral zinnias with rudbeckia and statice.');
+  addGalleryPhoto('bqZinniaStrawStand', 'florals/bouquet-zinnia-strawflower-stand', 'Fresh Florals', 'Zinnias & Bells of Ireland', 'Zinnias, strawflowers, and bells of Ireland at the stand.');
+  addGalleryPhoto('arPairVases', 'florals/arrangements-pair-pottery-vases', 'Fresh Florals', 'Arrangements in Handmade Vases', 'Two arrangements in handmade stoneware vases.');
+  addGalleryPhoto('arWhiteDahlia', 'florals/arrangement-white-dahlia-yarrow', 'Fresh Florals', 'White Dahlia & Yarrow', 'A loose arrangement of white dahlia, yarrow, and zinnias.');
+  addGalleryPhoto('arDelphHydrangea', 'florals/arrangement-delphinium-hydrangea', 'Fresh Florals', 'Delphinium & Hydrangea', 'Delphinium, hydrangea, and statice in cool purples.');
+  addGalleryPhoto('bucketHomegrown', 'florals/bucket-homegrown-dahlias', 'Local Gatherings', 'Homegrown Dahlia Tub', 'A tub of homegrown dahlias, zinnias, and rudbeckia.');
+  addGalleryPhoto('truckBedDahlias', 'florals/bouquets-truck-bed-dahlias', 'Local Gatherings', 'Dahlias on the Way', 'Jars of dahlias and zinnias loaded up for delivery.');
 
   // Single blooms from the cutting patch
-  addGalleryPhoto('blDahliaOrange', 'bloom-dahlia-orange-dinnerplate', 'In the Cutting Patch', 'Dinnerplate Dahlia', 'A large orange dinnerplate dahlia in the garden.');
-  addGalleryPhoto('blDahliaSpeckled', 'bloom-dahlia-speckled-magenta', 'In the Cutting Patch', 'Speckled Dahlia', 'A magenta dahlia with white speckled petals.');
-  addGalleryPhoto('blDahliaLavender', 'bloom-dahlia-lavender-cactus', 'In the Cutting Patch', 'Lavender Dahlia', 'A lavender-pink cactus dahlia in full bloom.');
-  addGalleryPhoto('blDahliaPinkCactus', 'bloom-dahlia-pink-cactus', 'In the Cutting Patch', 'Pink Cactus Dahlia', 'A spiky peach-and-pink cactus dahlia.');
-  addGalleryPhoto('blDahliaCoralBall', 'bloom-dahlia-coral-ball', 'In the Cutting Patch', 'Coral Ball Dahlia', 'A coral ball dahlia among green foliage.');
-  addGalleryPhoto('blDahliaCoral', 'bloom-dahlia-coral-garden', 'In the Cutting Patch', 'Coral Dahlia', 'A coral dahlia blooming in the garden rows.');
-  addGalleryPhoto('blDahliaPeach', 'bloom-dahlia-peach-single', 'In the Cutting Patch', 'Peach Dahlia', 'A soft peach single dahlia.');
-  addGalleryPhoto('blDahliaPeachOpen', 'bloom-dahlia-peach-open', 'In the Cutting Patch', 'Open-Faced Dahlia', 'An open-faced peach dahlia with a golden center.');
-  addGalleryPhoto('blDahliaWhite', 'bloom-dahlia-white-lavender', 'In the Cutting Patch', 'White & Lavender Dahlia', 'A white dahlia with a lavender center.');
-  addGalleryPhoto('blPoppy', 'bloom-poppy-pink-edge', 'In the Cutting Patch', 'Pink-Edged Poppy', 'A white poppy with ruffled pink edges.');
-  addGalleryPhoto('blSunflower', 'bloom-sunflower-field', 'In the Cutting Patch', 'Sunflower', 'A sunflower opening in the garden.');
-  addGalleryPhoto('fieldStrawflowers', 'field-strawflowers', 'In the Cutting Patch', 'Strawflowers', 'Strawflowers in the field, ready for drying.');
+  addGalleryPhoto('blDahliaOrange', 'garden/dahlia-orange-dinnerplate', 'In the Cutting Patch', 'Dinnerplate Dahlia', 'A large orange dinnerplate dahlia in the garden.');
+  addGalleryPhoto('blDahliaSpeckled', 'garden/dahlia-speckled-magenta', 'In the Cutting Patch', 'Speckled Dahlia', 'A magenta dahlia with white speckled petals.');
+  addGalleryPhoto('blDahliaLavender', 'garden/dahlia-lavender-cactus', 'In the Cutting Patch', 'Lavender Dahlia', 'A lavender-pink cactus dahlia in full bloom.');
+  addGalleryPhoto('blDahliaPinkCactus', 'garden/dahlia-pink-cactus', 'In the Cutting Patch', 'Pink Cactus Dahlia', 'A spiky peach-and-pink cactus dahlia.');
+  addGalleryPhoto('blDahliaCoralBall', 'garden/dahlia-coral-ball', 'In the Cutting Patch', 'Coral Ball Dahlia', 'A coral ball dahlia among green foliage.');
+  addGalleryPhoto('blDahliaCoral', 'garden/dahlia-coral', 'In the Cutting Patch', 'Coral Dahlia', 'A coral dahlia blooming in the garden rows.');
+  addGalleryPhoto('blDahliaPeach', 'garden/dahlia-peach-single', 'In the Cutting Patch', 'Peach Dahlia', 'A soft peach single dahlia.');
+  addGalleryPhoto('blDahliaPeachOpen', 'garden/dahlia-peach-open', 'In the Cutting Patch', 'Open-Faced Dahlia', 'An open-faced peach dahlia with a golden center.');
+  addGalleryPhoto('blDahliaWhite', 'garden/dahlia-white-lavender', 'In the Cutting Patch', 'White & Lavender Dahlia', 'A white dahlia with a lavender center.');
+  addGalleryPhoto('blPoppy', 'garden/poppy-pink-edge', 'In the Cutting Patch', 'Pink-Edged Poppy', 'A white poppy with ruffled pink edges.');
+  addGalleryPhoto('blSunflower', 'garden/sunflower', 'In the Cutting Patch', 'Sunflower', 'A sunflower opening in the garden.');
+  addGalleryPhoto('fieldStrawflowers', 'garden/strawflowers', 'In the Cutting Patch', 'Strawflowers', 'Strawflowers in the field, ready for drying.');
 
   // Handmade pottery
-  addGalleryPhoto('potBudVaseCobalt', 'pottery-bud-vase-cobalt', 'Handmade Pottery', 'Cobalt Bud Vase', 'A small handmade bud vase in cobalt blue glaze.');
-  addGalleryPhoto('potVaseDrip', 'pottery-vase-drip-glaze', 'Handmade Pottery', 'Drip-Glaze Vase', 'A tall handmade vase with pink, blue, and yellow drip glaze.');
-  addGalleryPhoto('potVaseTealGold', 'pottery-vase-teal-gold', 'Handmade Pottery', 'Teal & Gold Vase', 'A round handmade vase in teal and speckled gold glaze.');
-  addGalleryPhoto('potVaseSage', 'pottery-vase-sage-wide', 'Handmade Pottery', 'Sage Vase', 'A wide handmade vase in sage green glaze.');
-  addGalleryPhoto('potTumbler', 'pottery-tumbler-pink-blue', 'Handmade Pottery', 'Pink & Blue Vase', 'A tall handmade vessel in soft blue and pink glaze.');
-  addGalleryPhoto('potCandleCobalt', 'pottery-candle-cobalt-white', 'Handmade Pottery', 'Cobalt Candle', 'A candle poured into a handmade cobalt and white pot.');
-  addGalleryPhoto('potCandleTeal', 'pottery-candle-textured-teal', 'Handmade Pottery', 'Textured Teal Candle', 'A candle in a textured teal handmade cup.');
-  addGalleryPhoto('potCandleCeladon', 'pottery-candle-celadon', 'Handmade Pottery', 'Celadon Candle', 'A candle in a soft celadon handmade pot.');
+  addGalleryPhoto('potBudVaseCobalt', 'pottery/bud-vase-cobalt', 'Handmade Pottery', 'Cobalt Bud Vase', 'A small handmade bud vase in cobalt blue glaze.');
+  addGalleryPhoto('potVaseDrip', 'pottery/vase-drip-glaze', 'Handmade Pottery', 'Drip-Glaze Vase', 'A tall handmade vase with pink, blue, and yellow drip glaze.');
+  addGalleryPhoto('potVaseTealGold', 'pottery/vase-teal-gold', 'Handmade Pottery', 'Teal & Gold Vase', 'A round handmade vase in teal and speckled gold glaze.');
+  addGalleryPhoto('potVaseSage', 'pottery/vase-sage-wide', 'Handmade Pottery', 'Sage Vase', 'A wide handmade vase in sage green glaze.');
+  addGalleryPhoto('potTumbler', 'pottery/vase-pink-blue', 'Handmade Pottery', 'Pink & Blue Vase', 'A tall handmade vessel in soft blue and pink glaze.');
+  addGalleryPhoto('potCandleCobalt', 'pottery/candle-cobalt-white', 'Handmade Pottery', 'Cobalt Candle', 'A candle poured into a handmade cobalt and white pot.');
+  addGalleryPhoto('potCandleTeal', 'pottery/candle-textured-teal', 'Handmade Pottery', 'Textured Teal Candle', 'A candle in a textured teal handmade cup.');
+  addGalleryPhoto('potCandleCeladon', 'pottery/candle-celadon', 'Handmade Pottery', 'Celadon Candle', 'A candle in a soft celadon handmade pot.');
 
   // Stand & homestead goods
-  addGalleryPhoto('standDahlias', 'stand-dahlia-bouquets', 'Roadside Honor Stand', 'Dahlia Weekend', 'The stand stocked with dahlia bouquets, jams, and apple juice.');
-  addGalleryPhoto('standSunflowers', 'stand-sunflowers-zinnias', 'Roadside Honor Stand', 'Sunflowers & Zinnias', 'Sunflowers, zinnias, jams, and Asian pears at the stand.');
-  addGalleryPhoto('standAutumn', 'stand-autumn-statice', 'Roadside Honor Stand', 'Autumn at the Stand', 'Autumn bouquets and statice beside jars of preserves.');
-  addGalleryPhoto('standJarsBouquets', 'stand-jars-and-bouquets', 'Roadside Honor Stand', 'Jars & Bouquets', 'Preserves and juice on crates above buckets of wrapped bouquets.');
-  addGalleryPhoto('standJamCrate', 'stand-jam-crate-bouquets', 'Roadside Honor Stand', 'Stocked for the Weekend', 'Jam crates, juice, and fresh bouquets ready for the weekend.');
-  addGalleryPhoto('standDahliasCider', 'stand-dahlias-and-cider', 'Roadside Honor Stand', 'Dahlias & Apple Juice', 'Bright dahlia bouquets next to bottles of apple juice and bags of Asian pears.');
-  addGalleryPhoto('standJamJuice', 'stand-jam-and-apple-juice', 'Orchard & Homestead', 'Jams & Apple Juice', 'Assorted jams and jars of apple juice on the stand shelf.');
-  addGalleryPhoto('preservesPlum', 'preserves-plum-jam-bbq-sauce', 'Orchard & Homestead', 'Small-Batch Preserves', 'Jars of plum jam, pear jam, and blackberry jam.');
+  addGalleryPhoto('standDahlias', 'stand/dahlia-bouquets', 'Roadside Honor Stand', 'Dahlia Weekend', 'The stand stocked with dahlia bouquets, jams, and apple juice.');
+  addGalleryPhoto('standSunflowers', 'stand/sunflowers-and-zinnias', 'Roadside Honor Stand', 'Sunflowers & Zinnias', 'Sunflowers, zinnias, jams, and Asian pears at the stand.');
+  addGalleryPhoto('standAutumn', 'stand/autumn-statice', 'Roadside Honor Stand', 'Autumn at the Stand', 'Autumn bouquets and statice beside jars of preserves.');
+  addGalleryPhoto('standJarsBouquets', 'stand/jars-and-bouquets', 'Roadside Honor Stand', 'Jars & Bouquets', 'Preserves and juice on crates above buckets of wrapped bouquets.');
+  addGalleryPhoto('standJamCrate', 'stand/jam-crate-and-bouquets', 'Roadside Honor Stand', 'Stocked for the Weekend', 'Jam crates, juice, and fresh bouquets ready for the weekend.');
+  addGalleryPhoto('standDahliasCider', 'stand/dahlias-and-apple-juice', 'Roadside Honor Stand', 'Dahlias & Apple Juice', 'Bright dahlia bouquets next to bottles of apple juice and bags of Asian pears.');
+  addGalleryPhoto('standJamJuice', 'homestead/jams-and-apple-juice', 'Orchard & Homestead', 'Jams & Apple Juice', 'Assorted jams and jars of apple juice on the stand shelf.');
+  addGalleryPhoto('preservesPlum', 'homestead/jams-plum-pear-blackberry', 'Orchard & Homestead', 'Small-Batch Preserves', 'Jars of plum jam, pear jam, and blackberry jam.');
 
   // Piper
-  addGalleryPhoto('piperAutumn', 'piper-autumn-bouquet', 'Farm Dog Piper', 'Piper & the Autumn Bouquets', 'Piper sitting behind a bucket of autumn bouquets.');
-  addGalleryPhoto('piperArrangement', 'piper-with-arrangement', 'Farm Dog Piper', 'Piper on Duty', 'Piper grinning beside a fresh arrangement.');
-  addGalleryPhoto('piperNose', 'piper-nose-through-fence', 'Farm Dog Piper', 'Checking on the Berries', 'Piper poking a nose through the berry fence.');
+  addGalleryPhoto('piperAutumn', 'piper/autumn-bouquet', 'Farm Dog Piper', 'Piper & the Autumn Bouquets', 'Piper sitting behind a bucket of autumn bouquets.');
+  addGalleryPhoto('piperArrangement', 'piper/with-arrangement', 'Farm Dog Piper', 'Piper on Duty', 'Piper grinning beside a fresh arrangement.');
+  addGalleryPhoto('piperNose', 'piper/nose-through-fence', 'Farm Dog Piper', 'Checking on the Berries', 'Piper poking a nose through the berry fence.');
 
   // Gallery groupings reused across pages
   const GALLERIES = {

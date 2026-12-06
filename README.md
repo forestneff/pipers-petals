@@ -64,6 +64,31 @@ The site detects its base path at runtime, so it works both at `forestneff.githu
 
 A **Shop** link then appears in the nav, and `/shop` renders the collection with a cart. Checkout happens on Shopify. Product prices live in Shopify, not on the site, so they stay easy to change.
 
+## Images
+
+Every photo lives in exactly one folder under `assets/images/`, chosen by **what the photo shows**, not where it's used. One photo can appear on several pages, so sorting by page wouldn't hold up.
+
+| Folder       | What goes in it                                   |
+|--------------|---------------------------------------------------|
+| `florals/`   | Cut flowers: bouquets, arrangements, buckets      |
+| `garden/`    | Single blooms still growing in the cutting patch  |
+| `dried/`     | Dried wreaths and mini bouquets                   |
+| `pottery/`   | Vases, candles, luminaries                        |
+| `homestead/` | Jams, juice, preserves, eggs, honey               |
+| `stand/`     | The honor stand itself                            |
+| `piper/`     | Piper (including the home-page hero crops)        |
+
+Brand marks (logo, favicon) live separately in `assets/brand/`.
+
+**Names:** lowercase, hyphenated, describing the photo, without repeating the folder (`pottery/vase-drip-glaze.jpg`, not `pottery/pottery-vase-drip-glaze.jpg`). A photo featuring two subjects goes where its main subject belongs. For example, `florals/bouquet-handheld-with-piper.jpg` is a bouquet with Piper in the background.
+
+**Adding photos:**
+1. Convert to JPEG, auto-rotate, fit within **1600×1600**, quality ~78, and **strip all metadata**. Phone photos carry GPS location; never commit an original.
+2. Drop the result in the right folder.
+3. Register it in `app.js` with `addGalleryPhoto(key, 'folder/name', category, title, caption)`, then add its key to the matching list in `GALLERIES`.
+
+Keep originals (HEIC, full-size JPEGs, Drive zips) **outside the project folder**. The repo is public and everything in it is published to the live site. `.gitignore` blocks HEICs and zips as a backstop, but full-size JPEGs would get through.
+
 ## Content Notes
 - Pricing is intentionally kept off the site.
 - The inquiry form on `/custom` opens a pre-filled email to `info@piperspetals.com` (no backend needed).

@@ -1,5 +1,6 @@
-# Original photo uploads (HEIC/full-size) and Drive exports: keep out of the repo.
-# Web-optimized copies live in assets/images/gallery/.
+# Original photo uploads and Drive exports: keep them OUTSIDE this folder.
+# The repo is public and fully published to the live site (see README > Images).
+# These rules are a backstop only.
 assets/images/more-photos/
 *.zip
 *.HEIC

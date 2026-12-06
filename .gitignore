@@ -1,0 +1,6 @@
+# Original photo uploads (HEIC/full-size) and Drive exports: keep out of the repo.
+# Web-optimized copies live in assets/images/gallery/.
+assets/images/more-photos/
+*.zip
+*.HEIC
+*.heic

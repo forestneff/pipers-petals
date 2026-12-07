@@ -8,7 +8,7 @@ Static single-page site (`index.html`, `app.js`, `styles.css`) with client-side 
 - Farmstand: `/farmstand`
 - Custom & Events: `/custom`
 - Press / EPK: `/press`
-- Shop: `/shop` (only appears once Shopify is configured, see below)
+- Shop: `/shop` (Shopify products, see below)
 
 ## Local Preview
 ```bash
@@ -54,15 +54,19 @@ Recommended: GitHub profile → **Settings** → **Pages** → **Add a domain** 
 
 The site detects its base path at runtime, so it works both at `forestneff.github.io/pipers-petals/` and at the domain root with no code change.
 
-## Shopify (prepared, off by default)
+## Shop (Shopify)
 
-`app.js` has a `SHOPIFY` config block near the top. To go live:
+`/shop` is built with Shopify's **Storefront Web Components**, connected through the store's **Headless** sales channel (the storefront named "piperspetals.com" in Shopify admin). The settings are the `SHOPIFY` block near the top of `app.js`.
 
-1. In Shopify admin, add the **Buy Button** sales channel and create a collection for the items to sell online (e.g. dried florals and pottery).
-2. Copy the store domain (`something.myshopify.com`), the Storefront access token, and the collection ID from the Buy Button embed code.
-3. Fill them into `SHOPIFY` and set `enabled: true`.
+**Everything is managed in Shopify admin; the site needs no changes:**
+- **Tabs come from collections.** Every collection published to the "piperspetals.com" channel becomes a tab. The `frontpage` collection is shown first and labeled **All**. Empty collections are hidden.
+- **To add a product:** create it in Shopify, add it to a collection, and tick **piperspetals.com** under the product's *Sales channels*. A product not published to that channel won't appear, even if it's in a collection.
+- **Prices, photos, options (sizes/colors), and sold-out status** all come from Shopify. Sold-out items show a disabled button.
+- **Checkout** runs on Shopify's own checkout, so payments, shipping and taxes are configured in Shopify.
 
-A **Shop** link then appears in the nav, and `/shop` renders the collection with a cart. Checkout happens on Shopify. Product prices live in Shopify, not on the site, so they stay easy to change.
+**About the token:** `publicAccessToken` is the Headless storefront's *public* token. It's read-only and designed to be embedded in website code. Never put the *private* token in this repo.
+
+The components load only when someone visits `/shop`, so other pages stay light.
 
 ## Images
 

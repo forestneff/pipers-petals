@@ -11,20 +11,19 @@
   const ONESTAND_URL = 'https://onestandapp.com/farm/3hobYvhYqXWy17dfLPai';
 
   /* ------------------------------------------------------------------------
-     Shopify (prepared, off by default)
-     Fill in the store domain, a Storefront API access token, and the
-     collection ID, then set enabled: true. A "Shop" link appears in the
-     nav and the /shop page renders the collection with Shopify's
-     Buy Button SDK; checkout itself happens on Shopify.
+     Shopify (Storefront Web Components via the Headless channel)
+     The /shop page lists every collection published to the store's
+     "piperspetals.com" Headless storefront, one tab per collection, so
+     collections are managed entirely in Shopify admin. The token is the
+     Headless storefront's PUBLIC access token: read-only and meant to be
+     embedded in client code. Never put the private token here.
      ------------------------------------------------------------------------ */
   const SHOPIFY = {
-    enabled: false,
-    domain: '',                // e.g. 'pipers-petals.myshopify.com'
-    storefrontAccessToken: '', // Shopify admin → Sales channels → Buy Button
-    collectionId: ''           // numeric ID of the collection to show
+    storeDomain: 'https://aqxkqd-vc.myshopify.com',
+    publicAccessToken: 'a86765dd8584e9204b06af1fa0cafe83',
+    allCollectionHandle: 'frontpage', // shown first, labeled "All"
+    componentsUrl: 'https://cdn.shopify.com/storefront/web-components.js'
   };
-  const SHOPIFY_SDK_URL = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-  const shopifyReady = SHOPIFY.enabled && SHOPIFY.domain && SHOPIFY.storefrontAccessToken && SHOPIFY.collectionId;
 
   /* ------------------------------------------------------------------------
      Base Path Resolution (Supports GitHub Pages subpath /pipers-petals/
@@ -564,6 +563,7 @@
                 </p>
                 <div class="cta-group">
                   <a href="/custom" class="btn btn--primary" data-route="/custom">Start a Custom Floral or Event Inquiry</a>
+                  <a href="/shop" class="btn btn--outline" data-route="/shop">Shop Dried Florals &amp; Pottery</a>
                   <a
                     href="${INSTAGRAM_URL}"
                     target="_blank"
@@ -658,6 +658,7 @@
                 Everlasting wreaths, mini bouquet magnets, and custom dried arrangements made to your color palette&mdash;typically ready within a few days depending on order size, and available for pickup or shipping.
               </p>
               <span class="offering-card__examples">Wreath and mini-bouquet examples</span>
+              <a href="/shop" class="offering-card__inquiry-link" data-route="/shop">Shop ready-made dried pieces &rarr;</a>
             `)}
           </div>
         </div>
@@ -795,7 +796,7 @@
                 <li>Dried flower wreaths</li>
                 <li>Mini bouquet magnets</li>
               </ul>
-              <a href="/custom#inquiry-panel" class="offering-card__inquiry-link" data-route="/custom" data-anchor="inquiry-panel" data-inquiry-type="Custom Dried Arrangement (Pickup or Ship)">Ask about shipped dried florals &rarr;</a>
+              <a href="/shop" class="offering-card__inquiry-link" data-route="/shop">Shop dried florals online &rarr;</a>
             `)}
 
             ${renderGalleryCard('potVaseDrip', GALLERIES.pottery, 'farmstand-card', `
@@ -807,6 +808,7 @@
                 <li>Bud vases, candles, and vases</li>
                 <li>Seasonal ceramic tree luminaries</li>
               </ul>
+              <a href="/shop" class="offering-card__inquiry-link" data-route="/shop">Shop pottery online &rarr;</a>
             `)}
 
             ${renderGalleryCard('pillarHomestead', GALLERIES.homestead, 'farmstand-card', `
@@ -1034,68 +1036,169 @@
             <span class="eyebrow">Shop Online</span>
             <h1>Dried Florals &amp; Handmade Goods</h1>
             <p class="page-hero__sub">
-              A small selection of pieces available for pickup or shipping. Fresh flowers stay at the weekend stand.
+              A small selection of pieces available to ship or pick up. Fresh flowers stay at the weekend stand.
             </p>
           </div>
         </div>
       </section>
 
-      <section class="section section--tight">
+      <section class="section section--tight shop">
         <div class="container">
-          <div id="shopify-collection" class="shopify-collection">
-            <p class="form-note">Loading the shop&hellip;</p>
+          <div class="shop__toolbar">
+            <div class="shop-tabs" role="tablist" aria-label="Shop collections"></div>
+            <button type="button" class="btn btn--outline btn--sm shop__cart-btn" data-open-cart>View Cart</button>
           </div>
+
+          <p class="shop__status form-note" role="status">Loading the shop&hellip;</p>
+
+          <shopify-list-context class="shop__collections" type="collection" query="collections" first="20">
+            <template>
+              <section class="shop-collection" role="tabpanel" shopify-attr--data-handle="collection.handle">
+                <h2 class="shop-collection__title"><shopify-data query="collection.title"></shopify-data></h2>
+                <div class="shop-grid">
+                  <shopify-list-context type="product" query="collection.products" first="50">
+                    <template>
+                      <article class="shop-card">
+                        <div class="shop-card__media">
+                          <shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media>
+                        </div>
+                        <div class="shop-card__body">
+                          <h3 class="shop-card__title"><shopify-data query="product.title"></shopify-data></h3>
+                          <p class="shop-card__price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></p>
+                          <shopify-variant-selector class="shop-card__options"></shopify-variant-selector>
+                          <button type="button" class="btn btn--primary btn--sm shop-card__add" data-add-to-cart
+                            shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">Add to Cart</button>
+                        </div>
+                      </article>
+                    </template>
+                  </shopify-list-context>
+                </div>
+              </section>
+            </template>
+          </shopify-list-context>
         </div>
       </section>
     `;
   }
 
-  let shopifySdkPromise = null;
-
-  function loadShopifySdk() {
-    if (window.ShopifyBuy && window.ShopifyBuy.UI) return Promise.resolve(window.ShopifyBuy);
-    if (!shopifySdkPromise) {
-      shopifySdkPromise = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        script.async = true;
-        script.src = SHOPIFY_SDK_URL;
-        script.onload = () => resolve(window.ShopifyBuy);
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
-    }
-    return shopifySdkPromise;
+  /* Shopify components load once, the first time the shop is visited, and
+     the store + cart elements then stay in <body> so the cart survives
+     navigating between pages. */
+  function ensureShopifyLoaded() {
+    if (document.querySelector('shopify-store')) return;
+    const store = document.createElement('shopify-store');
+    store.setAttribute('store-domain', SHOPIFY.storeDomain);
+    store.setAttribute('public-access-token', SHOPIFY.publicAccessToken);
+    store.setAttribute('country', 'US');
+    store.setAttribute('language', 'en');
+    const cart = document.createElement('shopify-cart');
+    cart.id = 'shop-cart';
+    document.body.append(store, cart);
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = SHOPIFY.componentsUrl;
+    script.onerror = () => setShopStatus('error');
+    document.head.appendChild(script);
   }
 
-  function mountShopifyCollection() {
-    const node = document.getElementById('shopify-collection');
-    if (!node || !shopifyReady) return;
-    loadShopifySdk()
-      .then((ShopifyBuy) => {
-        const client = ShopifyBuy.buildClient({
-          domain: SHOPIFY.domain,
-          storefrontAccessToken: SHOPIFY.storefrontAccessToken
-        });
-        return ShopifyBuy.UI.onReady(client).then((ui) => {
-          node.innerHTML = '';
-          ui.createComponent('collection', {
-            id: SHOPIFY.collectionId,
-            node,
-            moneyFormat: '%24%7B%7Bamount%7D%7D',
-            options: {
-              product: {
-                buttonDestination: 'modal',
-                contents: { options: false },
-                text: { button: 'View details' }
-              },
-              cart: { text: { total: 'Subtotal', button: 'Checkout' } }
-            }
-          });
-        });
-      })
-      .catch(() => {
-        node.innerHTML = `<p>The shop couldn't load right now. Please try again, or email <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>`;
-      });
+  function setShopStatus(state) {
+    const status = document.querySelector('.shop__status');
+    if (!status) return;
+    if (state === 'ready') {
+      status.hidden = true;
+      return;
+    }
+    status.hidden = false;
+    status.innerHTML = state === 'error'
+      ? `The shop couldn't load right now. Please try again in a moment, or email <a class="text-link" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`
+      : 'Loading the shop&hellip;';
+  }
+
+  /* Build one tab per rendered collection (the "all" collection first,
+     labeled "All"), hide empty collections, and show one at a time. */
+  function buildShopTabs() {
+    const tabsEl = document.querySelector('.shop-tabs');
+    const sections = Array.from(document.querySelectorAll('.shop-collection'));
+    if (!tabsEl || !sections.length) return false;
+
+    const withProducts = sections.filter((sec) => sec.querySelector('.shop-card'));
+    if (!withProducts.length) return false;
+    sections.forEach((sec) => { if (!withProducts.includes(sec)) sec.hidden = true; });
+
+    const isAll = (sec) => sec.getAttribute('data-handle') === SHOPIFY.allCollectionHandle;
+    const ordered = [...withProducts.filter(isAll), ...withProducts.filter((sec) => !isAll(sec))];
+    const label = (sec) => (isAll(sec) ? 'All' : (sec.querySelector('.shop-collection__title') || {}).textContent || 'Collection').trim();
+
+    const previous = tabsEl.querySelector('[aria-selected="true"]');
+    const previousHandle = previous ? previous.getAttribute('data-handle') : null;
+
+    tabsEl.innerHTML = '';
+    ordered.forEach((sec, i) => {
+      const handle = sec.getAttribute('data-handle') || `collection-${i}`;
+      sec.id = `shop-panel-${handle}`;
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'shop-tabs__tab';
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('data-handle', handle);
+      tab.setAttribute('aria-controls', sec.id);
+      tab.textContent = label(sec);
+      tab.addEventListener('click', () => selectShopTab(handle));
+      tabsEl.appendChild(tab);
+    });
+    tabsEl.hidden = ordered.length < 2;
+
+    const initial = ordered.some((sec) => sec.getAttribute('data-handle') === previousHandle)
+      ? previousHandle
+      : ordered[0].getAttribute('data-handle');
+    selectShopTab(initial);
+    return true;
+  }
+
+  function selectShopTab(handle) {
+    document.querySelectorAll('.shop-tabs__tab').forEach((tab) => {
+      const on = tab.getAttribute('data-handle') === handle;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('.shop-collection').forEach((sec) => {
+      if (sec.querySelector('.shop-card')) sec.hidden = sec.getAttribute('data-handle') !== handle;
+    });
+  }
+
+  function mountShop() {
+    const list = document.querySelector('.shop__collections');
+    if (!list) return;
+    ensureShopifyLoaded();
+    setShopStatus('loading');
+
+    // Products render asynchronously; rebuild tabs whenever the list changes.
+    let timer = null;
+    const observer = new MutationObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (buildShopTabs()) setShopStatus('ready');
+      }, 150);
+    });
+    observer.observe(list, { childList: true, subtree: true });
+
+    // If nothing has rendered after a while, say so instead of spinning forever.
+    setTimeout(() => {
+      if (document.querySelector('.shop__collections') === list && !list.querySelector('.shop-card')) {
+        setShopStatus('error');
+      }
+    }, 12000);
+
+    const panel = list.closest('.shop');
+    panel.addEventListener('click', (event) => {
+      const cart = document.getElementById('shop-cart');
+      if (!cart) return;
+      if (event.target.closest('[data-add-to-cart]')) {
+        cart.addLine(event).showModal();
+      } else if (event.target.closest('[data-open-cart]')) {
+        cart.showModal();
+      }
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1117,21 +1220,13 @@
     '/press': {
       title: "Press & Recognition (EPK) — Piper's Petals (Coos Bay, OR)",
       render: renderPressPage
+    },
+    '/shop': {
+      title: "Shop Dried Florals & Pottery — Piper's Petals (Coos Bay, OR)",
+      render: renderShopPage
     }
   };
 
-  if (shopifyReady) {
-    ROUTES['/shop'] = {
-      title: "Shop — Piper's Petals (Coos Bay, OR)",
-      render: renderShopPage
-    };
-    const navList = document.querySelector('.site-nav__list');
-    if (navList) {
-      const li = document.createElement('li');
-      li.innerHTML = '<a href="/shop" class="site-nav__link" data-route="/shop">Shop</a>';
-      navList.appendChild(li);
-    }
-  }
 
   function getCurrentRoutePath() {
     if (USE_HASH_ROUTING) {
@@ -1428,8 +1523,8 @@
     // Custom inquiry form
     bindCustomInquiryForm();
 
-    // Shopify collection (only on /shop, only when configured)
-    mountShopifyCollection();
+    // Shopify shop (only on /shop)
+    mountShop();
 
     // Press / EPK buttons
     document.querySelectorAll('[data-copy-text]').forEach((btn) => {

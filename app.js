@@ -1051,33 +1051,51 @@
 
           <p class="shop__status form-note" role="status">Loading the shop&hellip;</p>
 
-          <shopify-list-context class="shop__collections" type="collection" query="collections" first="20">
+          <!-- Hidden index: which products are in which collection. Cards are
+               built separately (see buildShopGrid) so option pickers work. -->
+          <shopify-list-context class="shop__index" type="collection" query="collections" first="20" hidden>
             <template>
-              <section class="shop-collection" role="tabpanel" shopify-attr--data-handle="collection.handle">
-                <h2 class="shop-collection__title"><shopify-data query="collection.title"></shopify-data></h2>
-                <div class="shop-grid">
-                  <shopify-list-context type="product" query="collection.products" first="50">
-                    <template>
-                      <article class="shop-card">
-                        <div class="shop-card__media">
-                          <shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media>
-                        </div>
-                        <div class="shop-card__body">
-                          <h3 class="shop-card__title"><shopify-data query="product.title"></shopify-data></h3>
-                          <p class="shop-card__price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></p>
-                          <shopify-variant-selector class="shop-card__options"></shopify-variant-selector>
-                          <button type="button" class="btn btn--primary btn--sm shop-card__add" data-add-to-cart
-                            shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">Add to Cart</button>
-                        </div>
-                      </article>
-                    </template>
-                  </shopify-list-context>
-                </div>
-              </section>
+              <div data-shop-collection shopify-attr--data-handle="collection.handle">
+                <span data-shop-collection-title><shopify-data query="collection.title"></shopify-data></span>
+                <shopify-list-context type="product" query="collection.products" first="50">
+                  <template>
+                    <span data-shop-product shopify-attr--data-handle="product.handle"></span>
+                  </template>
+                </shopify-list-context>
+              </div>
             </template>
           </shopify-list-context>
+
+          <div class="shop-grid" role="tabpanel" aria-live="polite"></div>
         </div>
       </section>
+    `;
+  }
+
+  /* One product card. Each card is its own <shopify-context type="product">,
+     so choosing a size or color updates only that card: price, sold-out
+     state, and photo (when the variant has its own image in Shopify).
+     Inside a shared list, Shopify refetches the whole list on every
+     choice and resets it, which is why cards aren't rendered there. */
+  function renderShopCard(handle) {
+    return `
+      <shopify-context class="shop-card" type="product" handle="${escapeHtml(handle)}" data-product="${escapeHtml(handle)}">
+        <template>
+          <article class="shop-card__inner">
+            <div class="shop-card__media">
+              <shopify-media query="product.selectedOrFirstAvailableVariant.image" width="600" height="600"></shopify-media>
+            </div>
+            <div class="shop-card__body">
+              <h3 class="shop-card__title"><shopify-data query="product.title"></shopify-data></h3>
+              <p class="shop-card__price"><shopify-money query="product.selectedOrFirstAvailableVariant.price"></shopify-money></p>
+              <shopify-variant-selector class="shop-card__options"></shopify-variant-selector>
+              <button type="button" class="btn btn--primary btn--sm shop-card__add" data-add-to-cart
+                shopify-attr--disabled="!product.selectedOrFirstAvailableVariant.availableForSale">Add to Cart</button>
+            </div>
+          </article>
+        </template>
+        <div class="shop-card__placeholder" shopify-loading-placeholder></div>
+      </shopify-context>
     `;
   }
 
@@ -1114,44 +1132,53 @@
       : 'Loading the shop&hellip;';
   }
 
-  /* Build one tab per rendered collection (the "all" collection first,
-     labeled "All"), hide empty collections, and show one at a time. */
-  function buildShopTabs() {
+  /* Read the hidden index into [{ handle, title, products: [handles] }],
+     "all" collection first, empty collections dropped. */
+  function readShopIndex() {
+    const collections = Array.from(document.querySelectorAll('.shop__index [data-shop-collection]'))
+      .map((el) => ({
+        handle: el.getAttribute('data-handle') || '',
+        title: (el.querySelector('[data-shop-collection-title]') || {}).textContent || '',
+        products: Array.from(el.querySelectorAll('[data-shop-product]'))
+          .map((p) => p.getAttribute('data-handle'))
+          .filter(Boolean)
+      }))
+      .filter((c) => c.handle && c.products.length);
+    const isAll = (c) => c.handle === SHOPIFY.allCollectionHandle;
+    return [...collections.filter(isAll), ...collections.filter((c) => !isAll(c))];
+  }
+
+  /* Build the grid once: one card per unique product, tagged with the
+     collections it belongs to, so tabs filter without refetching. */
+  function buildShopGrid(collections) {
+    const grid = document.querySelector('.shop-grid');
     const tabsEl = document.querySelector('.shop-tabs');
-    const sections = Array.from(document.querySelectorAll('.shop-collection'));
-    if (!tabsEl || !sections.length) return false;
+    if (!grid || !tabsEl || !collections.length) return false;
 
-    const withProducts = sections.filter((sec) => sec.querySelector('.shop-card'));
-    if (!withProducts.length) return false;
-    sections.forEach((sec) => { if (!withProducts.includes(sec)) sec.hidden = true; });
+    const membership = new Map();
+    collections.forEach((c) => c.products.forEach((handle) => {
+      if (!membership.has(handle)) membership.set(handle, []);
+      membership.get(handle).push(c.handle);
+    }));
 
-    const isAll = (sec) => sec.getAttribute('data-handle') === SHOPIFY.allCollectionHandle;
-    const ordered = [...withProducts.filter(isAll), ...withProducts.filter((sec) => !isAll(sec))];
-    const label = (sec) => (isAll(sec) ? 'All' : (sec.querySelector('.shop-collection__title') || {}).textContent || 'Collection').trim();
-
-    const previous = tabsEl.querySelector('[aria-selected="true"]');
-    const previousHandle = previous ? previous.getAttribute('data-handle') : null;
+    grid.innerHTML = Array.from(membership.keys()).map(renderShopCard).join('');
+    grid.querySelectorAll('.shop-card').forEach((card) => {
+      card.setAttribute('data-collections', membership.get(card.getAttribute('data-product')).join(' '));
+    });
 
     tabsEl.innerHTML = '';
-    ordered.forEach((sec, i) => {
-      const handle = sec.getAttribute('data-handle') || `collection-${i}`;
-      sec.id = `shop-panel-${handle}`;
+    collections.forEach((c) => {
       const tab = document.createElement('button');
       tab.type = 'button';
       tab.className = 'shop-tabs__tab';
       tab.setAttribute('role', 'tab');
-      tab.setAttribute('data-handle', handle);
-      tab.setAttribute('aria-controls', sec.id);
-      tab.textContent = label(sec);
-      tab.addEventListener('click', () => selectShopTab(handle));
+      tab.setAttribute('data-handle', c.handle);
+      tab.textContent = c.handle === SHOPIFY.allCollectionHandle ? 'All' : c.title.trim() || c.handle;
+      tab.addEventListener('click', () => selectShopTab(c.handle));
       tabsEl.appendChild(tab);
     });
-    tabsEl.hidden = ordered.length < 2;
-
-    const initial = ordered.some((sec) => sec.getAttribute('data-handle') === previousHandle)
-      ? previousHandle
-      : ordered[0].getAttribute('data-handle');
-    selectShopTab(initial);
+    tabsEl.hidden = collections.length < 2;
+    selectShopTab(collections[0].handle);
     return true;
   }
 
@@ -1161,36 +1188,40 @@
       tab.setAttribute('aria-selected', String(on));
       tab.tabIndex = on ? 0 : -1;
     });
-    document.querySelectorAll('.shop-collection').forEach((sec) => {
-      if (sec.querySelector('.shop-card')) sec.hidden = sec.getAttribute('data-handle') !== handle;
+    document.querySelectorAll('.shop-grid .shop-card').forEach((card) => {
+      card.hidden = !card.getAttribute('data-collections').split(' ').includes(handle);
     });
   }
 
   function mountShop() {
-    const list = document.querySelector('.shop__collections');
-    if (!list) return;
+    const index = document.querySelector('.shop__index');
+    if (!index) return;
     ensureShopifyLoaded();
     setShopStatus('loading');
 
-    // Products render asynchronously; rebuild tabs whenever the list changes.
+    // The index renders asynchronously; once it settles, build the grid once.
+    let built = false;
     let timer = null;
     const observer = new MutationObserver(() => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (buildShopTabs()) setShopStatus('ready');
-      }, 150);
+        if (built) return;
+        const collections = readShopIndex();
+        if (collections.length && buildShopGrid(collections)) {
+          built = true;
+          observer.disconnect();
+          setShopStatus('ready');
+        }
+      }, 200);
     });
-    observer.observe(list, { childList: true, subtree: true });
+    observer.observe(index, { childList: true, subtree: true, attributes: true });
 
     // If nothing has rendered after a while, say so instead of spinning forever.
     setTimeout(() => {
-      if (document.querySelector('.shop__collections') === list && !list.querySelector('.shop-card')) {
-        setShopStatus('error');
-      }
+      if (document.querySelector('.shop__index') === index && !built) setShopStatus('error');
     }, 12000);
 
-    const panel = list.closest('.shop');
-    panel.addEventListener('click', (event) => {
+    index.closest('.shop').addEventListener('click', (event) => {
       const cart = document.getElementById('shop-cart');
       if (!cart) return;
       if (event.target.closest('[data-add-to-cart]')) {

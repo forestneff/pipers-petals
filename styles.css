@@ -749,7 +749,6 @@ p {
   gap: 1.5rem;
 }
 
-/* .shop-card is a <shopify-context>; it renders inline unless told otherwise */
 .shop-card {
   display: flex;
   flex-direction: column;
@@ -759,7 +758,8 @@ p {
   border-radius: var(--radius-md);
 }
 
-.shop-card[hidden] {
+.shop-card[hidden],
+.shop__index-wrap[hidden] {
   display: none;
 }
 

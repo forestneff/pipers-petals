@@ -1052,8 +1052,11 @@
           <p class="shop__status form-note" role="status">Loading the shop&hellip;</p>
 
           <!-- Hidden index: which products are in which collection. Cards are
-               built separately (see buildShopGrid) so option pickers work. -->
-          <shopify-list-context class="shop__index" type="collection" query="collections" first="20" hidden>
+               built separately (see buildShopGrid) so option pickers work.
+               Hidden via a wrapper: Shopify forces its own elements to
+               display: contents, which overrides the hidden attribute. -->
+          <div class="shop__index-wrap" hidden>
+          <shopify-list-context class="shop__index" type="collection" query="collections" first="20">
             <template>
               <div data-shop-collection shopify-attr--data-handle="collection.handle">
                 <span data-shop-collection-title><shopify-data query="collection.title"></shopify-data></span>
@@ -1065,6 +1068,7 @@
               </div>
             </template>
           </shopify-list-context>
+          </div>
 
           <div class="shop-grid" role="tabpanel" aria-live="polite"></div>
         </div>
@@ -1072,14 +1076,17 @@
     `;
   }
 
-  /* One product card. Each card is its own <shopify-context type="product">,
+  /* One product card. The outer <div> is the card the site styles and hides
+     (Shopify forces <shopify-context> to display: contents, so it can't be
+     hidden or given a box itself). Each card is its own product context,
      so choosing a size or color updates only that card: price, sold-out
      state, and photo (when the variant has its own image in Shopify).
      Inside a shared list, Shopify refetches the whole list on every
      choice and resets it, which is why cards aren't rendered there. */
   function renderShopCard(handle) {
     return `
-      <shopify-context class="shop-card" type="product" handle="${escapeHtml(handle)}" data-product="${escapeHtml(handle)}">
+      <div class="shop-card" data-product="${escapeHtml(handle)}">
+      <shopify-context type="product" handle="${escapeHtml(handle)}">
         <template>
           <article class="shop-card__inner">
             <div class="shop-card__media">
@@ -1096,6 +1103,7 @@
         </template>
         <div class="shop-card__placeholder" shopify-loading-placeholder></div>
       </shopify-context>
+      </div>
     `;
   }
 
